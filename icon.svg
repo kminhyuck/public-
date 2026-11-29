@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="AI 오피스 아이콘">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf2"/>
+      <stop offset="0.55" stop-color="#f8e9d7"/>
+      <stop offset="1" stop-color="#efd8bd"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2f3fc"/>
+      <stop offset="1" stop-color="#b8dcf1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="118" fill="#f7e7d3"/>
+  <ellipse cx="256" cy="212" rx="208" ry="158" fill="#fffdf8" opacity="0.55"/>
+
+  <!-- 바닥 -->
+  <path d="M256 288 L468 394 L256 500 L44 394 Z" fill="#edcfae"/>
+  <path d="M256 500 L468 394 L468 414 L256 520 Z" fill="#d6aa7e"/>
+  <path d="M256 500 L44 394 L44 414 L256 520 Z" fill="#c99a6f"/>
+  <path d="M256 288 L468 394 L256 500 L44 394 Z" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2.5"/>
+  <path d="M256 318 L430 404 M256 350 L378 411 M256 382 L326 417" stroke="#c99765" stroke-opacity="0.22" stroke-width="2"/>
+
+  <!-- 화분 -->
+  <ellipse cx="108" cy="420" rx="34" ry="12" fill="#8a5b38" opacity="0.13"/>
+  <path d="M84 388 L132 388 L124 428 Q108 434 92 428 Z" fill="#e0a077"/>
+  <path d="M84 388 L132 388 L130 399 L86 399 Z" fill="#efb58c"/>
+  <path d="M108 388 Q96 356 76 348 Q86 374 100 386 Z" fill="#6fa46a"/>
+  <path d="M108 386 Q118 348 140 338 Q134 370 114 386 Z" fill="#5b9660"/>
+  <path d="M108 384 Q108 350 110 332 Q124 350 114 386 Z" fill="#86b87c"/>
+  <path d="M108 388 Q90 370 72 374 Q88 392 104 392 Z" fill="#7fb07a"/>
+
+  <!-- 책상 -->
+  <ellipse cx="246" cy="424" rx="116" ry="36" fill="#8a5b38" opacity="0.13"/>
+  <g stroke="#b07c50" stroke-width="8" stroke-linecap="round">
+    <path d="M152 378 L152 410"/>
+    <path d="M336 404 L336 438"/>
+    <path d="M264 438 L264 466"/>
+  </g>
+  <path d="M352 384 L268 426 L268 450 L352 408 Z" fill="#c9905f"/>
+  <path d="M268 426 L132 358 L132 382 L268 450 Z" fill="#dcae82"/>
+  <path d="M216 316 L352 384 L268 426 L132 358 Z" fill="#efc59c"/>
+  <path d="M216 316 L352 384 L268 426 L132 358 Z" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2.5"/>
+
+  <!-- 모니터 -->
+  <path d="M206 316 L234 316 L228 336 L212 336 Z" fill="#cfc6ba"/>
+  <ellipse cx="220" cy="338" rx="24" ry="8" fill="#cfc6ba"/>
+  <rect x="146" y="206" width="140" height="112" rx="16" fill="#4d4a46"/>
+  <rect x="155" y="215" width="122" height="94" rx="10" fill="url(#screen)"/>
+  <rect x="168" y="230" width="46" height="9" rx="4.5" fill="#ffffff" opacity="0.9"/>
+  <rect x="168" y="250" width="70" height="30" rx="7" fill="#ffffff" opacity="0.6"/>
+  <rect x="176" y="259" width="30" height="5" rx="2.5" fill="#8fbfd8"/>
+  <rect x="176" y="269" width="20" height="5" rx="2.5" fill="#8fbfd8"/>
+  <circle cx="252" cy="265" r="9" fill="#ef8467"/>
+
+  <!-- 머그 -->
+  <ellipse cx="338" cy="392" rx="26" ry="10" fill="#8a5b38" opacity="0.10"/>
+  <path d="M322 364 L356 364 L351 392 Q339 399 327 392 Z" fill="#fffaf2"/>
+  <path d="M362 371 Q376 374 370 385" fill="none" stroke="#fffaf2" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="339" cy="364" rx="17" ry="6.5" fill="#ef8467"/>
+
+  <!-- 말풍선 -->
+  <path d="M340 78 H452 Q478 78 478 104 V170 Q478 196 452 196 H392 L368 220 L362 196 H340 Q314 196 314 170 V104 Q314 78 340 78 Z" fill="#fffdf8"/>
+  <path d="M340 78 H452 Q478 78 478 104 V170 Q478 196 452 196 H392 L368 220 L362 196 H340 Q314 196 314 170 V104 Q314 78 340 78 Z" fill="none" stroke="#e7cdb2" stroke-width="3"/>
+  <circle cx="352" cy="136" r="11" fill="#ef8467"/>
+  <circle cx="388" cy="136" r="11" fill="#63b394"/>
+  <circle cx="424" cy="136" r="11" fill="#eab64a"/>
+  <circle cx="460" cy="136" r="11" fill="#7d90d2"/>
+</svg>
