@@ -1,5 +1,5 @@
 /* AI 오피스 서비스 워커 — 앱 껍데기를 캐시해 오프라인에서도 열립니다. */
-const VERSION = 'ai-office-v1.0.3';
+const VERSION = 'ai-office-v1.0.4';
 const SHELL = [
   './',
   './index.html',
@@ -36,21 +36,23 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // AI API 요청은 건드리지 않음
 
-  // 페이지 이동은 네트워크 우선 (업데이트 반영)
-  if (req.mode === 'navigate') {
+  // 코드(JS/CSS)와 페이지 이동은 네트워크 우선 (업데이트 즉시 반영, 오프라인 시 캐시)
+  if (req.mode === 'navigate' || /\.(js|css|html)$/.test(url.pathname)) {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
-          const copy = res.clone();
-          caches.open(VERSION).then((c) => c.put('./index.html', copy));
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(VERSION).then((c) => c.put(req, copy));
+          }
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
     );
     return;
   }
 
-  // 나머지는 캐시 먼저 보여주고, 뒤에서 최신 파일로 갱신 (다음 실행 때 반영)
+  // 이미지·아이콘은 캐시 우선
   e.respondWith(
     caches.match(req).then((hit) => {
       const fresh = fetch(req)
