@@ -16,7 +16,7 @@
       short: 'Gemini',
       keyUrl: 'https://aistudio.google.com/apikey',
       placeholder: 'AIza...',
-      models: ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'],
+      models: ['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.6-flash'],
       note: '카드 등록 없이 무료. 하루 무료 한도가 있어요.'
     },
     groq: {
@@ -48,7 +48,7 @@
     return {
       provider: 'gemini',
       providers: {
-        gemini: { key: '', model: 'gemini-2.5-flash' },
+        gemini: { key: '', model: 'gemini-flash-latest' },
         groq: { key: '', model: 'openai/gpt-oss-120b' },
         openrouter: { key: '', model: 'meta-llama/llama-3.3-70b-instruct:free' }
       }
@@ -394,11 +394,11 @@
       let url, headers, body;
       if (cfg.provider === 'gemini') {
         url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
-          encodeURIComponent(cfg.model) + ':generateContent?key=' + encodeURIComponent(cfg.key);
-        headers = { 'Content-Type': 'application/json' };
+          encodeURIComponent(cfg.model) + ':generateContent';
+        headers = { 'Content-Type': 'application/json', 'X-goog-api-key': cfg.key };
         const gen = { temperature, maxOutputTokens: maxTokens };
-        // Gemini 2.5 Flash는 생각(thinking) 토큰이 출력 한도를 잡아먹지 않게 끔
-        if (/2\.5-flash/.test(cfg.model)) gen.thinkingConfig = { thinkingBudget: 0 };
+        // Gemini Flash thinking 토큰이 출력 한도를 잡아먹지 않게 제한
+        if (/flash/.test(cfg.model)) gen.thinkingConfig = { thinkingBudget: 0 };
         body = {
           system_instruction: { parts: [{ text: system }] },
           contents: messages.map((m) => ({

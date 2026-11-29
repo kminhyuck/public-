@@ -1,5 +1,5 @@
 /* AI 오피스 서비스 워커 — 앱 껍데기를 캐시해 오프라인에서도 열립니다. */
-const VERSION = 'ai-office-v1.0.0';
+const VERSION = 'ai-office-v1.0.1';
 const SHELL = [
   './',
   './index.html',
