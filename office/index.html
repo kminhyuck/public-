@@ -658,7 +658,7 @@
 
   /* 다이어트 */
   function panelDiet(d) {
-    const x = d.diet, w = x.weight, i = x.intake, inj = x.injection;
+    const x = d.diet, w = x.weight, i = x.intake;
     const kcalPct = Math.min(100, Math.round(i.kcal / i.kcal_goal * 100));
     return `
     <section class="panel" data-panel="diet">
@@ -691,20 +691,6 @@
         <div class="bar mint"><span style="width:100%"></span></div>
         ${i.protein_done ? `<p class="ok-line">✓ 단백질 목표 구간 달성</p>` : ``}
         <p class="note">${esc(i.note)}</p>
-      </article>
-
-      <article class="card inject">
-        <div class="inject-left">
-          <span class="ico butter">💉</span>
-          <div>
-            <h3>다음 투약</h3>
-            <p>${esc(inj.date)} (${esc(inj.weekday)}) · ${esc(inj.round)}</p>
-          </div>
-        </div>
-        <div class="inject-right">
-          <b>${esc(inj.dose)}</b>
-          <span class="pill butter">${esc(inj.plan)}</span>
-        </div>
       </article>
     </section>`;
   }
