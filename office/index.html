@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#FBF6EE">
+<meta name="description" content="토토 비서실">
+<title>토토 비서실</title>
+<style>
+  :root{
+    --cream:#FBF6EE;
+    --cream-2:#F5EDE0;
+    --card:#FFFDF9;
+    --ink:#3C3830;
+    --ink-soft:#5B554B;
+    --muted:#8E8679;
+    --line:#EFE5D6;
+    --line-soft:#F5EEE2;
+    --mint:#8CCDB2;
+    --mint-deep:#5FAF8F;
+    --mint-soft:#E4F3EB;
+    --peach:#F2A985;
+    --peach-soft:#FCE8DD;
+    --butter:#EFC173;
+    --butter-soft:#FCF1D9;
+    --lilac:#B4A7DE;
+    --lilac-soft:#EEEAF9;
+    --shadow:0 8px 24px rgba(150,128,95,.09), 0 2px 6px rgba(150,128,95,.05);
+    --shadow-sm:0 3px 10px rgba(150,128,95,.07);
+    --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 80% at 50% -10%, #FFF9F0 0%, rgba(255,249,240,0) 60%),
+      var(--cream);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+    letter-spacing:-.01em;
+    min-height:100vh;
+  }
+  body.locked{overflow:hidden}
+  p,span,h1,h2,h3,h4,td,th,button{word-break:keep-all;overflow-wrap:break-word}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  h1,h2,h3,h4,p{margin:0}
+  .wrap{max-width:480px;margin:0 auto;padding:0 16px}
+
+  /* ---------- 브랜드 마크 (ㅌ) ---------- */
+  .mark{width:34px;height:34px;flex:0 0 auto;display:block}
+  .mark.sm{width:30px;height:30px}
+
+  /* ---------- PIN 잠금 화면 ---------- */
+  .lock{
+    position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:24px 20px;
+    background:var(--cream);overflow:hidden;
+  }
+  .lock-bg{
+    position:absolute;inset:-20%;
+    background:url("assets/office.jpg") center/cover no-repeat;
+    filter:blur(26px) saturate(.95);
+    opacity:.5;transform:scale(1.1);
+  }
+  .lock-bg::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(80% 60% at 50% 40%, rgba(251,246,238,.55), var(--cream) 78%);
+  }
+  .lock-card{
+    position:relative;width:100%;max-width:360px;
+    background:rgba(255,253,249,.92);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.8);
+    border-radius:28px;padding:26px 22px 20px;
+    box-shadow:0 24px 60px rgba(120,98,70,.16), 0 2px 0 rgba(255,255,255,.9) inset;
+    animation:rise .5s cubic-bezier(.2,.8,.25,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .lock-brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .lock-brand h1{font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .lock-brand p{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-top:2px}
+  .lock-title{font-size:20px;font-weight:800;text-align:center;letter-spacing:-.03em;margin:6px 0 6px}
+  .lock-sub{font-size:12.5px;color:var(--muted);text-align:center;margin-bottom:18px}
+  .dots{display:flex;justify-content:center;gap:12px;margin:4px 0 6px;height:34px;align-items:center}
+  .dot{width:13px;height:13px;border-radius:50%;background:#fff;border:1.5px solid #E2D6C3;transition:.18s ease}
+  .dot.on{background:var(--mint);border-color:var(--mint);transform:scale(1.12);box-shadow:0 0 0 4px rgba(140,205,178,.16)}
+  .lock-msg{font-size:12px;text-align:center;color:var(--muted);min-height:18px;margin-bottom:12px;transition:color .2s}
+  .lock-msg.err{color:#D9724E;font-weight:700}
+  .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+  .key{
+    height:52px;border-radius:16px;background:#fff;border:1px solid var(--line-soft);
+    font-size:19px;font-weight:700;color:var(--ink);box-shadow:var(--shadow-sm);
+    transition:transform .1s ease, background .15s ease;
+  }
+  .key:active{transform:scale(.96);background:var(--cream-2)}
+  .key.wide{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .key.go{background:linear-gradient(180deg,#9BD7BE,#7FC7A9);color:#fff;border-color:transparent;font-size:13px;font-weight:800;letter-spacing:.02em}
+  .remember{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;color:var(--muted);user-select:none;cursor:pointer}
+  .remember input{appearance:none;width:16px;height:16px;border-radius:5px;border:1.5px solid #DDD0BC;background:#fff;position:relative;margin:0}
+  .remember input:checked{background:var(--mint);border-color:var(--mint)}
+  .remember input:checked::after{content:"";position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .lock-foot{position:relative;margin-top:18px;font-size:11px;color:#9C9284;letter-spacing:.01em;text-align:center;line-height:1.6}
+  .shake{animation:shake .38s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+  .boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--cream);z-index:60;gap:10px;color:var(--muted);font-size:13px}
+  .spinner{width:16px;height:16px;border-radius:50%;border:2px solid #E4D9C8;border-top-color:var(--mint-deep);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- 앱 상단 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    max-width:480px;margin:0 auto;
+    padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+    background:linear-gradient(180deg, rgba(251,246,238,.99) 70%, rgba(251,246,238,.9) 100%);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .tb-left{display:flex;align-items:center;gap:9px}
+  .tb-kicker{font-size:10.5px;font-weight:700;color:var(--mint-deep);letter-spacing:.08em}
+  .tb-date{font-size:14px;font-weight:800;letter-spacing:-.02em}
+  .lock-btn{
+    display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ink-soft);
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 11px;box-shadow:var(--shadow-sm);
+  }
+  .lock-btn:active{transform:scale(.97)}
+
+  /* ---------- 히어로 ---------- */
+  .hero{position:relative;padding-top:2px}
+  .hero-media{
+    position:relative;border-radius:26px;overflow:hidden;
+    box-shadow:0 16px 40px rgba(150,128,95,.14);
+    background:var(--cream-2);aspect-ratio:1/1;
+  }
+  .hero-media img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-media::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(255,250,242,0) 55%, rgba(255,250,242,.85) 88%, #FFFAF2 100%);
+  }
+  .hero-card{
+    position:relative;margin:-72px 10px 0;
+    background:rgba(255,253,249,.94);backdrop-filter:blur(8px);
+    border:1px solid #FFF;border-radius:24px;padding:16px 16px 14px;
+    box-shadow:var(--shadow);
+  }
+  .hero-kicker{font-size:10.5px;font-weight:800;color:var(--mint-deep);letter-spacing:.09em;margin-bottom:5px}
+  .hero-card h2{font-size:20px;font-weight:800;letter-spacing:-.035em}
+  .hero-sub{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}
+  .chip{
+    background:#fff;border:1px solid var(--line-soft);border-radius:15px;padding:9px 8px 8px;
+    box-shadow:var(--shadow-sm);text-align:center;
+  }
+  .chip .cl{font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;display:block;margin-bottom:3px;white-space:nowrap}
+  .chip .cv{font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+  .chip .cv i{font-size:9.5px;font-style:normal;font-weight:700;color:var(--muted);margin-left:1px}
+  .chip .cn{font-size:9px;color:#A79C8B;display:block;margin-top:3px;letter-spacing:-.02em}
+  .chip.mint{background:linear-gradient(180deg,#F3FBF6,#fff)}
+  .chip.peach{background:linear-gradient(180deg,#FFF6F0,#fff)}
+  .chip.butter{background:linear-gradient(180deg,#FFFAEC,#fff)}
+
+  /* ---------- 탭 ---------- */
+  .tabs-wrap{position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:19;padding:14px 0 10px;background:linear-gradient(180deg,var(--cream) 62%,rgba(251,246,238,0))}
+  .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 2px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;
+    padding:9px 5px;border-radius:999px;background:#fff;border:1px solid var(--line);
+    font-size:11.5px;font-weight:700;color:var(--ink-soft);box-shadow:var(--shadow-sm);
+    transition:.18s ease;white-space:nowrap;
+  }
+  .tab .ti{font-size:12.5px;line-height:1}
+  .tab.on{background:linear-gradient(180deg,#8FD0B6,#79C2A4);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(121,194,164,.32)}
+  .tab .cnt{font-size:9px;font-weight:800;background:var(--cream-2);color:var(--muted);border-radius:999px;padding:1px 4px;margin-left:0}
+  .tab.on .cnt{background:rgba(255,255,255,.28);color:#fff}
+
+  /* ---------- 카드 공통 ---------- */
+  .panel{display:none;animation:fade .25s ease both}
+  .panel.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .card{
+    background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:15px;margin-bottom:11px;box-shadow:var(--shadow);
+  }
+  .card-head{display:flex;align-items:center;gap:10px}
+  .ico{
+    width:38px;height:38px;flex:0 0 auto;border-radius:13px;display:grid;place-items:center;font-size:17px;
+    background:var(--cream-2);
+  }
+  .ico.mint{background:var(--mint-soft)}
+  .ico.peach{background:var(--peach-soft)}
+  .ico.butter{background:var(--butter-soft)}
+  .ico.lilac{background:var(--lilac-soft)}
+  .card-head h3{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .card-head .sub{font-size:11px;color:var(--muted);margin-top:1px}
+  .card-head .right{margin-left:auto;text-align:right}
+  .pill{display:inline-block;font-size:10px;font-weight:800;padding:3.5px 8px;border-radius:999px;letter-spacing:0;white-space:nowrap}
+  .pill.mint{background:var(--mint-soft);color:#488B70}
+  .pill.peach{background:var(--peach-soft);color:#C07351}
+  .pill.butter{background:var(--butter-soft);color:#A6792B}
+  .pill.lilac{background:var(--lilac-soft);color:#6C5CA8}
+  .pill.gray{background:#F2EDE4;color:#8B8172}
+  .card-title{font-size:12.5px;font-weight:800;color:var(--ink-soft);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+  .card-title .dot-s{width:6px;height:6px;border-radius:50%;background:var(--mint)}
+
+  /* 체중 */
+  .weight{display:flex;align-items:flex-end;justify-content:space-between;margin:14px 0 10px}
+  .weight-main .num{font-size:38px;font-weight:800;letter-spacing:-.05em;line-height:.95}
+  .weight-main .unit{font-size:14px;font-weight:700;color:var(--muted);margin-left:3px}
+  .weight-side{text-align:right;font-size:10.5px;color:var(--muted);font-weight:700;line-height:1.7}
+  .weight-side .down{color:var(--mint-deep);font-weight:800}
+  .bar{height:9px;border-radius:99px;background:#F2EBDF;overflow:hidden}
+  .bar > span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9BD8BF,#6FC0A0);transition:width .7s cubic-bezier(.2,.8,.25,1)}
+  .bar.peach > span{background:linear-gradient(90deg,#F7BE9F,#EE9C74)}
+  .bar.butter > span{background:linear-gradient(90deg,#F6D79A,#EDBD6A)}
+  .bar-legend{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-weight:700;margin-top:6px}
+
+  /* 수치 줄 */
+  .kv{display:flex;align-items:baseline;justify-content:space-between;margin:12px 0 6px;font-size:12px;color:var(--muted);font-weight:700}
+  .kv b{font-size:15px;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+  .kv b i{font-style:normal;font-size:10.5px;color:var(--muted);font-weight:700}
+  .ok-line{font-size:11.5px;font-weight:800;color:var(--mint-deep);margin-top:9px;display:flex;align-items:center;gap:5px}
+  .note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:8px;background:var(--cream);border-radius:12px;padding:8px 10px}
+
+  /* 투약 카드 */
+  .inject{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#FFFDF9,#FDF7EC)}
+  .inject-left{display:flex;align-items:center;gap:10px}
+  .inject-left h3{font-size:13.5px;font-weight:800}
+  .inject-left p{font-size:11px;color:var(--muted);margin-top:1px}
+  .inject-right{text-align:right}
+  .inject-right b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .inject-right .pill{margin-top:3px}
+
+  /* 배송 */
+  .filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:11px;padding:1px}
+  .filters::-webkit-scrollbar{display:none}
+  .filter{
+    flex:0 0 auto;font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);color:var(--muted);box-shadow:var(--shadow-sm);
+  }
+  .filter.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .frow{
+    display:flex;align-items:center;gap:11px;padding:11px 12px;background:var(--card);
+    border:1px solid var(--line-soft);border-radius:16px;margin-bottom:8px;box-shadow:var(--shadow-sm);
+  }
+  .frow .emoji{width:34px;height:34px;border-radius:11px;background:var(--cream);display:grid;place-items:center;font-size:16px;flex:0 0 auto}
+  .frow .fname{font-size:12.5px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+  .frow .fvendor{font-size:10px;color:var(--muted);margin-top:2px;font-weight:600}
+  .frow .badge{margin-left:auto;flex:0 0 auto}
+  .amount{font-size:26px;font-weight:800;letter-spacing:-.04em}
+  .empty{text-align:center;font-size:11.5px;color:var(--muted);padding:18px 0}
+
+  /* 접이식 */
+  .acc{cursor:pointer;user-select:none}
+  .acc .chev{
+    margin-left:auto;width:24px;height:24px;border-radius:50%;background:var(--cream);
+    display:grid;place-items:center;transition:transform .25s ease;flex:0 0 auto;
+  }
+  .acc[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+  .acc[aria-expanded="true"] .acc-body{grid-template-rows:1fr}
+  .acc-body > div{overflow:hidden}
+  .acc-inner{padding-top:2px}
+  .chev svg{width:11px;height:11px;stroke:var(--muted);stroke-width:2.4;fill:none}
+
+  /* 매장 */
+  .srow{display:flex;gap:8px;align-items:flex-start;padding:7px 0;font-size:11.5px;color:var(--ink-soft);line-height:1.5}
+  .srow .st{width:16px;height:16px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:9px;margin-top:1px}
+  .st.done{background:var(--mint-soft);color:#4E9477}
+  .st.checking{background:var(--butter-soft);color:#A6792B}
+  .st.pending{background:#F3EFE6;color:#9A9082}
+  .st.note{background:transparent;color:#B7AB99}
+  .store-head .sub{font-size:10.5px;color:var(--muted);margin-top:2px}
+
+  /* 할 일 */
+  .task{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line-soft)}
+  .task:last-child{border-bottom:0;padding-bottom:2px}
+  .cbox{
+    width:21px;height:21px;flex:0 0 auto;border-radius:7px;border:1.6px solid #DCD0BE;background:#fff;
+    display:grid;place-items:center;margin-top:1px;transition:.18s ease;
+  }
+  .cbox svg{width:11px;height:11px;stroke:#fff;stroke-width:3;fill:none;opacity:0;transition:.18s}
+  .task.done .cbox{background:var(--mint);border-color:var(--mint)}
+  .task.done .cbox svg{opacity:1}
+  .task .tmain{flex:1;min-width:0}
+  .task .ttitle{font-size:12.5px;font-weight:700;letter-spacing:-.02em;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .task .tdetail{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+  .task.done .ttitle{color:#AEA492;text-decoration:line-through;text-decoration-color:#CFC4B1}
+  .task.done .tdetail{color:#BCB2A1}
+  .tmeta{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:2px}
+  .tprog{height:7px;border-radius:99px;background:#F2EBDF;overflow:hidden;margin:8px 0 4px}
+  .tprog > span{display:block;height:100%;background:linear-gradient(90deg,#9BD8BF,#6FC0A0);border-radius:99px;transition:width .4s ease}
+
+  /* 집 */
+  .hcard{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);padding:14px 15px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .hcard .htop{display:flex;align-items:center;gap:8px}
+  .hcard h3{font-size:14px;font-weight:800;letter-spacing:-.02em}
+  .hcard .hprice{margin-top:9px;font-size:19px;font-weight:800;letter-spacing:-.03em}
+  .hcard .hprice i{font-style:normal;font-size:11px;color:var(--muted);font-weight:700;margin-left:6px}
+  .htags{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+  .htag{font-size:10px;font-weight:700;background:var(--cream);color:#8B8172;border-radius:99px;padding:4px 9px}
+  .htag.mint{background:var(--mint-soft);color:#4E9477}
+  .htag.peach{background:var(--peach-soft);color:#BC704E}
+  .hnote{font-size:10.5px;color:var(--muted);margin-top:8px}
+  .cmp{width:100%;border-collapse:collapse;font-size:11px;margin-top:10px}
+  .cmp th{font-size:10px;color:var(--muted);font-weight:800;text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+  .cmp td{padding:7px 4px;border-bottom:1px solid var(--line-soft);color:var(--ink-soft);vertical-align:top}
+  .cmp tr:last-child td{border-bottom:0}
+  .cmp td:first-child{color:var(--muted);font-weight:700;width:31%}
+  .alert-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .alert-row .big{font-size:14px;font-weight:800;letter-spacing:-.02em}
+
+  /* 푸터 */
+  .foot{text-align:center;padding:18px 8px calc(28px + env(safe-area-inset-bottom))}
+  .foot p{font-size:10.5px;color:#A99E8D;line-height:1.7}
+  .foot .foot-lock{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:11px;font-weight:700;color:var(--ink-soft);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;box-shadow:var(--shadow-sm)}
+  .section-title{font-size:12px;font-weight:800;color:var(--ink-soft);margin:4px 2px 8px;display:flex;align-items:center;gap:6px}
+  .section-title .line{flex:1;height:1px;background:var(--line)}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<!-- ── 부팅 ─────────────────────────────────────────── -->
+<div class="boot" id="boot"><span class="spinner"></span> 비서실 문 여는 중…</div>
+
+<!-- ── PIN 잠금 화면 ───────────────────────────────── -->
+<section class="lock" id="lock" hidden>
+  <div class="lock-bg" aria-hidden="true"></div>
+  <div class="lock-card" id="lockCard">
+    <div class="lock-brand">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <g fill="#8CCDB2">
+          <rect x="7" y="7" width="26" height="7.6" rx="3.8"/>
+          <rect x="7" y="16.2" width="26" height="7.6" rx="3.8"/>
+          <rect x="7" y="25.4" width="10.4" height="7.6" rx="3.8"/>
+          <rect x="22.6" y="25.4" width="10.4" height="7.6" rx="3.8"/>
+        </g>
+        <g fill="#3C3830">
+          <circle cx="16" cy="10.8" r="1.7"/>
+          <circle cx="24" cy="10.8" r="1.7"/>
+        </g>
+        <path d="M17.6 19.3c1.2 1.5 3.6 1.5 4.8 0" stroke="#3C3830" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div>
+        <h1>토토 비서실</h1>
+        <p>PRIVATE · 專用</p>
+      </div>
+    </div>
+    <h2 class="lock-title">PIN을 입력해 주세요</h2>
+    <p class="lock-sub" id="lockSub">사장님만 열 수 있는 비서실이에요</p>
+    <div class="dots" id="dots" aria-live="polite"></div>
+    <p class="lock-msg" id="lockMsg">숫자 6자리</p>
+    <div class="keypad" id="keypad">
+      <button class="key" data-k="1">1</button>
+      <button class="key" data-k="2">2</button>
+      <button class="key" data-k="3">3</button>
+      <button class="key" data-k="4">4</button>
+      <button class="key" data-k="5">5</button>
+      <button class="key" data-k="6">6</button>
+      <button class="key" data-k="7">7</button>
+      <button class="key" data-k="8">8</button>
+      <button class="key" data-k="9">9</button>
+      <button class="key wide" data-k="del">지우기</button>
+      <button class="key" data-k="0">0</button>
+      <button class="key go" data-k="go">열기</button>
+    </div>
+    <label class="remember">
+      <input type="checkbox" id="remember" checked>
+      <span>이 기기 기억하기</span>
+    </label>
+  </div>
+  <p class="lock-foot">데이터는 PIN으로 암호화되어 저장돼요<br>PIN은 어디에도 저장되지 않아요</p>
+</section>
+
+<!-- ── 대시보드 ────────────────────────────────────── -->
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="tb-left">
+      <svg class="mark sm" viewBox="0 0 40 40" aria-hidden="true">
+        <g fill="#8CCDB2">
+          <rect x="7" y="7" width="26" height="7.6" rx="3.8"/>
+          <rect x="7" y="16.2" width="26" height="7.6" rx="3.8"/>
+          <rect x="7" y="25.4" width="10.4" height="7.6" rx="3.8"/>
+          <rect x="22.6" y="25.4" width="10.4" height="7.6" rx="3.8"/>
+        </g>
+        <circle cx="16" cy="10.8" r="1.7" fill="#3C3830"/>
+        <circle cx="24" cy="10.8" r="1.7" fill="#3C3830"/>
+        <path d="M17.6 19.3c1.2 1.5 3.6 1.5 4.8 0" stroke="#3C3830" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div>
+        <p class="tb-kicker">토토 비서실</p>
+        <h1 class="tb-date" id="tbDate">—</h1>
+      </div>
+    </div>
+    <button class="lock-btn" id="lockBtn" aria-label="잠그기">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      잠금
+    </button>
+  </header>
+
+  <main class="wrap">
+    <!-- 히어로 -->
+    <section class="hero">
+      <div class="hero-media">
+        <picture>
+          <source srcset="assets/office.webp" type="image/webp">
+          <img src="assets/office.jpg" alt="토토가 미니 오피스에서 일하는 모습" width="1024" height="1024" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="hero-card">
+        <p class="hero-kicker">오늘의 비서실 · <span id="heroDay">29일차</span></p>
+        <h2 id="heroGreet">어서 오세요, 사장님</h2>
+        <p class="hero-sub" id="heroSub">오늘 챙길 것만 골라서 모아 뒀어요.</p>
+        <div class="chips" id="heroChips"></div>
+      </div>
+    </section>
+
+    <!-- 탭 -->
+    <div class="tabs-wrap">
+      <nav class="tabs" id="tabs" role="tablist" aria-label="비서실 섹션"></nav>
+    </div>
+
+    <!-- 패널 -->
+    <div id="panels"></div>
+
+    <footer class="foot">
+      <p>데이터는 이 기기에서만 복호화돼요<br>토토가 매일 아침 새로 채워 드려요</p>
+      <p id="updatedAt" style="margin-top:6px">—</p>
+      <button class="foot-lock" id="lockBtn2">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        비서실 잠그기
+      </button>
+    </footer>
+  </main>
+</div>
+
+<!-- 암호문 (index.html을 파일로 직접 열 때용 · 없으면 조용히 넘어감) -->
+<script src="data.enc.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const STORE = { key: "totomi.office.key", checks: "totomi.office.checks", tab: "totomi.office.tab" };
+
+  const state = { blob: null, key: null, data: null, tab: "diet", filter: "all", checks: {} };
+
+  /* ---------- base64 <-> bytes ---------- */
+  const b64 = {
+    toBytes(s) {
+      const bin = atob(s), out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    },
+    fromBytes(buf) {
+      const b = new Uint8Array(buf);
+      let s = "";
+      for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+      return btoa(s);
+    }
+  };
+
+  /* ---------- 암호 해제 ---------- */
+  async function deriveKey(pin, kdf) {
+    const subtle = crypto.subtle;
+    const base = await subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]);
+    return subtle.deriveKey(
+      { name: "PBKDF2", salt: b64.toBytes(kdf.salt), iterations: kdf.iterations, hash: kdf.hash || "SHA-256" },
+      base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]
+    );
+  }
+  async function decryptWith(key, blob) {
+    const aad = new TextEncoder().encode(blob.cipher.aad || "totomi-office-v1");
+    const plain = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: b64.toBytes(blob.cipher.iv), additionalData: aad, tagLength: 128 },
+      key, b64.toBytes(blob.payload)
+    );
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
+  async function loadBlob() {
+    if (window.__OFFICE_DATA__ && window.__OFFICE_DATA__.payload) return window.__OFFICE_DATA__;
+    try {
+      const res = await fetch("data.enc.json", { cache: "no-store" });
+      if (res.ok) return await res.json();
+    } catch (_) { /* 파일로 직접 연 경우 */ }
+    return null;
+  }
+
+  /* ---------- 잠금 화면 ---------- */
+  const lockEl = $("#lock"), lockCard = $("#lockCard"), dotsEl = $("#dots"),
+        msgEl = $("#lockMsg"), subEl = $("#lockSub"), bootEl = $("#boot");
+  let pinBuf = "";
+  let pinLen = 6;
+  let busy = false;
+
+  function drawDots() {
+    dotsEl.innerHTML = Array.from({ length: pinLen }, (_, i) =>
+      `<span class="dot${i < pinBuf.length ? " on" : ""}"></span>`).join("");
+  }
+  function setMsg(text, isErr) {
+    msgEl.textContent = text;
+    msgEl.classList.toggle("err", !!isErr);
+  }
+  function resetPin(keepMsg) {
+    pinBuf = ""; drawDots();
+    if (!keepMsg) setMsg(`숫자 ${pinLen}자리`);
+  }
+  function shake() {
+    lockCard.classList.remove("shake");
+    void lockCard.offsetWidth;
+    lockCard.classList.add("shake");
+  }
+
+  async function tryUnlock(pin) {
+    if (busy) return;
+    busy = true;
+    setMsg("확인 중…");
+    try {
+      const key = await deriveKey(pin, state.blob.kdf);
+      const data = await decryptWith(key, state.blob);
+      state.key = key;
+      if ($("#remember").checked) {
+        try { localStorage.setItem(STORE.key, b64.fromBytes(await crypto.subtle.exportKey("raw", key))); } catch (_) {}
+      } else {
+        localStorage.removeItem(STORE.key);
+      }
+      openApp(data);
+    } catch (err) {
+      resetPin(true);
+      setMsg("PIN이 맞지 않아요", true);
+      shake();
+      if (navigator.vibrate) navigator.vibrate(40);
+    } finally {
+      busy = false;
+    }
+  }
+
+  function pressKey(k) {
+    if (busy) return;
+    if (k === "del") { pinBuf = pinBuf.slice(0, -1); drawDots(); setMsg(`숫자 ${pinLen}자리`); return; }
+    if (k === "go") {
+      if (pinBuf.length === 0) { shake(); return; }
+      tryUnlock(pinBuf);
+      return;
+    }
+    if (!/^\d$/.test(k) || pinBuf.length >= pinLen) return;
+    pinBuf += k;
+    drawDots();
+    setMsg(`숫자 ${pinLen}자리`);
+    if (pinBuf.length === pinLen) setTimeout(() => tryUnlock(pinBuf), 120);
+  }
+
+  $("#keypad").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-k]");
+    if (btn) pressKey(btn.dataset.k);
+  });
+  addEventListener("keydown", (e) => {
+    if (lockEl.hidden) return;
+    if (/^\d$/.test(e.key)) { pressKey(e.key); }
+    else if (e.key === "Backspace") { e.preventDefault(); pressKey("del"); }
+    else if (e.key === "Enter") { pressKey("go"); }
+  });
+
+  /* ---------- 앱 ---------- */
+  function openApp(data) {
+    state.data = data;
+    pinLen = (data.meta && data.meta.pin_length) || 6;
+    try { state.checks = JSON.parse(localStorage.getItem(STORE.checks) || "{}"); } catch (_) { state.checks = {}; }
+    const savedTab = localStorage.getItem(STORE.tab);
+    if (savedTab && SECTIONS.some(s => s.id === savedTab)) state.tab = savedTab;
+
+    document.body.classList.remove("locked");
+    lockEl.hidden = true;
+    $("#app").hidden = false;
+    $("#boot").hidden = true;
+    renderShell();
+    requestAnimationFrame(() => { bootEl.style.display = "none"; });
+  }
+
+  function lockNow() {
+    state.key = null; state.data = null;
+    try { localStorage.removeItem(STORE.key); } catch (_) {}
+    $("#app").hidden = true;
+    lockEl.hidden = false;
+    document.body.classList.add("locked");
+    resetPin();
+    subEl.textContent = "사장님만 열 수 있는 비서실이에요";
+    window.scrollTo(0, 0);
+  }
+
+  $("#lockBtn").addEventListener("click", lockNow);
+  $("#lockBtn2").addEventListener("click", lockNow);
+
+  /* ---------- 렌더 ---------- */
+  const SECTIONS = [
+    { id: "diet", label: "식단", icon: "🥗" },
+    { id: "delivery", label: "배송", icon: "📦" },
+    { id: "store", label: "매장", icon: "🛵" },
+    { id: "tasks", label: "할일", icon: "✅" },
+    { id: "housing", label: "집", icon: "🏠" }
+  ];
+
+  const fmtTime = (iso) => {
+    const d = new Date(iso);
+    return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  };
+  const nk = (n) => Number(n).toLocaleString("ko-KR");
+
+  function renderShell() {
+    const d = state.data, m = d.meta;
+    $("#tbDate").textContent = m.day_label;
+    $("#heroDay").textContent = m.day_counter;
+    $("#heroGreet").textContent = m.greeting;
+    $("#heroSub").textContent = m.greeting_sub;
+    $("#updatedAt").textContent = `마지막 갱신 ${fmtTime(m.updated_at)}`;
+
+    $("#heroChips").innerHTML = d.hero.chips.map(c => `
+      <div class="chip ${esc(c.tone)}">
+        <span class="cl">${esc(c.label)}</span>
+        <span class="cv">${esc(c.value)}<i>${esc(c.unit)}</i></span>
+        <span class="cn">${esc(c.note)}</span>
+      </div>`).join("");
+
+    const doneCount = d.tasks.items.filter(t => state.checks[t.id]).length;
+    $("#tabs").innerHTML = SECTIONS.map(s => {
+      const badge = s.id === "tasks" ? `<span class="cnt">${doneCount}/${d.tasks.items.length}</span>` : "";
+      return `<button class="tab${s.id === state.tab ? " on" : ""}" data-tab="${s.id}" role="tab" aria-selected="${s.id === state.tab}">
+        <span class="ti">${s.icon}</span>${esc(s.label)}${badge}</button>`;
+    }).join("");
+
+    $("#panels").innerHTML = [
+      panelDiet(d), panelDelivery(d, state.filter), panelStore(d), panelTasks(d), panelHousing(d)
+    ].join("");
+    $$(".panel").forEach(p => p.classList.toggle("on", p.dataset.panel === state.tab));
+  }
+
+  function switchTab(id) {
+    if (!state.data) return;
+    state.tab = id;
+    localStorage.setItem(STORE.tab, id);
+    $$(".tab").forEach(b => {
+      const on = b.dataset.tab === id;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on);
+    });
+    $$(".panel").forEach(p => p.classList.toggle("on", p.dataset.panel === id));
+    const panels = $("#panels");
+    const top = panels.getBoundingClientRect().top + scrollY - 106;
+    if (top < scrollY - 2) scrollTo({ top, behavior: "smooth" });
+  }
+
+  /* 다이어트 */
+  function panelDiet(d) {
+    const x = d.diet, w = x.weight, i = x.intake, inj = x.injection;
+    const kcalPct = Math.min(100, Math.round(i.kcal / i.kcal_goal * 100));
+    return `
+    <section class="panel" data-panel="diet">
+      <article class="card">
+        <div class="card-head">
+          <span class="ico mint">🥗</span>
+          <div>
+            <h3>${esc(x.title)}</h3>
+            <p class="sub">${esc(x.badge)} · 11/30 (월)</p>
+          </div>
+          <div class="right"><span class="pill mint">-${w.lost}kg</span></div>
+        </div>
+        <div class="weight">
+          <div class="weight-main"><span class="num">${w.current}</span><span class="unit">${w.unit}</span></div>
+          <div class="weight-side">
+            <div>시작 ${w.start}kg</div>
+            <div class="down">▼ ${w.lost}kg</div>
+          </div>
+        </div>
+        <div class="bar"><span style="width:${w.progress_pct}%"></span></div>
+        <div class="bar-legend"><span>목표 ${w.goal}kg</span><span>${w.goal_left}kg 남음</span></div>
+        <p class="note">${esc(w.note)}</p>
+      </article>
+
+      <article class="card">
+        <div class="card-title"><span class="dot-s"></span>${esc(i.label)}</div>
+        <div class="kv"><span>칼로리</span><b>${nk(i.kcal)} <i>/ ${nk(i.kcal_goal)} kcal</i></b></div>
+        <div class="bar peach"><span style="width:${kcalPct}%"></span></div>
+        <div class="kv"><span>단백질</span><b>${i.protein} <i>/ ${i.protein_min}–${i.protein_max} g</i></b></div>
+        <div class="bar mint"><span style="width:100%"></span></div>
+        ${i.protein_done ? `<p class="ok-line">✓ 단백질 목표 구간 달성</p>` : ``}
+        <p class="note">${esc(i.note)}</p>
+      </article>
+
+      <article class="card inject">
+        <div class="inject-left">
+          <span class="ico butter">💉</span>
+          <div>
+            <h3>다음 투약</h3>
+            <p>${esc(inj.date)} (${esc(inj.weekday)}) · ${esc(inj.round)}</p>
+          </div>
+        </div>
+        <div class="inject-right">
+          <b>${esc(inj.dose)}</b>
+          <span class="pill butter">${esc(inj.plan)}</span>
+        </div>
+      </article>
+    </section>`;
+  }
+
+  /* 배송 */
+  function panelDelivery(d, filter) {
+    const x = d.delivery;
+    const counts = { all: x.items.length };
+    x.items.forEach(it => counts[it.bucket] = (counts[it.bucket] || 0) + 1);
+    const list = x.items.filter(it => it.bucket !== "settle" && (filter === "all" || it.bucket === filter));
+    const showSettle = filter === "all" || filter === "settle";
+    return `
+    <section class="panel" data-panel="delivery">
+      <div class="filters">
+        ${x.filters.map(f => `<button class="filter${f.id === filter ? " on" : ""}" data-filter="${f.id}">${esc(f.label)} ${counts[f.id] || 0}</button>`).join("")}
+      </div>
+      ${list.length ? list.map(it => `
+        <div class="frow">
+          <span class="emoji">${it.emoji}</span>
+          <div>
+            <div class="fname">${esc(it.name)}</div>
+            <div class="fvendor">${esc(it.vendor)} · ${esc(it.when)}</div>
+            ${it.note ? `<div class="fvendor" style="color:#A99E8D">${esc(it.note)}</div>` : ``}
+          </div>
+          <span class="badge"><span class="pill ${it.bucket === "today" ? "peach" : it.bucket === "settle" ? "lilac" : "mint"}">${esc(it.badge)}</span></span>
+        </div>`).join("") : (showSettle ? "" : `<p class="empty">이 조건에 맞는 게 없어요</p>`)}
+      ${showSettle ? `
+      <div class="card" style="margin-top:4px;background:linear-gradient(140deg,#FFF9F0,#FDF4E6)">
+        <div class="card-head" style="align-items:flex-start">
+          <span class="ico lilac">🛍️</span>
+          <div>
+            <h3>구매확정 대기</h3>
+            <p class="sub">네이버페이 · 12/04 (금) 자동확정</p>
+          </div>
+          <div class="right"><span class="pill lilac">D-4</span></div>
+        </div>
+        <div style="margin-top:10px;display:flex;align-items:baseline;justify-content:space-between">
+          <span class="amount">108,600<span style="font-size:13px;font-weight:700;color:#8E8679">원</span></span>
+          <span style="font-size:10.5px;color:#8E8679;font-weight:700;text-align:right;line-height:1.5">자동확정 전에<br>리뷰 · 포인트 체크</span>
+        </div>
+      </div>` : ``}
+    </section>`;
+  }
+
+  /* 매장 */
+  function panelStore(d) {
+    const x = d.store;
+    const tone = { done: "mint", checking: "butter", pending: "gray" };
+    return `
+    <section class="panel" data-panel="store">
+      ${x.channels.map(c => {
+        return `
+        <article class="card acc" data-acc aria-expanded="false">
+          <div class="card-head store-head">
+            <span class="ico ${tone[c.status] === "gray" ? "" : tone[c.status]}">${c.emoji}</span>
+            <div>
+              <h3>${esc(c.name)}</h3>
+              <p class="sub">${esc(c.summary || "")}</p>
+            </div>
+            <span class="pill ${tone[c.status] || "gray"}">${esc(c.status_label)}</span>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+          </div>
+          <div class="acc-body"><div><div class="acc-inner" style="padding-top:8px">
+            ${c.handle ? `<p style="font-size:10.5px;color:#8E8679;font-weight:700;margin-bottom:4px">${esc(c.handle)}</p>` : ``}
+            ${c.rows.map(r => `
+              <div class="srow">
+                <span class="st ${esc(r.state)}">${r.state === "done" ? "✓" : r.state === "checking" ? "·" : r.state === "pending" ? "–" : ""}</span>
+                <span style="${r.state === "note" ? "color:#A99E8D;font-size:10.5px;padding-left:1px" : ""}">${esc(r.text)}</span>
+              </div>`).join("")}
+          </div></div></div>
+        </article>`;
+      }).join("")}
+    </section>`;
+  }
+
+  /* 할 일 */
+  function panelTasks(d) {
+    const items = d.tasks.items.slice().sort((a, b) => a.sort - b.sort);
+    const done = items.filter(t => state.checks[t.id]).length;
+    const pct = Math.round(done / items.length * 100);
+    return `
+    <section class="panel" data-panel="tasks">
+      <article class="card">
+        <div class="card-head">
+          <span class="ico mint">✅</span>
+          <div>
+            <h3>${esc(d.tasks.title)}</h3>
+            <p class="sub">${esc(d.tasks.sub)}</p>
+          </div>
+          <div class="right"><span class="pill ${done === items.length ? "mint" : "peach"}">${done} / ${items.length}</span></div>
+        </div>
+        <div class="tprog"><span style="width:${pct}%"></span></div>
+        <div style="margin-top:8px">
+          ${items.map(t => `
+            <div class="task${state.checks[t.id] ? " done" : ""}" data-check="${esc(t.id)}" role="checkbox" aria-checked="${!!state.checks[t.id]}" tabindex="0">
+              <span class="cbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+              <div class="tmain">
+                <div class="ttitle">${esc(t.title)}<span class="pill ${esc(t.tone)}">${esc(t.badge)}</span></div>
+                <div class="tdetail">${esc(t.detail)}</div>
+              </div>
+            </div>`).join("")}
+        </div>
+      </article>
+      <p style="font-size:10.5px;color:#A99E8D;text-align:center;margin:2px 8px 14px;line-height:1.6">체크한 항목은 이 기기에 저장돼요 · 밀린 항목은 다음 브리핑에서 다시 알려 드릴게요</p>
+    </section>`;
+  }
+
+  /* 집 */
+  function panelHousing(d) {
+    const x = d.housing;
+    const [a, b] = x.candidates;
+    return `
+    <section class="panel" data-panel="housing">
+      ${x.candidates.map(c => `
+        <article class="hcard">
+          <div class="htop">
+            <span class="ico ${c.tone}">🏠</span>
+            <div>
+              <h3>${esc(c.name)}</h3>
+              <p class="sub" style="font-size:10.5px;color:#8E8679;margin-top:1px">${esc(c.area)} ${esc(c.structure)}</p>
+            </div>
+            <div class="right"><span class="pill ${c.tone}">${esc(c.built)}</span></div>
+          </div>
+          <div class="hprice">${esc(c.deposit)} / ${esc(c.rent)}<i>만 원</i></div>
+          <div class="htags">${c.tags.map(t => `<span class="htag ${c.tone}">${esc(t)}</span>`).join("")}</div>
+          <p class="hnote">${esc(c.note)}</p>
+        </article>`).join("")}
+
+      <article class="card acc" data-acc aria-expanded="false">
+        <div class="card-head">
+          <span class="ico butter">⚖️</span>
+          <div><h3>나란히 비교</h3><p class="sub">보증금 · 월세 · 연식</p></div>
+          <span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </div>
+        <div class="acc-body"><div><div class="acc-inner">
+          <table class="cmp">
+            <thead><tr><th></th><th>${esc(a.name)}</th><th>${esc(b.name)}</th></tr></thead>
+            <tbody>
+              ${x.compare.rows.map(r => `<tr><td>${esc(r.label)}</td><td>${esc(r.a)}</td><td>${esc(r.b)}</td></tr>`).join("")}
+            </tbody>
+          </table>
+          <p class="note" style="margin-top:10px">${esc(x.compare.note)}</p>
+        </div></div></div>
+      </article>
+
+      <article class="card" style="background:linear-gradient(140deg,#F6FBF7,#FFFDF9)">
+        <div class="card-head">
+          <span class="ico mint">🔔</span>
+          <div><h3>${esc(x.alert.label)}</h3><p class="sub">${esc(x.alert.cycle)}</p></div>
+          <div class="right"><span class="pill mint">${esc(x.alert.when)}</span></div>
+        </div>
+      </article>
+    </section>`;
+  }
+
+  /* ---------- 이벤트 ---------- */
+  $("#panels").addEventListener("click", (e) => {
+    const tab = e.target.closest("[data-tab]");
+    if (tab) { switchTab(tab.dataset.tab); return; }
+
+    const filter = e.target.closest("[data-filter]");
+    if (filter) {
+      state.filter = filter.dataset.filter;
+      const html = panelDelivery(state.data, state.filter);
+      const holder = document.createElement("div");
+      holder.innerHTML = html;
+      const fresh = holder.firstElementChild;
+      fresh.classList.add("on");
+      $('[data-panel="delivery"]').replaceWith(fresh);
+      return;
+    }
+
+    const acc = e.target.closest("[data-acc]");
+    if (acc) {
+      const open = acc.getAttribute("aria-expanded") === "true";
+      acc.setAttribute("aria-expanded", String(!open));
+      return;
+    }
+
+    const task = e.target.closest("[data-check]");
+    if (task) {
+      const id = task.dataset.check;
+      state.checks[id] = !state.checks[id];
+      localStorage.setItem(STORE.checks, JSON.stringify(state.checks));
+      renderTasksPanel();
+      renderTaskBadge();
+      if (navigator.vibrate) navigator.vibrate(8);
+    }
+  });
+  $("#panels").addEventListener("keydown", (e) => {
+    if ((e.key === " " || e.key === "Enter") && e.target.matches("[data-check]")) {
+      e.preventDefault(); e.target.click();
+    }
+    if ((e.key === " " || e.key === "Enter") && e.target.matches("[data-acc]")) {
+      e.preventDefault(); e.target.click();
+    }
+  });
+
+  $("#tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tab]");
+    if (b) switchTab(b.dataset.tab);
+  });
+
+  function renderTasksPanel() {
+    const holder = document.createElement("div");
+    holder.innerHTML = panelTasks(state.data);
+    const fresh = holder.firstElementChild;
+    fresh.classList.add("on");
+    $('[data-panel="tasks"]').replaceWith(fresh);
+  }
+  function renderTaskBadge() {
+    const items = state.data.tasks.items;
+    const done = items.filter(t => state.checks[t.id]).length;
+    const badge = $('.tab[data-tab="tasks"] .cnt');
+    if (badge) badge.textContent = `${done}/${items.length}`;
+  }
+
+  /* ---------- 시작 ---------- */
+  (async () => {
+    state.blob = await loadBlob();
+    if (!state.blob) {
+      bootEl.innerHTML = `<div style="text-align:center;padding:0 24px;line-height:1.7">
+        <p style="font-weight:800;color:#3C3830;font-size:14px">데이터 파일을 찾을 수 없어요</p>
+        <p style="font-size:12px;margin-top:6px">data.enc.json 이 index.html 과 같은 폴더에 있는지 확인해 주세요.</p></div>`;
+      return;
+    }
+    // 저장된 키로 바로 열기
+    const saved = (() => { try { return localStorage.getItem(STORE.key); } catch (_) { return null; } })();
+    if (saved) {
+      try {
+        const key = await crypto.subtle.importKey("raw", b64.toBytes(saved), { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+        const data = await decryptWith(key, state.blob);
+        state.key = key;
+        bootEl.style.display = "none";
+        openApp(data);
+        return;
+      } catch (_) {
+        try { localStorage.removeItem(STORE.key); } catch (e) {}
+      }
+    }
+    pinLen = state.blob.pin_length || 6;
+    pinBuf = ""; drawDots();
+    subEl.textContent = "사장님만 열 수 있는 비서실이에요";
+    setMsg(`숫자 ${pinLen}자리`);
+    bootEl.style.display = "none";
+    lockEl.hidden = false;
+  })();
+})();
+</script>
+</body>
+</html>
