@@ -1,0 +1,3183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F5132">
+<title>장사체크 · 내 사업의 숫자를 제대로 알아가는 첫걸음</title>
+<meta name="description" content="자영업 고민상담소 장사체크 — 월간 간편 경영진단, 일별 누적 경영관리, 상품별 원가분석, 경영 시뮬레이션. 회원가입 없이 브라우저에만 저장되는 소상공인 경영관리 웹앱.">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f4f6f5; --card:#ffffff; --ink:#12211a; --ink-2:#2b3a33; --muted:#617069;
+  --line:#e3e9e5; --line-2:#eef2ef;
+  --green:#0F5132; --green-2:#146c43; --green-3:#1f8a57; --green-soft:#e9f4ee; --green-soft-2:#f2f9f5;
+  --red:#b42318; --red-soft:#fdecea; --amber:#a15c00; --amber-soft:#fff6e2;
+  --blue:#1e4f7a; --shadow:0 1px 2px rgba(18,33,26,.04),0 10px 28px rgba(18,33,26,.05);
+  --r:16px; --r-sm:10px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,"Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-.02em}
+p{margin:0}
+button{font-family:inherit}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ---------- header ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px;cursor:pointer;border-radius:12px;text-align:left}
+.logo:hover{background:var(--green-soft-2)}
+.logo-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(150deg,var(--green-2),var(--green));display:grid;place-items:center;flex:none;box-shadow:0 2px 6px rgba(15,81,50,.25)}
+.logo-mark svg{width:20px;height:20px;display:block}
+.logo-txt{display:flex;flex-direction:column;line-height:1.15}
+.logo-txt b{font-size:16px;letter-spacing:-.03em}
+.logo-txt span{font-size:11px;color:var(--muted);letter-spacing:0}
+.topbar-sp{flex:1}
+.topbar-note{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green-3);display:inline-block;flex:none}
+.dot.saved{background:var(--green-3)}
+@media(max-width:520px){.topbar-note{display:none}}
+@media(max-width:640px){
+  .page-head{display:block}
+  .page-head .back{margin-bottom:10px}
+  .page-head .head-actions{margin-top:12px;margin-left:0}
+  .page-title{font-size:22px}
+}
+
+/* ---------- generic ---------- */
+.view{padding:22px 0 64px}
+.page-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  padding:8px 12px;border-radius:999px;font-size:13px;cursor:pointer;font-weight:600}
+.back:hover{border-color:#cfdad3;background:#fbfdfb}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--green-2);
+  background:var(--green-soft);border:1px solid #d5e8dd;padding:4px 10px;border-radius:999px}
+.page-title{font-size:25px;font-weight:800;letter-spacing:-.035em;margin-top:8px}
+.page-sub{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:640px}
+.head-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 18px 16px;margin-bottom:14px}
+.card-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card-h h3{font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+.card-h .sub{font-size:12px;color:var(--muted)}
+.card-h .right{margin-left:auto;display:flex;gap:6px;align-items:center}
+.stepno{width:24px;height:24px;border-radius:8px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.tiny{font-size:11.5px}
+.hr{height:1px;background:var(--line-2);margin:14px 0}
+.note{font-size:12px;color:var(--muted);background:#f8faf9;border:1px dashed #dbe5df;border-radius:10px;padding:9px 11px;margin-top:10px;line-height:1.5}
+.note.warn{background:var(--amber-soft);border-color:#f0d9a8;color:#7a4b00}
+.note.bad{background:var(--red-soft);border-color:#f6cdc8;color:#8e2b22}
+.note.good{background:var(--green-soft-2);border-color:#cfe7da;color:#14512f}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid transparent;line-height:1.4}
+.badge.g{background:var(--green-soft);color:var(--green);border-color:#cfe7da}
+.badge.r{background:var(--red-soft);color:var(--red);border-color:#f6cdc8}
+.badge.a{background:var(--amber-soft);color:var(--amber);border-color:#f0d9a8}
+.badge.n{background:#f2f4f3;color:var(--muted);border-color:#e3e9e5}
+.badge.b{background:#eef4fa;color:var(--blue);border-color:#d3e2ef}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  font-size:13.5px;font-weight:700;padding:10px 14px;border-radius:11px;cursor:pointer;white-space:nowrap;transition:.12s}
+.btn:hover{border-color:#c6d4cb;background:#fbfdfb}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary:hover{background:var(--green-2);border-color:var(--green-2)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--green-2)}
+.btn.ghost:hover{background:var(--green-soft-2)}
+.btn.danger{color:var(--red);border-color:#f0ccc8}
+.btn.danger:hover{background:#fdf3f2}
+.btn.sm{padding:7px 10px;font-size:12.5px;border-radius:9px}
+.btn.xs{padding:5px 8px;font-size:11.5px;border-radius:8px}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.iconbtn{border:1px solid var(--line);background:#fff;width:30px;height:30px;border-radius:8px;display:inline-grid;place-items:center;cursor:pointer;color:var(--muted)}
+.iconbtn:hover{background:#fbfdfb;color:var(--ink)}
+
+/* ---------- forms ---------- */
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field>label,.lbl{font-size:12px;font-weight:700;color:#43554b}
+.in,select.in,textarea.in{width:100%;border:1px solid var(--line);background:#fff;border-radius:var(--r-sm);
+  padding:10px 11px;font-size:14.5px;color:var(--ink);font-family:inherit;min-height:42px;transition:.12s}
+.in:focus{outline:none;border-color:var(--green-3);box-shadow:0 0 0 3px rgba(31,138,87,.13)}
+.in.money{text-align:right;font-variant-numeric:tabular-nums}
+.in.pct{text-align:right}
+textarea.in{min-height:64px;resize:vertical}
+select.in{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23617069' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;padding-right:30px}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:720px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.check{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2);cursor:pointer}
+.check input{width:17px;height:17px;accent-color:var(--green);margin:0}
+.seg{display:inline-flex;background:#f1f4f2;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:7px 12px;border-radius:8px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--green);box-shadow:0 1px 3px rgba(18,33,26,.12)}
+
+/* ---------- line rows (chapter1 fee/opex) ---------- */
+.lines{display:flex;flex-direction:column;gap:7px}
+.line{display:grid;grid-template-columns:1fr 150px 96px;gap:8px;align-items:center}
+.line .nm{font-size:13.5px;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.line .in{min-height:40px;padding:8px 10px;font-size:14px}
+.line select.in{font-size:12px;padding:8px 26px 8px 8px;min-height:40px;color:var(--muted)}
+@media(max-width:560px){.line{grid-template-columns:1fr 112px;grid-template-areas:"nm amt" "ty ty";gap:6px}
+  .line .nm{grid-area:nm}.line .amt{grid-area:amt}.line .ty{grid-area:ty;max-width:140px;justify-self:end}
+  .line .ty{font-size:11.5px}}
+.line.total{border-top:1px solid var(--line-2);padding-top:9px;margin-top:3px}
+.line.total .nm{font-weight:800;color:var(--ink)}
+.line.total .val{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;font-size:14.5px}
+.line .val{text-align:right;font-variant-numeric:tabular-nums;font-size:13.5px;color:var(--ink-2)}
+
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#fbfcfb;border:1px solid var(--line-2);border-radius:12px;padding:11px 12px}
+.kpi .k{font-size:11.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:4px;line-height:1.3}
+.kpi .v{font-size:19px;font-weight:800;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kpi .v.neg{color:var(--red)}
+.kpi .v.pos{color:var(--green)}
+.kpi .h{font-size:11px;color:var(--muted);margin-top:2px}
+.kpi.hero{background:linear-gradient(160deg,#f3faf6,#ffffff);border-color:#d9ebe1}
+.kpi.hero .v{font-size:23px}
+.kpi.wide{grid-column:span 2}
+@media(max-width:820px){.kpi.wide{grid-column:span 2}}
+
+/* ---------- charts ---------- */
+.chartbox{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.chartbox{grid-template-columns:1fr;gap:10px}}
+.legend{display:flex;flex-direction:column;gap:6px}
+.legend .li{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.legend .sw{width:9px;height:9px;border-radius:3px;flex:none}
+.legend .nm{color:var(--ink-2)}
+.legend .vl{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.legend .pc{color:var(--muted);font-size:11.5px;width:46px;text-align:right;font-variant-numeric:tabular-nums}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar-row{display:grid;grid-template-columns:120px 1fr 96px;gap:9px;align-items:center;font-size:12.5px}
+.bar-row .nm{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{height:12px;background:#f0f3f1;border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;background:var(--green-2)}
+.bar-row .vl{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+@media(max-width:520px){.bar-row{grid-template-columns:88px 1fr 88px;gap:6px;font-size:10.5px}.bar-row .vl{line-height:1.25}}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+.tbl-wrap.scroll{max-height:340px;overflow-y:auto}
+.tbl-wrap.scroll table.tbl thead th{position:sticky;top:0;z-index:1;box-shadow:inset 0 -1px 0 var(--line)}
+table.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+table.tbl th{background:#f8faf9;color:var(--muted);font-weight:700;font-size:11.5px;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.tbl td{padding:9px 10px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.r,table.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+table.tbl tr.empty td{color:var(--muted);text-align:center;padding:20px}
+@media(max-width:640px){
+  table.tbl{min-width:0 !important}
+  table.tbl .m-hide{display:none}
+  table.tbl th,table.tbl td{padding:7px 5px;font-size:11.5px}
+  table.tbl th{font-size:10.5px}
+  .chip{font-size:10px;padding:1px 5px}
+  .acts{gap:2px}
+  .iconbtn{width:26px;height:26px;border-radius:7px;font-size:12px}
+  table.tbl.compact th,table.tbl.compact td{padding:6px 3px;font-size:10.5px}
+  table.tbl.compact th{font-size:9.5px}
+  table.tbl.compact .iconbtn{width:24px;height:24px}
+}
+table.tbl tfoot td{background:#fbfcfb;font-weight:800;border-top:1px solid var(--line)}
+.tbl .acts{display:flex;gap:4px;justify-content:flex-end}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:#f2f4f3;color:var(--muted)}
+
+/* ---------- home ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(155deg,#0F5132 0%,#146c43 52%,#1c7a4d 100%);color:#fff;border-radius:22px;padding:30px 28px 26px;margin-bottom:16px;box-shadow:0 14px 34px rgba(15,81,50,.22)}
+.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::before{content:"";position:absolute;right:40px;bottom:-120px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero .tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.02em;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);padding:5px 10px;border-radius:999px}
+.hero h1{font-size:31px;font-weight:800;letter-spacing:-.045em;margin-top:14px}
+.hero p{color:rgba(255,255,255,.86);font-size:14px;margin-top:8px;max-width:520px}
+.hero .mini{display:flex;gap:16px;margin-top:18px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.8)}
+.hero .mini b{color:#fff;font-weight:700}
+@media(max-width:600px){.hero{padding:24px 20px 22px;border-radius:18px}.hero h1{font-size:25px}}
+.cards4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.cards4{grid-template-columns:1fr}.mcard .go{margin-top:14px;padding-top:0}}
+.mcard{position:relative;display:flex;flex-direction:column;gap:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;text-align:left;box-shadow:var(--shadow);transition:.15s;overflow:hidden}
+.mcard:hover{border-color:#c9dbd0;transform:translateY(-2px);box-shadow:0 12px 30px rgba(18,33,26,.09)}
+.mcard .no{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--green-2)}
+.mcard .ic{width:40px;height:40px;border-radius:12px;background:var(--green-soft);display:grid;place-items:center;margin:10px 0 10px}
+.mcard .ic svg{width:21px;height:21px;stroke:var(--green);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mcard h3{font-size:17px;font-weight:800;letter-spacing:-.03em}
+.mcard p{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+.mcard .go{display:flex;align-items:center;gap:5px;margin-top:auto;padding-top:14px;font-size:12.5px;font-weight:800;color:var(--green-2)}
+.mcard .stat{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+@media(max-width:700px){.status{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.status .st{background:#fbfcfb;border:1px solid var(--line-2);border-radius:11px;padding:9px 11px}
+.status .st b{display:block;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.status .st span{font-size:11.5px;color:var(--muted)}
+.banner{display:flex;align-items:center;gap:10px;background:var(--amber-soft);border:1px solid #f0d9a8;color:#7a4b00;padding:10px 13px;border-radius:12px;font-size:12.5px;margin-bottom:14px;flex-wrap:wrap}
+.banner .sp{flex:1}
+@media(max-width:640px){.banner{flex-direction:column;align-items:flex-start;gap:8px}.banner .sp{flex:none}.banner .btn{width:100%}}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.foot{color:var(--muted);font-size:11.5px;line-height:1.7;padding:18px 2px 0;border-top:1px solid var(--line);margin-top:22px}
+
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(15,28,21,.42);backdrop-filter:blur(2px);z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:640px){.overlay{align-items:center;padding:24px}}
+.modal{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.2)}
+@media(min-width:640px){.modal{border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.24)}}
+.modal-h{position:sticky;top:0;background:#fff;padding:16px 18px 12px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;gap:10px;z-index:2}
+.modal-h h3{font-size:16px;font-weight:800}
+.modal-h .x{margin-left:auto}
+.modal-b{padding:16px 18px}
+.modal-f{position:sticky;bottom:0;background:#fff;padding:12px 18px;border-top:1px solid var(--line-2);display:flex;gap:8px;justify-content:flex-end}
+.pop{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#12211a;color:#fff;font-size:13px;font-weight:600;
+  padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
+.pop.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- misc ---------- */
+.monthbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.monthbar .in{width:auto;min-width:150px}
+.empty{padding:26px 12px;text-align:center;color:var(--muted);font-size:13px}
+.empty .big{font-size:15px;font-weight:700;color:var(--ink-2);margin-bottom:4px}
+.plist{display:flex;flex-direction:column;gap:10px}
+.prow{border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:#fff}
+.prow .ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.prow .ph b{font-size:14.5px;letter-spacing:-.02em}
+.prow .ph .sp{flex:1}
+.prow .pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(max-width:640px){.prow .pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mini-kpi{background:#fbfcfb;border:1px solid var(--line-2);border-radius:10px;padding:8px 10px}
+.mini-kpi .k{font-size:11px;color:var(--muted)}
+.mini-kpi .v{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:1px}
+.mini-kpi .v.neg{color:var(--red)}
+.mini-kpi .v.pos{color:var(--green)}
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.split2{grid-template-columns:1fr}}
+.matitem{display:grid;grid-template-columns:minmax(0,1.4fr) 88px 78px 96px 60px;gap:7px;align-items:center}
+@media(max-width:560px){.matitem{grid-template-columns:1fr 84px 74px;grid-template-areas:"nm nm rm" "use unit rm2";gap:6px}
+ .matitem .mi-nm{grid-area:nm}.matitem .mi-use{grid-area:use}.matitem .mi-unit{grid-area:unit}.matitem .mi-mid{grid-area:rm}.matitem .mi-rm{grid-area:rm2}}
+.recipe-line{display:grid;grid-template-columns:minmax(0,1fr) 100px 84px 108px 32px;gap:7px;align-items:center;margin-bottom:7px}
+@media(max-width:600px){.recipe-line{grid-template-columns:minmax(0,1fr) 84px 76px 32px;grid-template-areas:"nm nm nm rm" "use unit cost cost";gap:6px}
+ .recipe-line .rl-nm{grid-area:nm}.recipe-line .rl-use{grid-area:use}.recipe-line .rl-unit{grid-area:unit}.recipe-line .rl-cost{grid-area:cost}.recipe-line .rl-rm{grid-area:rm}}
+.recipe-line .rl-cost{text-align:right;font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink-2);font-weight:700}
+.slider-line{display:grid;grid-template-columns:130px 1fr 118px;gap:10px;align-items:center;margin-bottom:11px}
+@media(max-width:560px){.slider-line{grid-template-columns:100px 1fr 96px;gap:8px}}
+.slider-line .row{flex-wrap:nowrap;justify-content:flex-end}
+.slider-line .nm{font-size:12.5px;color:var(--ink-2);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--green-2);height:22px;margin:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:#fff;padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.kv{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line-2);font-size:13px}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--muted)}
+.kv .v{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.print-only{display:none}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:11px}
+  .topbar,.no-print,.head-actions,.pop,.overlay,.tabs{display:none !important}
+  .print-only{display:block !important}
+  .wrap{max-width:none;padding:0}
+  .view{padding:0}
+  .card{box-shadow:none;border:1px solid #ddd;break-inside:auto;page-break-inside:auto;padding:10px 12px;margin-bottom:8px}
+  .kpi,.prow,.card-h,tr{break-inside:avoid;page-break-inside:avoid}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .page-title{font-size:17px}
+  .hero{box-shadow:none}
+  table.tbl{min-width:0;font-size:10px}
+  .tbl-wrap{overflow:visible;border:1px solid #ddd}
+  a[href]:after{content:""}
+  .print-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0F5132;padding-bottom:8px;margin-bottom:10px}
+  .print-head h1{font-size:16px}
+  .print-head .meta{font-size:10px;color:#555;text-align:right;line-height:1.5}
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <button class="logo" id="homeLogo" aria-label="장사체크 메인으로">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+      </span>
+      <span class="logo-txt"><b>장사체크</b><span>자영업 고민상담소</span></span>
+    </button>
+    <div class="topbar-sp"></div>
+    <div class="topbar-note"><span class="dot" id="saveDot"></span><span id="saveState">이 브라우저에만 저장됩니다</span></div>
+  </div>
+</header>
+<main id="app" class="wrap"></main>
+<div class="pop" id="pop"></div>
+<div id="modalRoot"></div>
+<script>
+/* ============================================================
+   장사체크 — utils
+   ============================================================ */
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const nf = new Intl.NumberFormat('ko-KR');
+const nf1 = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 });
+const nf2 = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function num(v) {
+  if (typeof v === 'number') return isFinite(v) ? v : 0;
+  if (v == null || v === '') return 0;
+  const n = parseFloat(String(v).replace(/[^0-9.\-]/g, ''));
+  return isFinite(n) ? n : 0;
+}
+function r0(n) { const v = num(n); return Math.round(v); }
+function fmt(n, d) {
+  const v = num(n);
+  if (!isFinite(v)) return '-';
+  if (d === 0) return nf.format(Math.round(v));
+  return (Math.abs(v % 1) < 1e-9) ? nf.format(Math.round(v)) : nf2.format(v);
+}
+function money(n) { return fmt(n, 0); }
+function pct(n, d = 1) {
+  const v = num(n);
+  if (!isFinite(v)) return '-';
+  return (Math.abs(v) < 1e-9 ? '0' : v.toFixed(d)) + '%';
+}
+function signMoney(n) { const v = num(n); if (Math.abs(v) < 0.5) return '0'; return (v > 0 ? '+' : '−') + money(Math.abs(v)); }
+function signPct(n, d = 1) { const v = num(n); if (Math.abs(v) < 1e-9) return '0%'; return (v > 0 ? '+' : '−') + Math.abs(v).toFixed(d) + '%'; }
+function safeDiv(a, b) { return (!b || !isFinite(b)) ? NaN : a / b; }
+function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+function uid() { return Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); }
+
+function pad2(n) { return String(n).padStart(2, '0'); }
+function todayISO(d = new Date()) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function monthKey(d = new Date()) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1); }
+function addMonths(mk, delta) {
+  const [y, m] = mk.split('-').map(Number);
+  const d = new Date(y, m - 1 + delta, 1);
+  return monthKey(d);
+}
+function monthLabel(mk) {
+  if (!mk) return '';
+  const [y, m] = mk.split('-').map(Number);
+  return y + '년 ' + m + '월';
+}
+function monthLabelShort(mk) {
+  const [y, m] = mk.split('-').map(Number);
+  return (y % 100) + '.' + pad2(m);
+}
+function validMonth(mk) { return /^\d{4}-\d{2}$/.test(String(mk || '')); }
+function dayOf(iso) { return iso ? Number(iso.slice(8, 10)) : 0; }
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+function weekday(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  return WD[new Date(y, m - 1, d).getDay()];
+}
+
+function setPath(obj, path, val) {
+  const parts = path.split('.');
+  let o = obj;
+  for (let i = 0; i < parts.length - 1; i++) {
+    if (typeof o[parts[i]] !== 'object' || o[parts[i]] === null) o[parts[i]] = {};
+    o = o[parts[i]];
+  }
+  o[parts[parts.length - 1]] = val;
+}
+function getPath(obj, path) {
+  return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+}
+function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+
+/* ---------- inputs ---------- */
+function moneyInput(path, value, cls = '', extra = '') {
+  const v = num(value);
+  return `<input class="in money ${cls}" inputmode="numeric" autocomplete="off" data-path="${path}" data-kind="money" value="${v ? nf.format(Math.round(v)) : ''}" placeholder="0" ${extra}>`;
+}
+function numInput(path, value, cls = '', extra = '', step = 'any') {
+  const v = value === '' || value == null ? '' : num(value);
+  return `<input class="in ${cls}" type="number" inputmode="decimal" step="${step}" autocomplete="off" data-path="${path}" data-kind="num" value="${v === '' ? '' : v}" placeholder="0" ${extra}>`;
+}
+function pctInput(path, value, cls = '', extra = '') {
+  const v = value === '' || value == null ? '' : num(value);
+  return `<input class="in pct ${cls}" type="number" inputmode="decimal" step="0.1" autocomplete="off" data-path="${path}" data-kind="num" value="${v === '' ? '' : v}" placeholder="0" ${extra}>`;
+}
+function textInput(path, value, cls = '', ph = '', extra = '') {
+  return `<input class="in ${cls}" type="text" autocomplete="off" data-path="${path}" data-kind="text" value="${esc(value || '')}" placeholder="${esc(ph)}" ${extra}>`;
+}
+
+/* money field formatting while typing */
+function formatMoneyEl(el) {
+  const raw = el.value.replace(/[^0-9]/g, '');
+  el.value = raw ? nf.format(Number(raw)) : '';
+}
+
+/* ---------- toast / modal ---------- */
+let popT;
+function toast(msg) {
+  const el = $('#pop');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(popT);
+  popT = setTimeout(() => el.classList.remove('on'), 2200);
+}
+let modalEsc = null;
+function closeModal() {
+  const root = $('#modalRoot');
+  if (root) root.innerHTML = '';
+  modalEsc = null;
+  document.body.style.overflow = '';
+}
+function openModal(title, bodyHtml, footerHtml) {
+  const root = $('#modalRoot');
+  root.innerHTML = `<div class="overlay" data-overlay><div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-h"><h3>${esc(title)}</h3><button class="iconbtn x" data-close aria-label="닫기">✕</button></div>
+    <div class="modal-b">${bodyHtml}</div>
+    ${footerHtml ? `<div class="modal-f">${footerHtml}</div>` : ''}
+  </div></div>`;
+  document.body.style.overflow = 'hidden';
+  modalEsc = () => closeModal();
+}
+function confirmDialog(opts) {
+  return new Promise(resolve => {
+    const o = Object.assign({ title: '확인', body: '', ok: '확인', cancel: '취소', danger: false, requireText: '' }, opts);
+    const id = 'cfm' + uid();
+    openModal(o.title, `${o.body}
+      ${o.requireText ? `<div class="field" style="margin-top:12px"><label>계속하려면 <b>${esc(o.requireText)}</b> 를 입력해 주세요</label>
+        <input class="in" id="${id}-t" autocomplete="off" placeholder="${esc(o.requireText)}"></div>` : ''}`,
+      `<button class="btn" data-cfm-no>${esc(o.cancel)}</button>
+       <button class="btn ${o.danger ? 'danger' : 'primary'}" data-cfm-yes ${o.requireText ? 'disabled' : ''}>${esc(o.ok)}</button>`);
+    const yes = $('[data-cfm-yes]');
+    const no = $('[data-cfm-no]');
+    const close = $('[data-close]');
+    const done = v => { closeModal(); resolve(v); };
+    no.onclick = () => done(false);
+    close.onclick = () => done(false);
+    if (o.requireText) {
+      const t = $('#' + id + '-t');
+      t.oninput = () => { yes.disabled = t.value.trim() !== o.requireText; };
+      setTimeout(() => t.focus(), 60);
+    }
+    yes.onclick = () => { if (!yes.disabled) done(true); };
+  });
+}
+
+/* ---------- download ---------- */
+function download(filename, content, mime = 'application/json;charset=utf-8') {
+  const blob = content instanceof Blob ? content : new Blob(['\ufeff' + content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 500);
+}
+function toCSV(rows) {
+  return rows.map(r => r.map(c => {
+    const s = c == null ? '' : String(c);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }).join(',')).join('\r\n');
+}
+
+/* ---------- svg charts ---------- */
+const PALETTE = ['#0F5132', '#1f8a57', '#3aa76d', '#7cc39a', '#b7dcc7', '#8a97a0', '#c2a24a', '#b42318', '#6b8f7c', '#d9e5de'];
+function donutSVG(segs, opts = {}) {
+  const size = 220, stroke = 30, r = (size - stroke) / 2, c = size / 2, circ = 2 * Math.PI * r;
+  const total = segs.reduce((s, x) => s + Math.max(0, num(x.value)), 0);
+  let off = 0;
+  let arcs = '';
+  if (total <= 0) {
+    arcs = `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#eef2ef" stroke-width="${stroke}"/>`;
+  } else {
+    segs.forEach((s, i) => {
+      const v = Math.max(0, num(s.value));
+      if (v <= 0) return;
+      const len = v / total * circ;
+      const col = s.color || PALETTE[i % PALETTE.length];
+      arcs += `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="${stroke}"
+        stroke-dasharray="${len} ${circ - len}" stroke-dashoffset="${-off}" transform="rotate(-90 ${c} ${c})"
+        stroke-linecap="butt"><title>${esc(s.label)} ${money(v)}원</title></circle>`;
+      off += len;
+    });
+  }
+  // centre label
+  const centerLabel = opts.centerLabel || '';
+  const centerSub = opts.centerSub || '';
+  return `<svg class="chart" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(opts.aria || '차트')}">
+    ${arcs}
+    <text x="${c}" y="${c - 3}" text-anchor="middle" font-size="12" fill="#617069">${esc(centerLabel)}</text>
+    <text x="${c}" y="${c + 19}" text-anchor="middle" font-size="17" font-weight="800" fill="#12211a">${esc(centerSub)}</text>
+  </svg>`;
+}
+
+function hBars(items, opts = {}) {
+  const max = opts.max || Math.max(1, ...items.map(i => Math.abs(num(i.value))));
+  return `<div class="bars">${items.map((i, idx) => {
+    const w = Math.max(0, Math.min(100, Math.abs(num(i.value)) / max * 100));
+    const col = i.color || (num(i.value) < 0 ? '#b42318' : 'var(--green-2)');
+    return `<div class="bar-row"><span class="nm" title="${esc(i.label)}">${esc(i.label)}</span>
+      <span class="bar-track"><span class="bar-fill" style="width:${w}%;background:${col}"></span></span>
+      <span class="vl" style="color:${num(i.value) < 0 ? '#b42318' : 'inherit'}">${i.text != null ? esc(i.text) : money(i.value) + '원'}</span></div>`;
+  }).join('')}</div>`;
+}
+
+function barChartSVG(series, opts = {}) {
+  // series: [{label, value, color}] — simple vertical bars with value labels
+  const W = 100 + series.length * 58, H = 170, padB = 34, padT = 22;
+  const max = Math.max(1, ...series.map(s => Math.abs(num(s.value))));
+  const bw = 30;
+  let out = `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(opts.aria || '막대 차트')}">`;
+  const hasNeg = series.some(s => num(s.value) < 0);
+  const zeroY = hasNeg ? padT + (H - padT - padB) * 0.62 : H - padB;
+  const scale = (H - padT - padB) * (hasNeg ? 0.62 : 1) / max;
+  series.forEach((s, i) => {
+    const x = 56 + i * 58;
+    const v = num(s.value);
+    const h = Math.max(v === 0 ? 0 : 2, Math.abs(v) * scale);
+    const y = v >= 0 ? zeroY - h : zeroY;
+    out += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="5" fill="${s.color || (v < 0 ? '#b42318' : '#1f8a57')}"/>`;
+    out += `<text x="${x + bw / 2}" y="${(v >= 0 ? y - 6 : y + h + 13)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#12211a">${esc(s.label2 != null ? s.label2 : money(v))}</text>`;
+    out += `<text x="${x + bw / 2}" y="${H - 12}" text-anchor="middle" font-size="10.5" fill="#617069">${esc(s.label)}</text>`;
+  });
+  out += `<line x1="46" y1="${zeroY}" x2="${W - 8}" y2="${zeroY}" stroke="#dbe5df" stroke-width="1"/>`;
+  out += `</svg>`;
+  return out;
+}
+
+function comboChartSVG(months, series, opts = {}) {
+  // months: ['26.09'...]; series: [{name,color,values:[]}]
+  const n = Math.max(1, months.length);
+  const W = 120 + n * 52, H = 190, padB = 30, padT = 26, padL = 58;
+  const all = series.flatMap(s => s.values.map(v => num(v)));
+  const max = Math.max(1, ...all.map(Math.abs));
+  const hasNeg = all.some(v => v < 0);
+  const zeroY = hasNeg ? padT + (H - padT - padB) * 0.6 : H - padB;
+  const scale = (H - padT - padB) * (hasNeg ? 0.6 : 1) / max;
+  let out = `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(opts.aria || '추이 차트')}">`;
+  for (let i = 0; i < n; i++) {
+    const cx = padL + i * 52;
+    series.forEach((s, si) => {
+      const v = num(s.values[i] || 0);
+      const bw = series.length > 1 ? 17 : 28;
+      const x = cx - (series.length * (bw + 3)) / 2 + si * (bw + 3) + 1.5;
+      const h = Math.max(v === 0 ? 0 : 1.5, Math.abs(v) * scale);
+      const y = v >= 0 ? zeroY - h : zeroY;
+      out += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${s.color || PALETTE[si]}"><title>${esc(s.name)} ${esc(months[i])} ${money(v)}원</title></rect>`;
+    });
+    out += `<text x="${cx}" y="${H - 11}" text-anchor="middle" font-size="10" fill="#617069">${esc(months[i])}</text>`;
+  }
+  out += `<line x1="${padL - 12}" y1="${zeroY}" x2="${W - 6}" y2="${zeroY}" stroke="#dbe5df" stroke-width="1"/>`;
+  out += `<text x="${padL - 16}" y="${zeroY + 4}" text-anchor="end" font-size="9.5" fill="#8a97a0">0</text>`;
+  out += `</svg>`;
+  return out;
+}
+
+function legendHTML(segs) {
+  const total = segs.reduce((s, x) => s + Math.max(0, num(x.value)), 0);
+  return `<div class="legend">${segs.map((s, i) => `<div class="li">
+      <span class="sw" style="background:${s.color || PALETTE[i % PALETTE.length]}"></span>
+      <span class="nm">${esc(s.label)}</span>
+      <span class="vl">${money(s.value)}</span>
+      <span class="pc">${total > 0 ? (Math.max(0, s.value) / total * 100).toFixed(0) + '%' : '0%'}</span>
+    </div>`).join('')}</div>`;
+}
+
+/* ---------- month select ---------- */
+function monthSelect(id, current, extra) {
+  const now = monthKey();
+  const set = new Set([current || now, now].concat(extra || []));
+  for (let i = -18; i <= 3; i++) set.add(addMonths(now, i));
+  const list = Array.from(set).filter(validMonth).sort().reverse();
+  return `<select class="in" id="${id}" style="width:auto;min-width:170px">
+    ${list.map(m => `<option value="${m}" ${m === current ? 'selected' : ''}>${monthLabel(m)}${m === now ? ' (이번 달)' : ''}</option>`).join('')}
+  </select>`;
+}
+
+/* ---------- print header ---------- */
+function printHead(title, metaLines) {
+  return `<div class="print-head print-only">
+    <div><h1>장사체크 · ${esc(title)}</h1><div class="tiny muted">자영업 고민상담소 — 내 사업의 숫자를 제대로 알아가는 첫걸음</div></div>
+    <div class="meta">${metaLines.map(l => esc(l)).join('<br>')}<br>출력일 ${todayISO()}</div>
+  </div>`;
+}
+/* ============================================================
+   장사체크 — 데이터 모델 / 저장
+   ============================================================ */
+const STORE_KEY = 'jangsacheck.v1';
+const DATA_VERSION = 1;
+
+const FEE_CH = [
+  { k: 'card', label: '홀·포장 카드매출', short: '홀·포장 카드', def: 2 },
+  { k: 'cash', label: '홀·포장 현금매출', short: '홀·포장 현금', def: 0 },
+  { k: 'delivery', label: '배달앱 매출', short: '배달앱', def: 30 },
+  { k: 'other', label: '기타 매출', short: '기타', def: 0 }
+];
+const OPEX = [
+  { k: 'rent', label: '임대료', type: 'fixed' },
+  { k: 'mgmt', label: '관리비', type: 'fixed' },
+  { k: 'gas', label: '가스비', type: 'variable' },
+  { k: 'elec', label: '전기요금', type: 'variable' },
+  { k: 'water', label: '수도요금', type: 'variable' },
+  { k: 'telecom', label: '인터넷·통신비', type: 'fixed' },
+  { k: 'insurance', label: '보험료', type: 'fixed' },
+  { k: 'ad', label: '광고비', type: 'fixed' },
+  { k: 'supply', label: '소모품비', type: 'variable' },
+  { k: 'package', label: '포장재비', type: 'variable' },
+  { k: 'tax', label: '세무기장료', type: 'fixed' },
+  { k: 'equip', label: '장비 임차료', type: 'fixed' },
+  { k: 'repair', label: '수리·유지보수비', type: 'fixed' },
+  { k: 'etc', label: '기타 운영비', type: 'fixed' }
+];
+const LABOR = [
+  { k: 'regular', label: '정직원 급여' },
+  { k: 'part', label: '아르바이트 급여' },
+  { k: 'insurance', label: '사업주 부담 4대보험료' },
+  { k: 'severance', label: '퇴직급여 충당금' },
+  { k: 'other', label: '기타 인건비' }
+];
+const PKG_TYPES = ['캔', '봉지', '박스', '병', '통', '팩', '포대', '낱개', '기타'];
+const CONTENT_UNITS = ['kg', 'g', 'L', 'ml', '개'];
+const MAT_CATS = ['육류', '소스·양념', '튀김·가루', '유지류', '채소·절임', '포장·용기', '기타'];
+const OPEX_LABEL = Object.fromEntries(OPEX.map(o => [o.k, o.label]));
+const LABOR_LABEL = Object.fromEntries(LABOR.map(o => [o.k, o.label]));
+const EXPENSE_CATS = [
+  ...LABOR.map(l => ({ k: 'L:' + l.k, label: l.label, type: 'labor' })),
+  ...OPEX.map(o => ({ k: 'O:' + o.k, label: o.label, type: 'opex' }))
+];
+
+function blankMonthRecord(mk, fees) {
+  return {
+    bizName: '', industry: '', workDays: 0,
+    memo: '',
+    sales: { card: 0, cash: 0, delivery: 0, other: 0 },
+    fees: { card: fees ? fees.card : 2, cash: fees ? fees.cash : 0, delivery: fees ? fees.delivery : 30, other: fees ? fees.other : 0 },
+    mat: { mode: 'direct', direct: 0, open: 0, purchase: 0, close: 0 },
+    labor: { regular: 0, part: 0, insurance: 0, severance: 0, other: 0, owner: 0, includeOwner: false },
+    opex: Object.fromEntries(OPEX.map(o => [o.k, 0])),
+    types: { mat: 'variable', fee: 'variable', labor: 'fixed', owner: 'fixed', ...Object.fromEntries(OPEX.map(o => [o.k, o.type])) }
+  };
+}
+
+function blankDB() {
+  return {
+    app: 'jangsacheck',
+    version: DATA_VERSION,
+    meta: { example: false, updatedAt: null, createdAt: null },
+    settings: {
+      bizName: '', industry: '',
+      fees: { card: 2, cash: 0, delivery: 30, other: 0 },
+      disclaimerAck: false
+    },
+    ch1: { months: {} },
+    ch2: { sales: [], purchases: [], expenses: [], inv: {}, rates: {} },
+    ch3: { materials: [], products: [] },
+    ch4: { direct: blankDirect(), src: 'ch1', month: '', sim: blankSim() },
+    ui: { ch1Month: monthKey(), ch2Month: monthKey(), ch3Tab: 'mat' }
+  };
+}
+function blankSim() {
+  return {
+    priceChange: 0, qtyChange: 0, materialChange: 0,
+    hireStaff: 0, staffCost: 0, hirePart: 0, partCost: 0,
+    laborDelta: 0, adDelta: 0, rentDelta: 0, opDelta: 0,
+    feeDelta: { card: 0, cash: 0, delivery: 0, other: 0 },
+    targetProfit: 0, targetCMR: 20, targetProductId: '', targetChannel: 'hall'
+  };
+}
+function blankDirect() {
+  return {
+    card: 0, cash: 0, delivery: 0, other: 0,
+    fees: { card: 2, cash: 0, delivery: 30, other: 0 },
+    material: 0, labor: 0, rent: 0, ad: 0, otherFixed: 0, otherVar: 0
+  };
+}
+
+function mergeDefaults(def, src) {
+  if (Array.isArray(def)) return Array.isArray(src) ? src : def.slice();
+  if (def && typeof def === 'object') {
+    const out = {};
+    const s = (src && typeof src === 'object') ? src : {};
+    Object.keys(def).forEach(k => { out[k] = mergeDefaults(def[k], s[k]); });
+    Object.keys(s).forEach(k => { if (!(k in out)) out[k] = s[k]; });
+    return out;
+  }
+  return src === undefined || src === null ? def : src;
+}
+
+let DB = blankDB();
+let storageOK = true;
+try {
+  const raw = localStorage.getItem(STORE_KEY);
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.app === 'jangsacheck' && parsed.version <= DATA_VERSION) {
+      DB = mergeDefaults(blankDB(), parsed);
+    }
+  }
+  localStorage.setItem(STORE_KEY + '.probe', '1');
+  localStorage.removeItem(STORE_KEY + '.probe');
+} catch (e) {
+  storageOK = false;
+}
+if (!DB.meta.createdAt) DB.meta.createdAt = new Date().toISOString();
+
+function save(now) {
+  DB.meta.updatedAt = new Date().toISOString();
+  if (storageOK) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(DB)); }
+    catch (e) { storageOK = false; }
+  }
+  flashSaved();
+}
+const _saveSoon = debounce(() => save(), 220);
+function saveSoon() { _saveSoon(); }
+let flashT;
+function flashSaved() {
+  const st = $('#saveState'); if (!st) return;
+  if (!storageOK) { st.textContent = '저장할 수 없습니다 (브라우저 저장 차단)'; st.style.color = '#b42318'; return; }
+  st.textContent = '저장됨 · 이 브라우저에만';
+  clearTimeout(flashT);
+  flashT = setTimeout(() => { st.textContent = '이 브라우저에만 저장됩니다'; }, 1600);
+}
+
+/* 월간 진단 레코드 확보 */
+function monthRec(mk, create) {
+  if (!validMonth(mk)) mk = monthKey();
+  if (!DB.ch1.months[mk]) {
+    if (!create) return null;
+    DB.ch1.months[mk] = blankMonthRecord(mk, DB.settings.fees);
+  }
+  else DB.ch1.months[mk] = mergeDefaults(blankMonthRecord(mk, DB.settings.fees), DB.ch1.months[mk]);
+  return DB.ch1.months[mk];
+}
+function ch2Rates(mk) {
+  if (!DB.ch2.rates[mk]) DB.ch2.rates[mk] = Object.assign({}, DB.settings.fees);
+  return DB.ch2.rates[mk];
+}
+function ch2Inv(mk) {
+  if (!DB.ch2.inv[mk]) DB.ch2.inv[mk] = { set: false, open: 0, close: 0 };
+  return DB.ch2.inv[mk];
+}
+
+/* ---------- route ---------- */
+const VIEWS = {};
+let CURRENT = { view: '', update: () => { } };
+let ACTIVE_UPDATE = () => { };
+
+function parseRoute() {
+  const h = (location.hash || '').replace(/^#\/?/, '');
+  return h.split('?')[0].split('/').filter(Boolean);
+}
+function go(route) {
+  const target = '#/' + route;
+  if (location.hash === target) render();
+  else location.hash = target;
+}
+function render() {
+  const parts = parseRoute();
+  const name = parts[0] || 'home';
+  closeModal();
+  window.scrollTo(0, 0);
+  const v = VIEWS[name] || VIEWS.home;
+  CURRENT = { view: name, update: v.update || (() => { }) };
+  ACTIVE_UPDATE = CURRENT.update;
+  const app = $('#app');
+  app.innerHTML = v.render(parts);
+  document.title = (v.title ? v.title + ' · ' : '') + '장사체크';
+  if (v.mount) v.mount(parts);
+  if (name === 'home') { /* noop */ }
+}
+window.addEventListener('hashchange', render);
+$('#homeLogo').addEventListener('click', () => go(''));
+
+/* ---------- global input binding ---------- */
+document.addEventListener('input', e => {
+  const el = e.target.closest('[data-path]');
+  if (!el) return;
+  if (el.tagName === 'SELECT' || el.type === 'checkbox') return;
+  const kind = el.dataset.kind;
+  if (kind === 'money') formatMoneyEl(el);
+  let v;
+  if (el.type === 'checkbox') v = el.checked;
+  else if (kind === 'num' || kind === 'money') v = el.value === '' ? 0 : num(el.value);
+  else v = el.value;
+  setPath(DB, el.dataset.path, v);
+  saveSoon();
+  try { ACTIVE_UPDATE(); } catch (err) { console.warn(err); }
+});
+document.addEventListener('change', e => {
+  const el = e.target.closest('[data-path]');
+  if (!el) return;
+  if (el.tagName === 'SELECT') {
+    setPath(DB, el.dataset.path, el.value);
+  } else if (el.type === 'checkbox') {
+    setPath(DB, el.dataset.path, el.checked);
+  } else return;
+  saveSoon();
+  if (el.dataset.rerender) { render(); return; }
+  try { ACTIVE_UPDATE(); } catch (err) { console.warn(err); }
+});
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-close]');
+  if (c) { closeModal(); return; }
+  const ov = e.target.closest('[data-overlay]');
+  if (ov && e.target === ov) closeModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && modalEsc) modalEsc();
+});
+
+/* free-standing money inputs (forms not bound to DB) */
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el && el.matches && el.matches('input.money') && !el.closest('[data-path]')) formatMoneyEl(el);
+});
+
+/* back / print */
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-back]')) { go(''); return; }
+  if (e.target.closest('[data-print]')) { window.print(); }
+});
+
+/* number helpers for read-only display */
+function setHTML(id, html) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
+function setText(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+/* ============================================================
+   장사체크 — 계산 엔진
+   ============================================================ */
+
+/* ---------------- CHAPTER 01 ---------------- */
+function ch1Calc(rec) {
+  const sales = rec.sales;
+  const totalSales = num(sales.card) + num(sales.cash) + num(sales.delivery) + num(sales.other);
+  const chSales = { card: num(sales.card), cash: num(sales.cash), delivery: num(sales.delivery), other: num(sales.other) };
+  const feeByCh = {};
+  let fee = 0;
+  FEE_CH.forEach(c => {
+    const f = chSales[c.k] * num(rec.fees[c.k]) / 100;
+    feeByCh[c.k] = f; fee += f;
+  });
+  const material = rec.mat.mode === 'inventory'
+    ? (num(rec.mat.open) + num(rec.mat.purchase) - num(rec.mat.close))
+    : num(rec.mat.direct);
+  const materialPurchase = rec.mat.mode === 'inventory' ? num(rec.mat.purchase) : num(rec.mat.direct);
+
+  const laborBase = LABOR.reduce((s, l) => s + num(rec.labor[l.k]), 0);
+  const owner = num(rec.labor.owner);
+  const ownerOn = !!rec.labor.includeOwner && owner > 0;
+  const labor = laborBase + (ownerOn ? owner : 0);
+
+  const opexByKey = {};
+  let opexTotal = 0;
+  OPEX.forEach(o => { const v = num(rec.opex[o.k]); opexByKey[o.k] = v; opexTotal += v; });
+
+  const totalCost = fee + material + labor + opexTotal;
+  const profit = totalSales - totalCost;
+  const profitMargin = totalSales > 0 ? profit / totalSales * 100 : NaN;
+  const profitBeforeOwner = profit + (ownerOn ? owner : 0);
+
+  let fixed = 0, variable = 0;
+  const addType = (amount, type) => { if (type === 'variable') variable += amount; else fixed += amount; };
+  addType(fee, rec.types.fee);
+  addType(material, rec.types.mat);
+  addType(laborBase, rec.types.labor);
+  if (ownerOn) addType(owner, rec.types.owner);
+  OPEX.forEach(o => addType(num(rec.opex[o.k]), rec.types[o.k]));
+
+  const cm = totalSales - variable;
+  const cmr = totalSales > 0 ? cm / totalSales * 100 : NaN;
+  const bep = (isFinite(cmr) && cmr > 0) ? fixed / (cmr / 100) : NaN;
+  const days = num(rec.workDays);
+  const avgDaily = days > 0 ? totalSales / days : NaN;
+  const bepDaily = (days > 0 && isFinite(bep)) ? bep / days : NaN;
+  const gap = isFinite(bep) ? totalSales - bep : NaN;
+  const costRate = totalSales > 0 ? material / totalSales * 100 : NaN;
+  const laborRate = totalSales > 0 ? labor / totalSales * 100 : NaN;
+  const realFeeRate = totalSales > 0 ? fee / totalSales * 100 : NaN;
+
+  const opexVar = OPEX.reduce((s, o) => s + (rec.types[o.k] === 'variable' ? num(rec.opex[o.k]) : 0), 0);
+  const opexFixed = opexTotal - opexVar;
+
+  return {
+    rec, totalSales, chSales, feeByCh, fee, material, materialPurchase, laborBase, owner, ownerOn, labor,
+    opexByKey, opexTotal, opexFixed, opexVar, totalCost, profit, profitMargin, profitBeforeOwner,
+    fixed, variable, cm, cmr, bep, days, avgDaily, bepDaily, gap, costRate, laborRate, realFeeRate,
+    complete: totalSales > 0 && (material > 0 || opexTotal > 0)
+  };
+}
+
+/* ---------------- CHAPTER 02 ---------------- */
+function ch2SalesRows(mk) { return DB.ch2.sales.filter(r => (r.date || '').slice(0, 7) === mk); }
+function ch2PurchaseRows(mk) { return DB.ch2.purchases.filter(r => (r.date || '').slice(0, 7) === mk); }
+function ch2ExpenseRows(mk) { return DB.ch2.expenses.filter(r => (r.date || '').slice(0, 7) === mk); }
+
+function ch2Calc(mk) {
+  const rates = Object.assign({}, DB.settings.fees, DB.ch2.rates[mk] || {});
+  const rows = ch2SalesRows(mk);
+  const ch = { card: 0, cash: 0, delivery: 0, other: 0 };
+  let fee = 0;
+  rows.forEach(r => {
+    FEE_CH.forEach(c => { ch[c.k] += num(r[c.k]); });
+  });
+  FEE_CH.forEach(c => { fee += ch[c.k] * num(rates[c.k]) / 100; });
+  const totalSales = ch.card + ch.cash + ch.delivery + ch.other;
+
+  const pur = ch2PurchaseRows(mk);
+  const purchase = pur.reduce((s, r) => s + num(r.amount), 0);
+  const byVendor = {}, byName = {};
+  pur.forEach(r => {
+    const v = (r.vendor || '미입력').trim() || '미입력';
+    byVendor[v] = (byVendor[v] || 0) + num(r.amount);
+    const n = (r.name || '미입력').trim() || '미입력';
+    byName[n] = (byName[n] || 0) + num(r.amount);
+  });
+
+  const exp = ch2ExpenseRows(mk);
+  const expByCat = {};
+  let labor = 0, opex = 0;
+  exp.forEach(r => {
+    const v = num(r.amount);
+    const key = r.cat || 'O:etc';
+    expByCat[key] = (expByCat[key] || 0) + v;
+    if (key.startsWith('L:')) labor += v; else opex += v;
+  });
+
+  const inv = ch2Inv(mk);
+  const material = inv.set ? (num(inv.open) + purchase - num(inv.close)) : purchase;
+  const provisional = !inv.set;
+
+  const totalCost = fee + material + labor + opex;
+  const profit = totalSales - totalCost;
+  const daySet = new Set(rows.map(r => r.date).filter(Boolean));
+  const days = daySet.size;
+  const avgDaily = days > 0 ? totalSales / days : NaN;
+
+  // 요일별
+  const wd = [0, 0, 0, 0, 0, 0, 0], wdDays = [0, 0, 0, 0, 0, 0, 0];
+  rows.forEach(r => {
+    if (!r.date) return;
+    const [y, m, d] = r.date.split('-').map(Number);
+    const i = new Date(y, m - 1, d).getDay();
+    wd[i] += num(r.card) + num(r.cash) + num(r.delivery) + num(r.other);
+    wdDays[i]++;
+  });
+
+  const prev = addMonths(mk, -1);
+  const prevCalc = ch2CalcLite(prev);
+
+  return {
+    mk, rates, rows, ch, totalSales, fee, purchase, pur, byVendor, byName,
+    labor, opex, expByCat, exp, material, provisional, inv, totalCost, profit, days, avgDaily,
+    wd, wdDays, prev, prevSales: prevCalc.totalSales, prevProfit: prevCalc.profit,
+    salesChange: prevCalc.totalSales > 0 ? (totalSales - prevCalc.totalSales) / prevCalc.totalSales * 100 : NaN,
+    profitChange: prevCalc.hasData && Math.abs(prevCalc.profit) > 0
+      ? (profit - prevCalc.profit) / Math.abs(prevCalc.profit) * 100 : NaN,
+    hasPrev: prevCalc.hasData
+  };
+}
+function ch2CalcLite(mk) {
+  const rates = Object.assign({}, DB.settings.fees, DB.ch2.rates[mk] || {});
+  const rows = ch2SalesRows(mk);
+  const ch = { card: 0, cash: 0, delivery: 0, other: 0 };
+  rows.forEach(r => FEE_CH.forEach(c => { ch[c.k] += num(r[c.k]); }));
+  const totalSales = ch.card + ch.cash + ch.delivery + ch.other;
+  let fee = 0;
+  FEE_CH.forEach(c => { fee += ch[c.k] * num(rates[c.k]) / 100; });
+  const purchase = ch2PurchaseRows(mk).reduce((s, r) => s + num(r.amount), 0);
+  const exp = ch2ExpenseRows(mk);
+  let labor = 0, opex = 0;
+  exp.forEach(r => { if ((r.cat || '').startsWith('L:')) labor += num(r.amount); else opex += num(r.amount); });
+  const inv = DB.ch2.inv[mk];
+  const material = (inv && inv.set) ? (num(inv.open) + purchase - num(inv.close)) : purchase;
+  const profit = totalSales - (fee + material + labor + opex);
+  return { mk, totalSales, fee, purchase, labor, opex, material, profit, hasData: rows.length > 0 || purchase > 0 || exp.length > 0 };
+}
+function ch2Months(limit = 6) {
+  const set = new Set([
+    ...DB.ch2.sales.map(r => (r.date || '').slice(0, 7)),
+    ...DB.ch2.purchases.map(r => (r.date || '').slice(0, 7)),
+    ...DB.ch2.expenses.map(r => (r.date || '').slice(0, 7))
+  ]);
+  const arr = Array.from(set).filter(validMonth).sort();
+  if (!arr.length) return [];
+  const end = arr[arr.length - 1];
+  const out = [];
+  for (let i = limit - 1; i >= 0; i--) out.push(addMonths(end, -i));
+  return out;
+}
+
+/* ---------------- CHAPTER 03 ---------------- */
+function unitBase(u) { return (u === 'kg' || u === 'g') ? 'g' : (u === 'L' || u === 'ml') ? 'ml' : '개'; }
+function baseUnitName(u) { const b = unitBase(u); return b === 'g' ? 'g' : b === 'ml' ? 'ml' : '개'; }
+function toBase(v, u) {
+  const n = num(v);
+  if (u === 'kg' || u === 'L') return n * 1000;
+  return n;
+}
+function unitOptionsFor(mat) {
+  const b = unitBase(mat.contentUnit);
+  return b === 'g' ? ['g', 'kg'] : b === 'ml' ? ['ml', 'L'] : ['개'];
+}
+
+function matCalc(m) {
+  const unit = m.contentUnit || 'kg';
+  const b = unitBase(unit);
+  const totalContent = toBase(num(m.qty) * num(m.contentPerPackage), unit); // g / ml / 개 기준
+  const rate = m.usageRate === '' || m.usageRate == null ? 100 : num(m.usageRate);
+  const usable = (m.usableOverride != null && m.usableOverride !== '' && num(m.usableOverride) > 0)
+    ? toBase(num(m.usableOverride), unit) : totalContent * (rate / 100);
+  const unitCost = usable > 0 ? num(m.amount) / usable : NaN;
+  return {
+    base: b, totalContent, rate, usable, unitCost,
+    unitLabel: unitCost === 'NaN' ? '' : ('원/' + (b === '개' ? '개' : b)),
+    perThousand: (b !== '개' && isFinite(unitCost)) ? unitCost * 1000 : NaN,
+    amount: num(m.amount), qty: num(m.qty)
+  };
+}
+function materialById(id) { return DB.ch3.materials.find(m => m.id === id); }
+function productsUsing(mid) { return DB.ch3.products.filter(p => (p.items || []).some(i => i.materialId === mid)); }
+
+function prodCalc(p) {
+  const lines = (p.items || []).map(it => {
+    const m = materialById(it.materialId);
+    if (!m) return { missing: true, usage: num(it.usage), unit: it.unit, cost: NaN, name: '(삭제된 원재료)' };
+    const mc = matCalc(m);
+    const compatible = unitBase(it.unit || m.contentUnit) === mc.base;
+    const usageBase = compatible ? toBase(it.usage, it.unit || m.contentUnit) : NaN;
+    return {
+      m, mid: m.id, name: m.name, usage: num(it.usage), unit: it.unit || m.contentUnit,
+      cost: isFinite(usageBase) ? mc.unitCost * usageBase : NaN, compatible
+    };
+  });
+  const matCost = lines.reduce((s, l) => s + (isFinite(l.cost) ? l.cost : 0), 0);
+  const ch = {};
+  ['hall', 'delivery'].forEach(k => {
+    const price = num(k === 'hall' ? p.hallPrice : p.deliveryPrice);
+    const feeRate = num(k === 'hall' ? (p.hallFee ?? 2) : (p.deliveryFee ?? 30));
+    const pack = num(k === 'hall' ? p.hallPack : p.deliveryPack);
+    const other = num(k === 'hall' ? p.hallOther : p.deliveryOther);
+    const totalVar = matCost + pack + other;
+    const feeAmt = price * feeRate / 100;
+    const cm = price - totalVar - feeAmt;
+    ch[k] = {
+      price, feeRate, pack, other, totalVar, feeAmt, cm,
+      costRate: price > 0 ? totalVar / price * 100 : NaN,
+      cmr: price > 0 ? cm / price * 100 : NaN
+    };
+  });
+  return { lines, matCost, ch, hasMissing: lines.some(l => l.missing || !l.compatible) };
+}
+
+/* ---------------- CHAPTER 04 ---------------- */
+function ch4LoadBase() {
+  const src = DB.ch4.src || 'ch1';
+  if (src === 'direct') {
+    const d = Object.assign(blankDirect(), DB.ch4.direct || {});
+    const ch = { card: num(d.card), cash: num(d.cash), delivery: num(d.delivery), other: num(d.other) };
+    const fees = { card: num(d.fees.card), cash: num(d.fees.cash), delivery: num(d.fees.delivery), other: num(d.fees.other) };
+    let fee = 0; FEE_CH.forEach(c => fee += ch[c.k] * fees[c.k] / 100);
+    const sales = ch.card + ch.cash + ch.delivery + ch.other;
+    return {
+      label: '직접 입력', sales, ch, fees, material: num(d.material), labor: num(d.labor),
+      rent: num(d.rent), ad: num(d.ad), otherFixed: num(d.otherFixed), otherVar: num(d.otherVar),
+      laborIsFixed: true, ownerOn: false, fee, hasData: sales > 0 || num(d.material) > 0
+    };
+  }
+  const mk = DB.ch4.month || DB.ui.ch1Month;
+  const rec = DB.ch1.months[mk];
+  if (!rec) {
+    return {
+      label: monthLabel(mk) + ' (데이터 없음)', sales: 0, ch: { card: 0, cash: 0, delivery: 0, other: 0 },
+      fees: Object.assign({}, DB.settings.fees), material: 0, labor: 0, rent: 0, ad: 0, otherFixed: 0, otherVar: 0,
+      laborIsFixed: true, ownerOn: false, fee: 0, hasData: false, empty: true
+    };
+  }
+  const c = ch1Calc(rec);
+  let otherFixed = 0, otherVar = 0;
+  OPEX.forEach(o => {
+    if (o.k === 'rent' || o.k === 'ad') return;
+    if (rec.types[o.k] === 'variable') otherVar += num(rec.opex[o.k]);
+    else otherFixed += num(rec.opex[o.k]);
+  });
+  const laborIsFixed = rec.types.labor !== 'variable';
+  const ownerCost = c.ownerOn && rec.types.owner !== 'variable' ? c.owner : 0;
+  if (c.ownerOn && rec.types.owner === 'variable') otherVar += c.owner;
+  return {
+    label: monthLabel(mk) + (rec.bizName ? ' · ' + rec.bizName : ''), sales: c.totalSales,
+    ch: Object.assign({}, c.chSales), fees: Object.assign({}, rec.fees),
+    material: c.material, labor: c.labor, rent: num(rec.opex.rent), ad: num(rec.opex.ad),
+    otherFixed: otherFixed + ownerCost, otherVar: otherVar, laborIsFixed,
+    ownerOn: c.ownerOn, owner: c.owner, fee: c.fee, hasData: c.totalSales > 0, month: mk
+  };
+}
+
+function ch4Calc(sim) {
+  const b = ch4LoadBase();
+  const baseFee = FEE_CH.reduce((s, c) => s + b.ch[c.k] * b.fees[c.k] / 100, 0);
+  const baseLaborFixed = b.laborIsFixed ? b.labor : 0;
+  const baseVar = b.material + baseFee + b.otherVar + (b.laborIsFixed ? 0 : b.labor);
+  const baseFixed = baseLaborFixed + b.rent + b.ad + b.otherFixed;
+  const baseProfit = b.sales - (b.material + baseFee + b.labor + b.rent + b.ad + b.otherFixed + b.otherVar);
+  const baseCMR = b.sales > 0 ? (b.sales - baseVar) / b.sales * 100 : NaN;
+  const baseBEP = (isFinite(baseCMR) && baseCMR > 0) ? baseFixed / (baseCMR / 100) : NaN;
+
+  const priceF = 1 + num(sim.priceChange) / 100;
+  const qtyF = 1 + num(sim.qtyChange) / 100;
+  const matF = 1 + num(sim.materialChange) / 100;
+
+  const newCh = {}; let newSales = 0;
+  FEE_CH.forEach(c => { newCh[c.k] = b.ch[c.k] * priceF * qtyF; newSales += newCh[c.k]; });
+  let newFee = 0;
+  FEE_CH.forEach(c => { newFee += newCh[c.k] * (num(b.fees[c.k]) + num(sim.feeDelta[c.k])) / 100; });
+
+  const newMaterial = b.material * qtyF * matF;
+  const newLabor = b.labor + num(sim.hireStaff) * num(sim.staffCost) + num(sim.hirePart) * num(sim.partCost) + num(sim.laborDelta);
+  const newRent = b.rent + num(sim.rentDelta);
+  const newAd = b.ad + num(sim.adDelta);
+  const newOtherFixed = b.otherFixed + num(sim.opDelta);
+  const newOtherVar = b.otherVar * qtyF;
+
+  const newTotalCost = newMaterial + newFee + newLabor + newRent + newAd + newOtherFixed + newOtherVar;
+  const newProfit = newSales - newTotalCost;
+  const newVar = newMaterial + newFee + newOtherVar + (b.laborIsFixed ? 0 : newLabor);
+  const newFixed = (b.laborIsFixed ? newLabor : 0) + newRent + newAd + newOtherFixed;
+  const newCMR = newSales > 0 ? (newSales - newVar) / newSales * 100 : NaN;
+  const newBEP = (isFinite(newCMR) && newCMR > 0) ? newFixed / (newCMR / 100) : NaN;
+
+  return {
+    b, base: {
+      sales: b.sales, material: b.material, fee: baseFee, labor: b.labor, rent: b.rent, ad: b.ad,
+      otherFixed: b.otherFixed, otherVar: b.otherVar, other: b.otherFixed + b.otherVar,
+      totalCost: b.material + baseFee + b.labor + b.rent + b.ad + b.otherFixed + b.otherVar,
+      profit: baseProfit, margin: b.sales > 0 ? baseProfit / b.sales * 100 : NaN,
+      cm: b.sales - baseVar, variable: baseVar, fixed: baseFixed, cmr: baseCMR, bep: baseBEP
+    },
+    after: {
+      sales: newSales, material: newMaterial, fee: newFee, labor: newLabor, rent: newRent, ad: newAd,
+      otherFixed: newOtherFixed, otherVar: newOtherVar, other: newOtherFixed + newOtherVar,
+      totalCost: newTotalCost, profit: newProfit, margin: newSales > 0 ? newProfit / newSales * 100 : NaN,
+      cm: newSales - newVar, variable: newVar, fixed: newFixed, cmr: newCMR, bep: newBEP
+    },
+    delta: {
+      sales: newSales - b.sales, material: newMaterial - b.material, fee: newFee - baseFee,
+      labor: newLabor - b.labor, other: (newRent + newAd + newOtherFixed + newOtherVar) - (b.rent + b.ad + b.otherFixed + b.otherVar),
+      profit: newProfit - baseProfit, margin: (newSales > 0 ? newProfit / newSales * 100 : NaN) - (b.sales > 0 ? baseProfit / b.sales * 100 : NaN),
+      bep: (isFinite(newBEP) && isFinite(baseBEP)) ? newBEP - baseBEP : NaN,
+      year: (newProfit - baseProfit) * 12
+    }
+  };
+}
+
+/* 추가 의사결정 분석 */
+function ch4Decisions(sim, calc) {
+  const cmr = calc.base.cmr;
+  const cmrOK = isFinite(cmr) && cmr > 0;
+  const needSales = amt => cmrOK ? amt / (cmr / 100) : NaN;
+  const targetProfit = num(sim.targetProfit);
+  const targetSales = cmrOK ? (calc.base.fixed + targetProfit) / (cmr / 100) : NaN;
+
+  // 목표 공헌이익률 판매가격
+  const p = DB.ch3.products.find(x => x.id === sim.targetProductId) || DB.ch3.products[0];
+  let priceTarget = null;
+  if (p) {
+    const pc = prodCalc(p);
+    const chKey = sim.targetChannel === 'delivery' ? 'delivery' : 'hall';
+    const c = pc.ch[chKey];
+    const feeRate = c.feeRate / 100;
+    const v = c.totalVar;
+    const t = num(sim.targetCMR) / 100;
+    const price = (1 - t - feeRate) > 0 ? v / (1 - t - feeRate) : NaN;
+    priceTarget = { p, chKey, c, v, price, basePrice: c.price };
+  }
+
+  // 가격 인상 후 최대 판매량 감소율
+  const k = 1 + num(sim.priceChange) / 100;
+  const baseCMRfrac = calc.base.cmr / 100;
+  let maxDrop = NaN;
+  if (k > 1 && isFinite(baseCMRfrac)) {
+    const feeRatio = calc.base.sales > 0 ? calc.base.fee / calc.base.sales : 0;
+    const varRatio = calc.base.sales > 0 ? calc.base.variable / calc.base.sales : 0;
+    const vNonFee = varRatio - feeRatio;
+    const newCMRk = 1 - vNonFee / k - feeRatio;
+    if (newCMRk > 0) maxDrop = (1 - baseCMRfrac / newCMRk) * 100;
+  }
+
+  return {
+    cmr, cmrOK, baseSales: calc.base.sales,
+    hire: needSales(num(sim.hireStaff) * num(sim.staffCost)),
+    hireCost: num(sim.hireStaff) * num(sim.staffCost),
+    partHire: needSales(num(sim.hirePart) * num(sim.partCost)),
+    partCost: num(sim.hirePart) * num(sim.partCost),
+    ad: needSales(Math.abs(num(sim.adDelta))),
+    adAmt: Math.abs(num(sim.adDelta)),
+    rent: needSales(Math.abs(num(sim.rentDelta))),
+    rentAmt: Math.abs(num(sim.rentDelta)),
+    targetProfit, targetSales,
+    priceTarget, maxDrop, k
+  };
+}
+/* ============================================================
+   장사체크 — 메인 화면
+   ============================================================ */
+VIEWS.home = {
+  title: '메인',
+  render() {
+    const mk = DB.ui.ch1Month;
+    const rec = DB.ch1.months[mk];
+    const ch1Count = Object.keys(DB.ch1.months).length;
+    const curMk = DB.ui.ch2Month || monthKey();
+    const salesCount = ch2SalesRows(curMk).length;
+    const salesSum = ch2SalesRows(curMk).reduce((s, r) => s + num(r.card) + num(r.cash) + num(r.delivery) + num(r.other), 0);
+    const matN = DB.ch3.materials.length, prodN = DB.ch3.products.length;
+    const base = ch4LoadBase();
+
+    return `
+    ${DB.meta.example ? `<div class="banner no-print"><span class="badge a">예시 데이터</span>
+      <span class="sp">지금 화면은 사용법을 익히기 위한 <b>예시 데이터</b>입니다. 실제 사업장 숫자가 아닙니다.</span>
+      <button class="btn sm" id="clearExample">예시 데이터 지우고 시작</button></div>` : ''}
+    <section class="hero">
+      <span class="tag">자영업 고민상담소</span>
+      <h1>장사체크</h1>
+      <p>내 사업의 숫자를 제대로 알아가는 첫걸음.<br>한 달 매출과 비용, 상품 원가, 가격·인건비 변화까지 — 숫자로 확인하세요.</p>
+      <div class="mini">
+        <span><b>회원가입 없음</b></span>
+        <span><b>이 브라우저에만 저장</b></span>
+        <span><b>무료</b></span>
+      </div>
+    </section>
+
+    <div class="cards4">
+      <button class="mcard" data-go="ch1">
+        <span class="no">CHAPTER 01</span>
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4 3 2.5L20 7"/></svg></span>
+        <h3>월간 간편 경영진단</h3>
+        <p>한 달 전체 매출과 비용만 넣으면 남는 돈, 원가율, 손익분기점이 바로 나옵니다. 상담 현장에서 5분 진단.</p>
+        <span class="go">진단 시작 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+        <span class="stat">
+          <span class="badge ${ch1Count ? 'g' : 'n'}">기록 ${ch1Count}개월</span>
+          ${rec ? `<span class="badge n">${monthLabel(mk)}</span>` : ''}
+        </span>
+      </button>
+
+      <button class="mcard" data-go="ch2">
+        <span class="no">CHAPTER 02</span>
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></span>
+        <h3>일별 누적 경영관리</h3>
+        <p>매출·원재료 구매·운영비를 그때그때 기록하면 월별로 자동 집계합니다. 요일별 매출과 전월 대비까지.</p>
+        <span class="go">기록 시작 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+        <span class="stat">
+          <span class="badge ${salesCount ? 'g' : 'n'}">${monthLabelShort(curMk)} 매출 ${salesCount}건</span>
+          ${salesSum ? `<span class="badge n">누적 ${money(salesSum)}원</span>` : ''}
+        </span>
+      </button>
+
+      <button class="mcard" data-go="ch3">
+        <span class="no">CHAPTER 03</span>
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M20.5 7.5l-8-4.5-8 4.5v9l8 4.5 8-4.5z"/><path d="M4.5 7.5L12.5 12l8-4.5M12.5 12v9.5"/></svg></span>
+        <h3>상품별 원가분석</h3>
+        <p>원재료를 한 번만 등록하고 레시피로 불러오세요. kg·g, L·ml 자동 환산으로 상품당 원가와 공헌이익을 계산합니다.</p>
+        <span class="go">원가 계산 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+        <span class="stat">
+          <span class="badge ${matN ? 'g' : 'n'}">원재료 ${matN}개</span>
+          <span class="badge ${prodN ? 'g' : 'n'}">상품 ${prodN}개</span>
+        </span>
+      </button>
+
+      <button class="mcard" data-go="ch4">
+        <span class="no">CHAPTER 04</span>
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 18h16"/><path d="M7 18V9M12 18V5M17 18v-6"/><path d="M3 21h18"/></svg></span>
+        <h3>경영 시뮬레이션</h3>
+        <p>가격 인상, 판매량 감소, 직원 채용, 광고비 — 바꾸기 전에 이익이 얼마나 달라지는지 미리 확인합니다.</p>
+        <span class="go">시뮬레이션 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+        <span class="stat">
+          <span class="badge ${base.hasData ? 'g' : 'n'}">${base.hasData ? esc(base.label) : '기준 데이터 없음'}</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-h"><span class="stepno">ⓘ</span><h3>내 데이터</h3><span class="right tiny muted">외부 전송 없음</span></div>
+      <div class="status">
+        <div class="st"><b>${ch1Count}<span class="tiny">개월</span></b><span>월간 경영진단</span></div>
+        <div class="st"><b>${ch2SalesRows(curMk).length}<span class="tiny">건</span></b><span>${monthLabelShort(curMk)} 일별 매출</span></div>
+        <div class="st"><b>${DB.ch2.purchases.length}<span class="tiny">건</span></b><span>원재료 구매기록</span></div>
+        <div class="st"><b>${DB.ch2.expenses.length}<span class="tiny">건</span></b><span>운영비 지출기록</span></div>
+      </div>
+      <div class="hr"></div>
+      <div class="tools no-print">
+        <button class="btn" id="btnExport">JSON 내보내기 (백업)</button>
+        <button class="btn" id="btnImport">JSON 가져오기 (복원)</button>
+        <button class="btn" id="btnExample">예시 데이터 불러오기</button>
+        <button class="btn danger" id="btnReset">전체 초기화</button>
+      </div>
+      <input type="file" id="fileImport" accept="application/json,.json" style="display:none">
+      <div class="note">브라우저 저장소를 지우거나 기기·브라우저를 바꾸면 기록에 접근할 수 없습니다. <b>월 1회 JSON 백업</b>을 권장합니다.</div>
+    </div>
+
+    <div class="foot">
+      장사체크는 <b>전문 회계·세무 프로그램이 아닙니다.</b> 소상공인이 경영현황을 이해하기 위한 관리용 추정 도구입니다.<br>
+      · 영업이익과 순이익을 구분합니다. 상품별 ‘공헌이익’은 임대료·고정 인건비 등 고정비를 빼기 전 금액입니다.<br>
+      · 원재료 <b>구매금액</b>과 실제 <b>사용원가</b>를 구분하며, 세금·감가상각비·대출이자·대출 원금 상환은 영업비용에 포함하지 않습니다.<br>
+      · 부가세는 포함 또는 제외 중 한 기준으로 일관되게 입력하세요. 입력하지 않은 비용이 있으면 결과는 잠정 추정치입니다.<br>
+      · 모든 데이터는 이 브라우저(LocalStorage)에만 저장되고 서버로 전송되지 않습니다.
+    </div>`;
+  },
+  mount() {
+    $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+    const ex = $('#clearExample');
+    if (ex) ex.onclick = async () => {
+      if (await confirmDialog({ title: '예시 데이터 지우기', body: '<p>예시 데이터를 모두 지우고 빈 화면에서 시작합니다.<br>지금까지 직접 입력한 내용도 함께 사라집니다.</p>', ok: '지우고 시작', danger: true })) {
+        resetAll(true);
+      }
+    };
+    $('#btnExport').onclick = exportJSON;
+    $('#btnImport').onclick = () => $('#fileImport').click();
+    $('#fileImport').onchange = e => { const f = e.target.files[0]; if (f) importJSON(f); e.target.value = ''; };
+    $('#btnExample').onclick = async () => {
+      const has = hasAnyData();
+      if (has && !await confirmDialog({ title: '예시 데이터 불러오기', body: '<p>지금 입력한 데이터가 모두 <b>예시 데이터로 교체</b>됩니다.<br>필요하면 먼저 <b>JSON 내보내기</b>로 백업하세요.</p>', ok: '교체', danger: true })) return;
+      loadExample();
+    };
+    $('#btnReset').onclick = async () => {
+      if (await confirmDialog({
+        title: '전체 초기화', danger: true, ok: '모두 삭제',
+        body: `<p>이 브라우저에 저장된 <b>모든 데이터</b>가 삭제됩니다.</p>
+        <ul style="margin:8px 0 0 18px;padding:0;font-size:13px;color:#617069">
+          <li>월간 경영진단 ${Object.keys(DB.ch1.months).length}개월</li>
+          <li>일별 매출 ${DB.ch2.sales.length}건 · 구매 ${DB.ch2.purchases.length}건 · 운영비 ${DB.ch2.expenses.length}건</li>
+          <li>원재료 ${DB.ch3.materials.length}개 · 상품 ${DB.ch3.products.length}개</li>
+        </ul>
+        <p style="margin-top:10px">삭제한 데이터는 되돌릴 수 없습니다. 백업하지 않았다면 먼저 내보내기 하세요.</p>`,
+        requireText: '초기화'
+      })) resetAll(false);
+    };
+  }
+};
+
+function hasAnyData() {
+  return Object.keys(DB.ch1.months).length > 0 || DB.ch2.sales.length > 0 || DB.ch2.purchases.length > 0 ||
+    DB.ch2.expenses.length > 0 || DB.ch3.materials.length > 0 || DB.ch3.products.length > 0;
+}
+/* ============================================================
+   장사체크 — 백업 / 복원 / CSV / 초기화
+   ============================================================ */
+function exportJSON() {
+  const payload = {
+    app: 'jangsacheck', version: DATA_VERSION, exportedAt: new Date().toISOString(),
+    note: '장사체크 백업 파일. 이 파일 하나로 전체 데이터를 복원할 수 있습니다.',
+    data: DB
+  };
+  download('장사체크-백업-' + todayISO() + '.json', JSON.stringify(payload, null, 2));
+  toast('백업 파일을 내려받았습니다');
+}
+
+function importJSON(file) {
+  const reader = new FileReader();
+  reader.onload = async () => {
+    let parsed;
+    try { parsed = JSON.parse(String(reader.result)); }
+    catch (e) { toast('JSON 파일을 읽을 수 없습니다'); return; }
+    const data = parsed && parsed.data ? parsed.data : parsed;
+    if (!data || data.app !== 'jangsacheck' || !data.ch1) {
+      toast('장사체크 백업 파일이 아닙니다'); return;
+    }
+    if (parsed.version && parsed.version > DATA_VERSION) {
+      toast('더 새로운 버전의 파일입니다. 일부 항목이 누락될 수 있습니다');
+    }
+    const merged = mergeDefaults(blankDB(), data);
+    const ok = await confirmDialog({
+      title: '백업 파일 복원', ok: '복원', danger: true,
+      body: `<p>이 브라우저의 데이터를 <b>백업 파일 내용으로 교체</b>합니다.</p>
+        <div class="note" style="margin-top:10px">
+          월간 진단 ${Object.keys(merged.ch1.months).length}개월 · 일별 매출 ${merged.ch2.sales.length}건 ·
+          구매 ${merged.ch2.purchases.length}건 · 운영비 ${merged.ch2.expenses.length}건 ·
+          원재료 ${merged.ch3.materials.length}개 · 상품 ${merged.ch3.products.length}개
+        </div>
+        <p class="small muted" style="margin-top:10px">복원 후 현재 데이터는 되돌릴 수 없습니다.</p>`
+    });
+    if (!ok) return;
+    DB = merged;
+    DB.meta.example = false;
+    save();
+    go('');
+    render();
+    toast('데이터를 복원했습니다');
+  };
+  reader.readAsText(file);
+}
+
+function resetAll(silent) {
+  DB = blankDB();
+  DB.ui.ch1Month = monthKey();
+  DB.ui.ch2Month = monthKey();
+  save();
+  go('');
+  render();
+  if (!silent) toast('모든 데이터를 초기화했습니다');
+  else toast('예시 데이터를 지웠습니다');
+}
+
+/* ---------------- CSV ---------------- */
+function csvSales(mk) {
+  const rows = ch2SalesRows(mk).slice().sort((a, b) => a.date.localeCompare(b.date));
+  const out = [['날짜', '요일', '홀·포장 카드', '홀·포장 현금', '배달앱', '기타', '합계', '메모']];
+  rows.forEach(r => {
+    const t = num(r.card) + num(r.cash) + num(r.delivery) + num(r.other);
+    out.push([r.date, weekday(r.date), num(r.card), num(r.cash), num(r.delivery), num(r.other), t, r.memo || '']);
+  });
+  const tot = rows.reduce((s, r) => s + num(r.card) + num(r.cash) + num(r.delivery) + num(r.other), 0);
+  out.push(['합계', '', rows.reduce((s, r) => s + num(r.card), 0), rows.reduce((s, r) => s + num(r.cash), 0),
+    rows.reduce((s, r) => s + num(r.delivery), 0), rows.reduce((s, r) => s + num(r.other), 0), tot, '']);
+  download(`장사체크-일별매출-${mk}.csv`, toCSV(out), 'text/csv;charset=utf-8');
+}
+function csvPurchases(mk) {
+  const rows = ch2PurchaseRows(mk).slice().sort((a, b) => a.date.localeCompare(b.date));
+  const out = [['구매일', '원재료명', '거래처', '수량', '단위', '구매금액', '메모']];
+  rows.forEach(r => out.push([r.date, r.name || '', r.vendor || '', num(r.qty), r.unit || '', num(r.amount), r.memo || '']));
+  out.push(['합계', '', '', '', '', rows.reduce((s, r) => s + num(r.amount), 0), '']);
+  download(`장사체크-원재료구매-${mk}.csv`, toCSV(out), 'text/csv;charset=utf-8');
+}
+function csvExpenses(mk) {
+  const rows = ch2ExpenseRows(mk).slice().sort((a, b) => a.date.localeCompare(b.date));
+  const out = [['날짜', '비용 분류', '지출 내용', '금액', '메모']];
+  rows.forEach(r => out.push([r.date, expCatLabel(r.cat), r.desc || '', num(r.amount), r.memo || '']));
+  out.push(['합계', '', '', rows.reduce((s, r) => s + num(r.amount), 0), '']);
+  download(`장사체크-운영비-${mk}.csv`, toCSV(out), 'text/csv;charset=utf-8');
+}
+function csvMaterials() {
+  const out = [['원재료명', '분류', '거래처', '포장형태', '구매수량', '포장당 내용량', '내용량 단위', '실사용률(%)',
+    '총 구매금액', '총 내용량', '실사용 가능량', '단위당 원가', '최근 수정일', '메모']];
+  DB.ch3.materials.forEach(m => {
+    const c = matCalc(m);
+    out.push([m.name, m.cat || '', m.vendor || '', m.packageType || '', num(m.qty), num(m.contentPerPackage),
+      m.contentUnit || '', c.rate, num(m.amount), c.totalContent, c.usable,
+      isFinite(c.unitCost) ? c.unitCost.toFixed(4) : '', m.updatedAt || '', m.memo || '']);
+  });
+  download('장사체크-원재료-관리대장.csv', toCSV(out), 'text/csv;charset=utf-8');
+}
+function csvProducts() {
+  const out = [['상품명', '분류', '홀 판매가', '배달 판매가', '총 재료원가', '홀 총변동원가', '홀 공헌이익', '홀 공헌이익률(%)',
+    '배달 총변동원가', '배달 공헌이익', '배달 공헌이익률(%)']];
+  DB.ch3.products.forEach(p => {
+    const c = prodCalc(p);
+    out.push([p.name, p.cat || '', num(p.hallPrice), num(p.deliveryPrice), c.matCost,
+      Math.round(c.ch.hall.totalVar), Math.round(c.ch.hall.cm), isFinite(c.ch.hall.cmr) ? c.ch.hall.cmr.toFixed(1) : '',
+      Math.round(c.ch.delivery.totalVar), Math.round(c.ch.delivery.cm), isFinite(c.ch.delivery.cmr) ? c.ch.delivery.cmr.toFixed(1) : '']);
+  });
+  download('장사체크-상품원가.csv', toCSV(out), 'text/csv;charset=utf-8');
+}
+function csvMonthly() {
+  const out = [['연월', '매출', '원재료비', '판매수수료', '인건비', '운영비', '영업이익', '영업이익률(%)']];
+  Object.keys(DB.ch2.rates).sort();
+  const months = Array.from(new Set([
+    ...DB.ch2.sales.map(r => (r.date || '').slice(0, 7)),
+    ...DB.ch2.purchases.map(r => (r.date || '').slice(0, 7)),
+    ...DB.ch2.expenses.map(r => (r.date || '').slice(0, 7))
+  ])).filter(validMonth).sort();
+  months.forEach(mk => {
+    const c = ch2CalcLite(mk);
+    const cost = c.fee + c.material + c.labor + c.opex;
+    out.push([mk, Math.round(c.totalSales), Math.round(c.material), Math.round(c.fee), Math.round(c.labor),
+      Math.round(c.opex), Math.round(c.profit), c.totalSales > 0 ? (c.profit / c.totalSales * 100).toFixed(1) : '']);
+  });
+  download('장사체크-월별집계.csv', toCSV(out), 'text/csv;charset=utf-8');
+}
+function expCatLabel(k) {
+  const f = EXPENSE_CATS.find(c => c.k === k);
+  return f ? f.label : '(기타)';
+}
+
+/* global csv click delegation */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-csv]');
+  if (!b) return;
+  const t = b.dataset.csv, mk = b.dataset.mk || DB.ui.ch2Month;
+  if (t === 'sales') csvSales(mk);
+  else if (t === 'purchases') csvPurchases(mk);
+  else if (t === 'expenses') csvExpenses(mk);
+  else if (t === 'materials') csvMaterials();
+  else if (t === 'products') csvProducts();
+  else if (t === 'monthly') csvMonthly();
+});
+/* ============================================================
+   장사체크 — 예시 데이터
+   실제 사업장 정보가 아닌 기획서의 일반 예시만 사용합니다.
+   ============================================================ */
+function mulberry(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a += 0x6D2B79F5;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const EX_PUR_ITEMS = [
+  { name: '닭고기 원육', unit: 'kg', qty: 20, amount: 110000, vendor: '축산물도매', freq: 1 },
+  { name: '다리살 원육', unit: 'kg', qty: 20, amount: 105000, vendor: '축산물도매', freq: 0.42 },
+  { name: '튀김유', unit: 'L', qty: 18, amount: 50000, vendor: '식자재마트', freq: 0.34 },
+  { name: '닭강정 소스', unit: 'kg', qty: 5, amount: 30000, vendor: '식자재마트', freq: 0.4 },
+  { name: '파우더', unit: 'kg', qty: 5, amount: 20000, vendor: '식자재마트', freq: 0.2 },
+  { name: '포장용기', unit: '개', qty: 100, amount: 60000, vendor: '포장자재', freq: 0.62 },
+  { name: '피클', unit: 'kg', qty: 2, amount: 8000, vendor: '식자재마트', freq: 0.4 },
+  { name: '일회용 포크', unit: '개', qty: 500, amount: 15000, vendor: '포장자재', freq: 0.22 }
+];
+
+const EX_EXPENSES = [
+  { d: 1, cat: 'O:rent', desc: '임대료', amount: 1500000 },
+  { d: 3, cat: 'O:mgmt', desc: '관리비', amount: 180000 },
+  { d: 5, cat: 'O:telecom', desc: '인터넷·통신', amount: 75000 },
+  { d: 5, cat: 'O:insurance', desc: '화재보험', amount: 45000 },
+  { d: 10, cat: 'L:regular', desc: '정직원 급여', amount: 2400000 },
+  { d: 10, cat: 'L:part', desc: '아르바이트 급여', amount: 2100000 },
+  { d: 10, cat: 'L:insurance', desc: '4대보험 사업주부담', amount: 260000 },
+  { d: 10, cat: 'L:severance', desc: '퇴직급여 충당', amount: 200000 },
+  { d: 15, cat: 'O:elec', desc: '전기요금', amount: 480000 },
+  { d: 15, cat: 'O:gas', desc: '가스비', amount: 320000 },
+  { d: 15, cat: 'O:water', desc: '수도요금', amount: 60000 },
+  { d: 20, cat: 'O:ad', desc: '배달앱 광고', amount: 600000 },
+  { d: 20, cat: 'O:supply', desc: '소모품', amount: 120000 },
+  { d: 22, cat: 'O:package', desc: '포장재', amount: 350000 },
+  { d: 25, cat: 'O:tax', desc: '세무기장료', amount: 110000 },
+  { d: 26, cat: 'O:repair', desc: '수리비', amount: 80000 },
+  { d: 27, cat: 'O:etc', desc: '기타 운영비', amount: 60000 }
+];
+
+function makeExample() {
+  const db = blankDB();
+  db.meta.example = true;
+  const cur = monthKey();
+  const m1 = addMonths(cur, -1), m2 = addMonths(cur, -2), m3 = addMonths(cur, -3);
+  db.ui.ch1Month = m1; db.ui.ch2Month = m1; db.ui.ch3Tab = 'mat';
+  db.ch4.src = 'ch1'; db.ch4.month = m1;
+  db.settings.bizName = '우리쌀 닭강정';
+  db.settings.industry = '외식업 (치킨·닭강정)';
+
+  const months = [{ mk: m3, scale: 0.9 }, { mk: m2, scale: 0.95 }, { mk: m1, scale: 1.0 }, { mk: cur, scale: 1.0, partial: true }];
+  months.forEach(o => genExampleMonth(db, o.mk, o.scale, o.partial));
+
+  // CHAPTER 01 — m1, m2 를 일별 데이터와 맞춰 채운다
+  [m2, m1].forEach(mk => {
+    const rec = db.ch1.months[mk] = blankMonthRecord(mk, db.settings.fees);
+    rec.bizName = db.settings.bizName;
+    rec.industry = db.settings.industry;
+    rec.workDays = ch2SalesDaysOf(db, mk);
+    FEE_CH.forEach(c => { rec.sales[c.k] = db.ch2.sales.filter(r => r.date.slice(0, 7) === mk).reduce((s, r) => s + num(r[c.k]), 0); });
+    const pur = db.ch2.purchases.filter(r => r.date.slice(0, 7) === mk).reduce((s, r) => s + num(r.amount), 0);
+    rec.mat = { mode: 'inventory', direct: 0, open: 1200000, purchase: pur, close: 1300000 };
+    rec.labor.regular = 2400000; rec.labor.part = 2100000; rec.labor.insurance = 260000; rec.labor.severance = 200000; rec.labor.other = 0;
+    rec.labor.owner = 2500000; rec.labor.includeOwner = false;
+    db.ch2.expenses.filter(r => r.date.slice(0, 7) === mk && r.cat.startsWith('O:')).forEach(r => {
+      const k = r.cat.slice(2); rec.opex[k] = (rec.opex[k] || 0) + num(r.amount);
+    });
+    rec.memo = '예시 데이터입니다.';
+  });
+
+  // CHAPTER 03 — 원재료 / 상품
+  const M = (name, cat, vendor, pkg, qty, per, unit, amount, rate, memo) => {
+    const m = {
+      id: uid(), name, cat, vendor, packageType: pkg, qty, contentPerPackage: per,
+      contentUnit: unit, amount, usageRate: rate, usableOverride: '', updatedAt: todayISO(), memo: memo || ''
+    };
+    db.ch3.materials.push(m); return m;
+  };
+  const pickle = M('피클', '채소·절임', '식자재마트', '캔', 1, 2, 'kg', 8000, 100, '캔 2kg · 국물 제외하면 실사용률 75%');
+  const chicken = M('닭고기', '육류', '축산물도매', '박스', 1, 20, 'kg', 110000, 100, '1박스 20kg');
+  const powder = M('파우더', '튀김·가루', '식자재마트', '봉지', 1, 5, 'kg', 20000, 100, '튀김옷용');
+  const sauce = M('소스', '소스·양념', '식자재마트', '봉지', 1, 5, 'kg', 30000, 100, '');
+  const oil = M('식용유', '유지류', '식자재마트', '통', 1, 18, 'L', 50000, 100, '');
+  const box = M('포장용기', '포장·용기', '포장자재', '박스', 1, 100, '개', 60000, 100, '1박스 100개');
+  M('일회용 포크', '포장·용기', '포장자재', '봉지', 1, 500, '개', 15000, 100, '1봉 500개');
+
+  const p = {
+    id: uid(), name: '우리쌀 닭강정', cat: '대표 메뉴',
+    hallPrice: 16000, deliveryPrice: 16000,
+    hallFee: 2, deliveryFee: 30, hallPack: 0, hallOther: 0, deliveryPack: 0, deliveryOther: 0,
+    memo: '기획서 예시 — 총원가 5,080원, 홀 공헌이익 10,600원 / 배달 6,120원',
+    snapshots: [],
+    items: [
+      { materialId: chicken.id, usage: 480, unit: 'g' },
+      { materialId: powder.id, usage: 100, unit: 'g' },
+      { materialId: sauce.id, usage: 150, unit: 'g' },
+      { materialId: pickle.id, usage: 10, unit: 'g' },
+      { materialId: oil.id, usage: 180, unit: 'ml' },
+      { materialId: box.id, usage: 1, unit: '개' }
+    ]
+  };
+  db.ch3.products.push(p);
+
+  db.ch4.direct = blankDirect();
+  return db;
+}
+
+function ch2SalesDaysOf(db, mk) {
+  return new Set(db.ch2.sales.filter(r => (r.date || '').slice(0, 7) === mk).map(r => r.date)).size;
+}
+
+function genExampleMonth(db, mk, scale, partial) {
+  const [y, mo] = mk.split('-').map(Number);
+  const dim = new Date(y, mo, 0).getDate();
+  const maxDay = partial ? Math.min(new Date().getDate(), dim) : dim;
+  const rnd = mulberry(y * 137 + mo * 31);
+  const isCur = mk === monthKey();
+  for (let d = 1; d <= maxDay; d++) {
+    const date = mk + '-' + pad2(d);
+    const wd = new Date(y, mo - 1, d).getDay();
+    if (wd === 1) continue; // 예시 매장은 월요일 휴무
+    const wkend = (wd === 5 || wd === 6);
+    const f = (wkend ? 1.22 : 1) * scale;
+    const card = Math.round((430000 + rnd() * 190000) * f / 1000) * 1000;
+    const cash = Math.round((35000 + rnd() * 45000) * f / 1000) * 1000;
+    const delivery = Math.round((235000 + rnd() * 130000) * f / 1000) * 1000;
+    const other = rnd() < 0.12 ? 20000 : 0;
+    db.ch2.sales.push({
+      id: uid(), date, card, cash, delivery, other,
+      memo: wkend ? '주말' : ''
+    });
+
+    EX_PUR_ITEMS.forEach(it => {
+      if (it.freq < 1 && rnd() > it.freq) return;
+      const jitter = 0.9 + rnd() * 0.2;
+      db.ch2.purchases.push({
+        id: uid(), date, name: it.name, vendor: it.vendor,
+        qty: it.qty, unit: it.unit, amount: Math.round(it.amount * (it.freq === 1 ? 1 : jitter) / 100) * 100,
+        memo: ''
+      });
+    });
+  }
+  // 운영비
+  EX_EXPENSES.forEach(e => {
+    const dd = partial ? Math.min(maxDay, e.d) : e.d;
+    if (partial && e.d > maxDay) return;
+    db.ch2.expenses.push({
+      id: uid(), date: mk + '-' + pad2(dd), cat: e.cat, desc: e.desc,
+      amount: Math.round(e.amount * (e.cat.startsWith('L:') ? 1 : scale) / 1000) * 1000, memo: ''
+    });
+  });
+  db.ch2.inv[mk] = { set: true, open: 1200000, close: 1300000 };
+  db.ch2.rates[mk] = Object.assign({}, db.settings.fees);
+}
+
+function loadExample() {
+  DB = makeExample();
+  save();
+  go('');
+  render();
+  toast('예시 데이터를 불러왔습니다');
+}
+/* ============================================================
+   CHAPTER 01. 월간 간편 경영진단
+   ============================================================ */
+function typeSel(path, val) {
+  return `<select class="in ty" data-path="${path}" data-kind="text" data-rerender="1">
+    <option value="fixed" ${val !== 'variable' ? 'selected' : ''}>고정비</option>
+    <option value="variable" ${val === 'variable' ? 'selected' : ''}>변동비</option>
+  </select>`;
+}
+
+VIEWS.ch1 = {
+  title: '월간 간편 경영진단',
+  render() {
+    let mk = DB.ui.ch1Month;
+    if (!validMonth(mk)) mk = monthKey();
+    DB.ui.ch1Month = mk;
+    const rec = monthRec(mk, true);
+    const P = 'ch1.months.' + mk + '.';
+    const c = ch1Calc(rec);
+    const recorded = Object.keys(DB.ch1.months).filter(validMonth).sort().slice(-6);
+
+    return `
+    ${DB.meta.example ? `<div class="banner no-print"><span class="badge a">예시 데이터</span><span class="sp">예시 값입니다. 실제 숫자로 바꿔 보세요.</span></div>` : ''}
+    ${printHead('월간 간편 경영진단', [rec.bizName || DB.settings.bizName || '사업장명 미입력', monthLabel(mk) + ' · 영업일수 ' + (num(rec.workDays) || '-') + '일', '자영업 고민상담소 장사체크'])}
+    <div class="page-head no-print">
+      <button class="back" data-back>← 메인</button>
+      <div style="flex:1;min-width:180px">
+        <span class="eyebrow">CHAPTER 01</span>
+        <h2 class="page-title">월간 간편 경영진단</h2>
+        <div class="page-sub">한 달 전체 매출과 비용만 넣으면 남는 돈·원가율·손익분기점이 바로 계산됩니다. 상담 현장에서 5분이면 충분합니다.</div>
+      </div>
+      <div class="head-actions">
+        <button class="btn" data-print>🖨 인쇄 / PDF</button>
+      </div>
+    </div>
+
+    <div class="card no-print" style="padding:12px 14px">
+      <div class="row">
+        <span class="lbl">분석 대상 연월</span>
+        ${monthSelect('monthPick', mk, recorded)}
+        <button class="btn sm" id="thisMonth">이번 달</button>
+        <span style="flex:1"></span>
+        <span class="badge n">기록 ${Object.keys(DB.ch1.months).length}개월</span>
+      </div>
+      ${recorded.length > 1 ? `<div class="row" style="margin-top:9px;gap:5px">${recorded.map(m =>
+      `<button class="btn xs ${m === mk ? 'primary' : ''}" data-mk="${m}">${monthLabelShort(m)}</button>`).join('')}</div>` : ''}
+    </div>
+
+    <!-- 기본정보 -->
+    <div class="card">
+      <div class="card-h"><span class="stepno">1</span><h3>기본 정보</h3><span class="right tiny muted">상담용 메모로만 쓰입니다</span></div>
+      <div class="grid g4">
+        <div class="field"><label>사업장명</label>${textInput(P + 'bizName', rec.bizName, '', DB.settings.bizName || '예: 우리쌀 닭강정')}</div>
+        <div class="field"><label>업종</label>${textInput(P + 'industry', rec.industry, '', DB.settings.industry || '예: 외식업')}</div>
+        <div class="field"><label>분석 대상 연월</label><input class="in" type="text" value="${monthLabel(mk)}" readonly style="background:#f8faf9;color:#617069"></div>
+        <div class="field"><label>월 영업일수</label>${numInput(P + 'workDays', rec.workDays, '', 'min="0" max="31"', '1')}</div>
+      </div>
+    </div>
+
+    <!-- 매출 -->
+    <div class="card">
+      <div class="card-h"><span class="stepno">2</span><h3>월 매출</h3><span class="right tiny muted">채널별로 나눠 입력</span></div>
+      <div class="lines">
+        ${FEE_CH.map(ch => `<div class="line">
+          <span class="nm">${ch.label}</span>
+          <span class="amt">${moneyInput(P + 'sales.' + ch.k, rec.sales[ch.k], '', 'aria-label="' + ch.label + ' 매출"')}</span>
+          <span class="row" style="gap:4px;justify-content:flex-end"><input class="in pct ty" type="number" step="0.1" min="0" max="100"
+             data-path="${P}fees.${ch.k}" data-kind="num" value="${num(rec.fees[ch.k])}" style="width:56px;text-align:right" aria-label="${ch.label} 수수료율"><span class="tiny muted">%</span></span>
+        </div>`).join('')}
+        <div class="line total">
+          <span class="nm">월 총매출</span>
+          <span class="val" id="salesTotal">${money(c.totalSales)}</span>
+          <span class="tiny muted" style="text-align:right">수수료 <b id="feeTotal">${money(c.fee)}</b>원</span>
+        </div>
+      </div>
+      <div class="note">수수료율은 사업장마다 다르므로 직접 수정하세요. 배달앱 30%는 중개·결제·배달비를 합친 <b>초기 가정값</b>입니다.</div>
+    </div>
+
+    <!-- 원재료비 -->
+    <div class="card">
+      <div class="card-h"><span class="stepno">3</span><h3>원재료비 · 상품매입비</h3>
+        <span class="right"><span class="seg">
+          <button data-mode="direct" class="${rec.mat.mode !== 'inventory' ? 'on' : ''}">직접 입력</button>
+          <button data-mode="inventory" class="${rec.mat.mode === 'inventory' ? 'on' : ''}">재고 반영</button>
+        </span></span>
+      </div>
+      ${rec.mat.mode === 'inventory' ? `
+        <div class="grid g3">
+          <div class="field"><label>월초 재고금액</label>${moneyInput(P + 'mat.open', rec.mat.open)}</div>
+          <div class="field"><label>당월 구매금액</label>${moneyInput(P + 'mat.purchase', rec.mat.purchase)}</div>
+          <div class="field"><label>월말 재고금액</label>${moneyInput(P + 'mat.close', rec.mat.close)}</div>
+        </div>
+        <div class="kv" style="margin-top:10px"><span class="k">실제 사용원가 = 월초 + 구매 − 월말</span><span class="v" id="matUsed">${money(c.material)}원</span></div>
+        <div class="note">재고를 반영하면 <b>산 원재료</b>가 아니라 <b>실제로 쓴 원재료</b> 기준으로 이익을 계산합니다.</div>
+      ` : `
+        <div class="grid g2">
+          <div class="field"><label>월 전체 사용원가</label>${moneyInput(P + 'mat.direct', rec.mat.direct)}</div>
+          <div class="field"><label>&nbsp;</label><div class="note" style="margin:0">간단히 알 때는 이 금액 하나로 시작하세요. 재고가 많다면 ‘재고 반영’이 더 정확합니다.</div></div>
+        </div>
+        <div class="kv" style="margin-top:6px"><span class="k">원재료비로 반영되는 금액</span><span class="v" id="matUsed">${money(c.material)}원</span></div>
+      `}
+      <div class="row" style="margin-top:8px"><span class="lbl">이 비용의 성격</span>${typeSel(P + 'types.mat', rec.types.mat)}</div>
+      ${rec.mat.mode === 'inventory' && c.material < 0 ? `<div class="note bad">사용원가가 음수입니다. 재고 금액을 확인해 주세요.</div>` : ''}
+    </div>
+
+    <!-- 인건비 -->
+    <div class="card">
+      <div class="card-h"><span class="stepno">4</span><h3>인건비</h3><span class="right tiny muted">대표자 인건비는 선택</span></div>
+      <div class="lines">
+        ${LABOR.map(l => `<div class="line">
+          <span class="nm">${l.label}</span>
+          <span class="amt">${moneyInput(P + 'labor.' + l.k, rec.labor[l.k], '', 'aria-label="' + l.label + '"')}</span>
+          <span></span>
+        </div>`).join('')}
+        <div class="line total"><span class="nm">총 인건비</span><span class="val" id="laborTotal">${money(c.labor)}</span><span></span></div>
+      </div>
+      <div class="hr"></div>
+      <div class="line">
+        <span class="nm">대표자 인건비 <span class="tiny muted">(사장님 몫)</span></span>
+        <span class="amt">${moneyInput(P + 'labor.owner', rec.labor.owner, '', 'aria-label="대표자 인건비"')}</span>
+        <label class="check" style="justify-content:flex-end"><input type="checkbox" data-path="${P}labor.includeOwner" ${rec.labor.includeOwner ? 'checked' : ''} data-rerender="1">반영</label>
+      </div>
+      <div class="note">대표자 인건비를 <b>반영하면</b> 사장님 몫까지 비용으로 본 진짜 영업이익, <b>반영하지 않으면</b> 사장님 몫을 빼기 전 이익입니다. 두 숫자를 함께 보여 드립니다.</div>
+      <div class="row" style="margin-top:8px"><span class="lbl">이 비용의 성격</span>${typeSel(P + 'types.labor', rec.types.labor)}</div>
+    </div>
+
+    <!-- 운영비 -->
+    <div class="card">
+      <div class="card-h"><span class="stepno">5</span><h3>시설비 · 운영비</h3><span class="right tiny muted">14개 항목</span></div>
+      <div class="lines">
+        ${OPEX.map(o => `<div class="line">
+          <span class="nm">${o.label}</span>
+          <span class="amt">${moneyInput(P + 'opex.' + o.k, rec.opex[o.k], '', 'aria-label="' + o.label + '"')}</span>
+          ${typeSel(P + 'types.' + o.k, rec.types[o.k])}
+        </div>`).join('')}
+        <div class="line total"><span class="nm">총 운영비</span><span class="val" id="opexTotal">${money(c.opexTotal)}</span><span></span></div>
+      </div>
+      <div class="note">원재료비에 이미 포함한 포장재비를 여기에 또 넣지 마세요. <b>같은 비용을 두 번 세면 이익이 실제보다 작게 나옵니다.</b></div>
+    </div>
+
+    <!-- 결과 -->
+    <div class="card" style="padding:16px 16px 8px">
+      <div class="card-h"><span class="stepno">✓</span><h3>자동 분석 결과</h3>
+        <span class="right"><span class="badge ${c.profit >= 0 ? 'g' : 'r'}" id="profitBadge">${c.profit >= 0 ? '흑자' : '적자'}</span></span>
+      </div>
+      <div id="ch1Result">${ch1ResultHTML(c, rec)}</div>
+    </div>
+
+    <div class="card no-print">
+      <div class="card-h"><span class="stepno">!</span><h3>계산 기준과 주의사항</h3></div>
+      <div class="grid g2">
+        <div>
+          <div class="kv"><span class="k">총매출</span><span class="v">채널별 매출 합계</span></div>
+          <div class="kv"><span class="k">판매수수료</span><span class="v">채널 매출 × 수수료율</span></div>
+          <div class="kv"><span class="k">원가율</span><span class="v">사용원가 ÷ 총매출</span></div>
+          <div class="kv"><span class="k">영업이익</span><span class="v">총매출 − 전체 영업비용</span></div>
+        </div>
+        <div>
+          <div class="kv"><span class="k">공헌이익률</span><span class="v">(매출 − 변동비) ÷ 매출</span></div>
+          <div class="kv"><span class="k">손익분기점</span><span class="v">고정비 ÷ 공헌이익률</span></div>
+          <div class="kv"><span class="k">일평균</span><span class="v">매출 ÷ 영업일수</span></div>
+          <div class="kv"><span class="k">여유액</span><span class="v">매출 − 손익분기점</span></div>
+        </div>
+      </div>
+      <div class="note">이 프로그램은 세무신고용이 아닙니다. <b>세금·감가상각비·대출이자·대출 원금 상환은 영업비용에 포함되지 않으며</b>, 부가세는 포함/제외 한 기준으로 일관되게 입력해야 합니다. 업종 평균 원가율 같은 외부 평균치는 제시하지 않습니다 — 사장님 사업장의 실제 숫자만으로 판단합니다.</div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn sm" data-back>← 메인으로</button>
+        <button class="btn sm" data-csv="monthly">월별 집계 CSV</button>
+      </div>
+    </div>`;
+  },
+  mount() {
+    const mp = $('#monthPick');
+    if (mp) {
+      mp.onchange = () => {
+        let v = mp.value;
+        if (!validMonth(v)) return;
+        DB.ui.ch1Month = v;
+        monthRec(v, true);
+        save();
+        render();
+      };
+    }
+    const tm = $('#thisMonth');
+    if (tm) tm.onclick = () => { DB.ui.ch1Month = monthKey(); monthRec(monthKey(), true); save(); render(); };
+    $$('[data-mk]').forEach(b => b.onclick = () => { DB.ui.ch1Month = b.dataset.mk; save(); render(); });
+    $$('[data-mode]').forEach(b => b.onclick = () => {
+      const rec = monthRec(DB.ui.ch1Month, true);
+      rec.mat.mode = b.dataset.mode; save(); render();
+    });
+  },
+  update() {
+    const mk = DB.ui.ch1Month;
+    const rec = DB.ch1.months[mk];
+    if (!rec) return;
+    const c = ch1Calc(rec);
+    setText('salesTotal', money(c.totalSales));
+    setText('feeTotal', money(c.fee));
+    setText('matUsed', money(c.material) + '원');
+    setText('laborTotal', money(c.labor));
+    setText('opexTotal', money(c.opexTotal));
+    setHTML('ch1Result', ch1ResultHTML(c, rec));
+    const badge = $('#profitBadge');
+    if (badge) {
+      badge.className = 'badge ' + (c.profit >= 0 ? 'g' : 'r');
+      badge.textContent = c.profit >= 0 ? '흑자' : '적자';
+    }
+  }
+};
+
+function ch1ResultHTML(c, rec) {
+  const ts = c.totalSales;
+  const share = v => ts > 0 ? (v / ts * 100) : 0;
+  const warn = [];
+  if (ts <= 0) warn.push('매출이 0원입니다. 매출을 입력해야 분석이 시작됩니다.');
+  if (c.material <= 0) warn.push('원재료비가 0원입니다. 실제 사용원가를 입력하세요.');
+  if (c.labor <= 0) warn.push('인건비가 0원입니다. 직원이 없다면 대표자 인건비만이라도 넣어 보세요.');
+  if (num(rec.opex.rent) <= 0) warn.push('임대료가 0원입니다. 임차료가 있다면 입력하세요.');
+  const provisional = warn.length > 0;
+
+  const costSegs = [
+    { label: '원재료비', value: Math.max(0, c.material), color: '#0F5132' },
+    { label: '판매수수료', value: Math.max(0, c.fee), color: '#3aa76d' },
+    { label: '인건비', value: Math.max(0, c.labor), color: '#7cc39a' },
+    { label: '시설·운영비', value: Math.max(0, c.opexTotal), color: '#c2a24a' }
+  ];
+  if (c.profit > 0) costSegs.push({ label: '영업이익', value: c.profit, color: '#1e4f7a' });
+
+  const barItems = [
+    { label: '원재료비', value: c.material },
+    { label: '판매수수료', value: c.fee },
+    { label: '인건비', value: c.labor },
+    ...OPEX.filter(o => c.opexByKey[o.k] > 0).map(o => ({ label: o.label, value: c.opexByKey[o.k] }))
+  ].filter(x => x.value > 0).sort((a, b) => b.value - a.value);
+  barItems.forEach(b => b.text = money(b.value) + ' (' + share(b.value).toFixed(1) + '%)');
+
+  const chItems = FEE_CH.map((ch, i) => ({
+    label: ch.short, value: c.chSales[ch.k], color: PALETTE[i],
+    text: money(c.chSales[ch.k]) + ' · ' + (ts > 0 ? pct(share(c.chSales[ch.k]), 0) : '-')
+  }));
+
+  const bepOK = isFinite(c.bep) && c.bep > 0;
+  const bepBars = [
+    { label: '현재 매출', value: ts, color: '#0F5132', label2: money(ts) },
+    { label: '손익분기점', value: bepOK ? c.bep : 0, color: bepOK && ts < c.bep ? '#b42318' : '#3aa76d', label2: bepOK ? money(c.bep) : '-' }
+  ];
+
+  return `
+  <div class="kpis">
+    <div class="kpi hero wide">
+      <div class="k">월 총매출</div><div class="v">${money(ts)}<span class="tiny" style="font-weight:600;color:#617069"> 원</span></div>
+      <div class="h">일평균 ${isFinite(c.avgDaily) ? money(c.avgDaily) : '-'}원 · 영업일수 ${c.days || '-'}일</div>
+    </div>
+    <div class="kpi hero wide">
+      <div class="k">예상 영업이익${c.ownerOn ? ' (대표자 인건비 반영)' : ''}</div>
+      <div class="v ${c.profit < 0 ? 'neg' : 'pos'}">${money(c.profit)}<span class="tiny" style="font-weight:600;color:#617069"> 원</span></div>
+      <div class="h">${isFinite(c.profitMargin) ? '영업이익률 ' + pct(c.profitMargin) : '매출을 입력하세요'}${c.ownerOn ? ' · 반영 전 ' + money(c.profitBeforeOwner) + '원' : ''}</div>
+    </div>
+    <div class="kpi"><div class="k">월 손익분기점 매출</div><div class="v">${bepOK ? money(c.bep) : '-'}</div>
+      <div class="h">${bepOK ? '일평균 ' + (isFinite(c.bepDaily) ? money(c.bepDaily) : '-') + '원' : '공헌이익률 0 이하'}</div></div>
+    <div class="kpi"><div class="k">손익분기점 대비 여유액</div>
+      <div class="v ${isFinite(c.gap) ? (c.gap < 0 ? 'neg' : 'pos') : ''}">${isFinite(c.gap) ? money(c.gap) : '-'}</div>
+      <div class="h">${isFinite(c.gap) ? (c.gap >= 0 ? '분기점보다 ' + money(c.gap) + '원 위' : '분기점까지 ' + money(-c.gap) + '원 부족') : '계산 불가'}</div></div>
+    <div class="kpi"><div class="k">총 판매수수료</div><div class="v">${money(c.fee)}</div>
+      <div class="h">실질 수수료율 ${isFinite(c.realFeeRate) ? pct(c.realFeeRate) : '-'}</div></div>
+    <div class="kpi"><div class="k">원재료비 (사용원가)</div><div class="v">${money(c.material)}</div>
+      <div class="h">원가율 ${isFinite(c.costRate) ? pct(c.costRate) : '-'}</div></div>
+    <div class="kpi"><div class="k">총 인건비</div><div class="v">${money(c.labor)}</div>
+      <div class="h">인건비율 ${isFinite(c.laborRate) ? pct(c.laborRate) : '-'}</div></div>
+    <div class="kpi"><div class="k">총 운영비</div><div class="v">${money(c.opexTotal)}</div>
+      <div class="h">${ts > 0 ? '매출의 ' + pct(share(c.opexTotal)) : '-'}</div></div>
+    <div class="kpi"><div class="k">총 고정비</div><div class="v">${money(c.fixed)}</div><div class="h">판매량이 줄어도 나가는 비용</div></div>
+    <div class="kpi"><div class="k">총 변동비</div><div class="v">${money(c.variable)}</div><div class="h">공헌이익률 ${isFinite(c.cmr) ? pct(c.cmr) : '-'}</div></div>
+    <div class="kpi"><div class="k">총 영업비용</div><div class="v">${money(c.totalCost)}</div>
+      <div class="h">매출의 ${ts > 0 ? pct(c.totalCost / ts * 100) : '-'}</div></div>
+    <div class="kpi"><div class="k">일평균 매출</div><div class="v">${isFinite(c.avgDaily) ? money(c.avgDaily) : '-'}</div>
+      <div class="h">일평균 손익분기 ${isFinite(c.bepDaily) ? money(c.bepDaily) : '-'}</div></div>
+  </div>
+
+  ${c.profit < 0 ? `<div class="note bad" style="margin-top:12px"><b>이번 달은 적자입니다.</b> 영업이익 ${money(c.profit)}원. 매출을 늘리거나 변동비·고정비를 줄이는 방법을 CHAPTER 04 시뮬레이션에서 확인해 보세요.</div>` : ''}
+  ${!bepOK ? `<div class="note warn" style="margin-top:12px"><b>손익분기점을 계산할 수 없습니다.</b> 공헌이익률이 ${isFinite(c.cmr) ? pct(c.cmr) : '0%'}입니다. 매출보다 변동비(원재료·수수료 등)가 크면 아무리 팔아도 고정비를 회수하지 못합니다. 변동비 항목을 먼저 점검하세요.</div>` : ''}
+  ${provisional ? `<div class="note warn" style="margin-top:12px"><span class="badge a">잠정 추정</span> ${warn.join(' ')}</div>` : `<div class="note good" style="margin-top:12px"><span class="badge g">입력 완료</span> 주요 항목이 모두 입력되었습니다.</div>`}
+
+  <div class="hr"></div>
+  <div class="chartbox">
+    <div>
+      ${donutSVG(costSegs, { centerLabel: '총매출', centerSub: money(ts) + '원', aria: '매출 대비 비용 구성' })}
+    </div>
+    <div>
+      <div class="tiny muted" style="margin-bottom:8px;font-weight:700">매출 대비 비용 구성</div>
+      ${legendHTML(costSegs)}
+    </div>
+  </div>
+
+  <div class="split2" style="margin-top:18px">
+    <div>
+      <div class="tiny muted" style="font-weight:700;margin-bottom:8px">항목별 비용 비중 (매출 대비)</div>
+      ${barItems.length ? hBars(barItems, { max: Math.max(1, ...barItems.map(b => b.value)) }) : '<div class="empty">비용을 입력하면 표시됩니다</div>'}
+    </div>
+    <div>
+      <div class="tiny muted" style="font-weight:700;margin-bottom:8px">판매채널별 매출 비중</div>
+      ${hBars(chItems, { max: Math.max(1, ...chItems.map(b => b.value)) })}
+      <div class="tiny muted" style="font-weight:700;margin:16px 0 8px">현재 매출 vs 손익분기점</div>
+      ${barChartSVG(bepBars, { aria: '현재 매출과 손익분기점 비교' })}
+    </div>
+  </div>`;
+}
+/* ============================================================
+   CHAPTER 02. 일별 누적 경영관리
+   ============================================================ */
+function defaultDateFor(mk) {
+  const t = todayISO();
+  if (t.slice(0, 7) === mk) return t;
+  const now = monthKey();
+  if (mk < now) {
+    const [y, m] = mk.split('-').map(Number);
+    return mk + '-' + pad2(new Date(y, m, 0).getDate());
+  }
+  return mk + '-01';
+}
+
+function saleFields(r, pre) {
+  r = r || {};
+  return `
+  <div class="grid g2">
+    <div class="field"><label>날짜</label><input class="in" type="date" id="${pre}date" value="${r.date || ''}"></div>
+    <div class="field"><label>메모</label><input class="in" type="text" id="${pre}memo" value="${esc(r.memo || '')}" placeholder="선택 입력"></div>
+  </div>
+  <div class="grid g4" style="margin-top:9px">
+    <div class="field"><label>홀·포장 카드</label><input class="in money" inputmode="numeric" id="${pre}card" value="${num(r.card) ? nf.format(num(r.card)) : ''}" placeholder="0"></div>
+    <div class="field"><label>홀·포장 현금</label><input class="in money" inputmode="numeric" id="${pre}cash" value="${num(r.cash) ? nf.format(num(r.cash)) : ''}" placeholder="0"></div>
+    <div class="field"><label>배달앱</label><input class="in money" inputmode="numeric" id="${pre}delivery" value="${num(r.delivery) ? nf.format(num(r.delivery)) : ''}" placeholder="0"></div>
+    <div class="field"><label>기타</label><input class="in money" inputmode="numeric" id="${pre}other" value="${num(r.other) ? nf.format(num(r.other)) : ''}" placeholder="0"></div>
+  </div>`;
+}
+function readSaleFields(pre) {
+  const g = id => num(($('#' + pre + id) || {}).value);
+  return {
+    date: ($('#' + pre + 'date') || {}).value || '',
+    card: g('card'), cash: g('cash'), delivery: g('delivery'), other: g('other'),
+    memo: ($('#' + pre + 'memo') || {}).value || ''
+  };
+}
+function purFields(r, pre) {
+  r = r || {};
+  return `
+  <div class="grid g3">
+    <div class="field"><label>구매일</label><input class="in" type="date" id="${pre}date" value="${r.date || ''}"></div>
+    <div class="field"><label>원재료명</label><input class="in" type="text" id="${pre}name" value="${esc(r.name || '')}" placeholder="예: 닭고기 원육"></div>
+    <div class="field"><label>거래처</label><input class="in" type="text" id="${pre}vendor" value="${esc(r.vendor || '')}" placeholder="예: 축산물도매"></div>
+    <div class="field"><label>구매수량</label><input class="in" type="number" step="0.01" inputmode="decimal" id="${pre}qty" value="${r.qty == null ? '' : num(r.qty)}" placeholder="0"></div>
+    <div class="field"><label>구매단위</label><input class="in" type="text" id="${pre}unit" value="${esc(r.unit || '')}" placeholder="kg / L / 개"></div>
+    <div class="field"><label>구매금액</label><input class="in money" inputmode="numeric" id="${pre}amount" value="${num(r.amount) ? nf.format(num(r.amount)) : ''}" placeholder="0"></div>
+  </div>
+  <div class="field" style="margin-top:9px"><label>메모</label><input class="in" type="text" id="${pre}memo" value="${esc(r.memo || '')}" placeholder="선택 입력"></div>`;
+}
+function readPurFields(pre) {
+  const v = id => (($('#' + pre + id) || {}).value || '');
+  return {
+    date: v('date'), name: v('name').trim(), vendor: v('vendor').trim(),
+    qty: num(v('qty')), unit: v('unit').trim(), amount: num(v('amount')), memo: v('memo')
+  };
+}
+function expFields(r, pre) {
+  r = r || {};
+  return `
+  <div class="grid g2">
+    <div class="field"><label>날짜</label><input class="in" type="date" id="${pre}date" value="${r.date || ''}"></div>
+    <div class="field"><label>비용 분류</label><select class="in" id="${pre}cat">
+      ${EXPENSE_CATS.map(c => `<option value="${c.k}" ${r.cat === c.k ? 'selected' : ''}>${c.type === 'labor' ? '[인건비] ' : ''}${c.label}</option>`).join('')}
+    </select></div>
+    <div class="field"><label>지출 내용</label><input class="in" type="text" id="${pre}desc" value="${esc(r.desc || '')}" placeholder="예: 11월 임대료"></div>
+    <div class="field"><label>금액</label><input class="in money" inputmode="numeric" id="${pre}amount" value="${num(r.amount) ? nf.format(num(r.amount)) : ''}" placeholder="0"></div>
+  </div>
+  <div class="field" style="margin-top:9px"><label>메모</label><input class="in" type="text" id="${pre}memo" value="${esc(r.memo || '')}" placeholder="선택 입력"></div>`;
+}
+function readExpFields(pre) {
+  const v = id => (($('#' + pre + id) || {}).value || '');
+  return { date: v('date'), cat: v('cat'), desc: v('desc').trim(), amount: num(v('amount')), memo: v('memo') };
+}
+
+VIEWS.ch2 = {
+  title: '일별 누적 경영관리',
+  render() {
+    let mk = DB.ui.ch2Month;
+    if (!validMonth(mk)) mk = monthKey();
+    DB.ui.ch2Month = mk;
+    const rates = ch2Rates(mk);
+    const inv = ch2Inv(mk);
+    const c = ch2Calc(mk);
+    const recorded = Array.from(new Set([
+      ...DB.ch2.sales.map(r => (r.date || '').slice(0, 7)),
+      ...DB.ch2.purchases.map(r => (r.date || '').slice(0, 7)),
+      ...DB.ch2.expenses.map(r => (r.date || '').slice(0, 7))
+    ])).filter(validMonth).sort().slice(-6);
+    const defDate = defaultDateFor(mk);
+
+    return `
+    ${DB.meta.example ? `<div class="banner no-print"><span class="badge a">예시 데이터</span><span class="sp">예시 값입니다. 실제 숫자로 바꿔 보세요.</span></div>` : ''}
+    ${printHead('일별 누적 경영관리', [DB.settings.bizName || '사업장명 미입력', monthLabel(mk), '자영업 고민상담소 장사체크'])}
+    <div class="page-head no-print">
+      <button class="back" data-back>← 메인</button>
+      <div style="flex:1;min-width:180px">
+        <span class="eyebrow">CHAPTER 02</span>
+        <h2 class="page-title">일별 누적 경영관리</h2>
+        <div class="page-sub">매출·원재료 구매·운영비를 그때그때 기록하세요. 월말에 자동으로 집계됩니다.</div>
+      </div>
+      <div class="head-actions">
+        <button class="btn" data-print>🖨 인쇄 / PDF</button>
+      </div>
+    </div>
+
+    <div class="card no-print" style="padding:12px 14px">
+      <div class="row">
+        <span class="lbl">조회 월</span>
+        ${monthSelect('monthPick2', mk, recorded)}
+        <button class="btn sm" id="thisMonth2">이번 달</button>
+        <span style="flex:1"></span>
+        <span class="badge n">기록일수 ${c.days}일</span>
+      </div>
+      ${recorded.length > 1 ? `<div class="row" style="margin-top:9px;gap:5px">${recorded.map(m =>
+      `<button class="btn xs ${m === mk ? 'primary' : ''}" data-mk2="${m}">${monthLabelShort(m)}</button>`).join('')}</div>` : ''}
+      <div class="hr"></div>
+      <div class="row" style="gap:10px">
+        <span class="lbl">이 달의 수수료율</span>
+        ${FEE_CH.map(ch => `<span class="row" style="gap:3px"><span class="tiny muted">${ch.short}</span>
+          <input class="in pct" type="number" step="0.1" min="0" max="100" style="width:58px;min-height:34px;padding:5px 7px;text-align:right"
+            data-path="ch2.rates.${mk}.${ch.k}" data-kind="num" value="${num(rates[ch.k])}"><span class="tiny muted">%</span></span>`).join('')}
+      </div>
+    </div>
+
+    <div class="card" style="padding:16px 16px 8px">
+      <div class="card-h"><h3>${monthLabel(mk)} 자동 집계</h3>
+        <span class="right">${c.provisional ? `<span class="badge a">잠정 손익</span>` : `<span class="badge g">재고 반영</span>`}</span>
+      </div>
+      <div id="ch2Summary">${ch2SummaryHTML(c, mk)}</div>
+      ${c.provisional ? `<div class="note warn" style="margin-bottom:10px"><b>잠정 손익입니다.</b> 재고를 반영하지 않아 <b>원재료 구매금액 전체</b>를 이번 달 비용으로 계산했습니다. 아래 ‘재고 반영’을 입력하면 실제 사용원가 기준으로 바뀝니다.</div>` : ''}
+    </div>
+
+    <!-- 재고 반영 -->
+    <div class="card">
+      <div class="card-h"><span class="stepno">1</span><h3>재고 반영</h3>
+        <span class="right"><label class="check"><input type="checkbox" data-path="ch2.inv.${mk}.set" ${inv.set ? 'checked' : ''} data-rerender="1">재고 반영</label></span>
+      </div>
+      ${inv.set ? `
+      <div class="grid g3">
+        <div class="field"><label>월초 재고금액</label>${moneyInput('ch2.inv.' + mk + '.open', inv.open)}</div>
+        <div class="field"><label>월말 재고금액</label>${moneyInput('ch2.inv.' + mk + '.close', inv.close)}</div>
+        <div class="field"><label>당월 구매금액</label><input class="in money" value="${money(c.purchase)}" readonly style="background:#f8faf9"></div>
+      </div>
+      <div class="kv"><span class="k">실제 사용원가 = 월초 + 구매 − 월말</span><span class="v" id="ch2MatUsed">${money(c.material)}원</span></div>
+      ` : `<div class="note">재고를 반영하지 않으면 <b>구매금액 = 사용원가</b>로 보는 잠정 손익입니다. 월말 재고가 많다면 체크해서 정확히 계산하세요.</div>`}
+    </div>
+
+    <!-- 매출 입력 -->
+    <div class="card no-print">
+      <div class="card-h"><span class="stepno">2</span><h3>일별 매출 입력</h3><span class="right"><button class="btn sm" data-csv="sales" data-mk="${mk}">CSV</button></span></div>
+      <div class="grid g2" style="margin-bottom:9px">
+        <div class="field"><label>날짜</label><input class="in" type="date" id="s-date" value="${defDate}"></div>
+        <div class="field"><label>메모</label><input class="in" type="text" id="s-memo" placeholder="선택 입력"></div>
+      </div>
+      <div class="grid g4">
+        <div class="field"><label>홀·포장 카드</label><input class="in money" inputmode="numeric" id="s-card" placeholder="0"></div>
+        <div class="field"><label>홀·포장 현금</label><input class="in money" inputmode="numeric" id="s-cash" placeholder="0"></div>
+        <div class="field"><label>배달앱</label><input class="in money" inputmode="numeric" id="s-delivery" placeholder="0"></div>
+        <div class="field"><label>기타</label><input class="in money" inputmode="numeric" id="s-other" placeholder="0"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn primary" id="addSale">매출 등록</button>
+        <span class="tiny muted">수수료는 위 수수료율로 자동 계산됩니다.</span>
+      </div>
+      <div class="hr"></div>
+      ${salesTable(c, mk)}
+    </div>
+
+    <!-- 구매 -->
+    <div class="card no-print">
+      <div class="card-h"><span class="stepno">3</span><h3>원재료 구매관리</h3>
+        <span class="right"><button class="btn sm" data-csv="purchases" data-mk="${mk}">CSV</button></span></div>
+      <div class="grid g3">
+        <div class="field"><label>구매일</label><input class="in" type="date" id="p-date" value="${defDate}"></div>
+        <div class="field"><label>원재료명</label><input class="in" type="text" id="p-name" placeholder="예: 닭고기 원육"></div>
+        <div class="field"><label>거래처</label><input class="in" type="text" id="p-vendor" placeholder="예: 축산물도매"></div>
+        <div class="field"><label>구매수량</label><input class="in" type="number" step="0.01" inputmode="decimal" id="p-qty" placeholder="0"></div>
+        <div class="field"><label>구매단위</label><input class="in" type="text" id="p-unit" placeholder="kg / L / 개"></div>
+        <div class="field"><label>구매금액</label><input class="in money" inputmode="numeric" id="p-amount" placeholder="0"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn primary" id="addPur">구매 등록</button>
+        <span class="tiny muted">한 달 전체 금액이 아니라 살 때마다 등록합니다.</span>
+      </div>
+      <div class="hr"></div>
+      ${purTable(c, mk)}
+    </div>
+
+    <!-- 운영비 -->
+    <div class="card no-print">
+      <div class="card-h"><span class="stepno">4</span><h3>운영비 누적관리</h3>
+        <span class="right"><button class="btn sm" data-csv="expenses" data-mk="${mk}">CSV</button></span></div>
+      <div class="grid g2">
+        <div class="field"><label>날짜</label><input class="in" type="date" id="e-date" value="${defDate}"></div>
+        <div class="field"><label>비용 분류</label><select class="in" id="e-cat">
+          ${EXPENSE_CATS.map(cat => `<option value="${cat.k}">${cat.type === 'labor' ? '[인건비] ' : ''}${cat.label}</option>`).join('')}
+        </select></div>
+        <div class="field"><label>지출 내용</label><input class="in" type="text" id="e-desc" placeholder="예: 11월 임대료"></div>
+        <div class="field"><label>금액</label><input class="in money" inputmode="numeric" id="e-amount" placeholder="0"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn primary" id="addExp">지출 등록</button>
+        <span class="tiny muted">분류는 월간 진단과 동일한 19개 항목입니다.</span>
+      </div>
+      <div class="hr"></div>
+      ${expTable(c, mk)}
+    </div>
+
+    <!-- 분석 -->
+    <div class="card">
+      <div class="card-h"><h3>${monthLabel(mk)} 월간 분석</h3></div>
+      <div id="ch2Analysis">${ch2AnalysisHTML(c)}</div>
+    </div>
+
+    <div class="card no-print">
+      <div class="card-h"><span class="stepno">!</span><h3>이용 안내</h3></div>
+      <div class="note" style="margin-top:0">· 월간 간편 진단(CHAPTER 01)과 이 화면의 데이터는 <b>서로 합산되지 않습니다.</b> 용도가 달라 각각 따로 저장됩니다.<br>
+      · 월을 바꿔도 이전 달 기록은 그대로 남습니다.<br>
+      · 매출과 현금흐름은 다릅니다. 카드 매출은 입금일이 아니라 판매일 기준으로 기록하세요.<br>
+      · 배달앱 수수료에는 중개·결제·배달비가 섞여 있습니다. 별도 배달비를 또 넣으면 중복 계산입니다.</div>
+      <div class="row" style="margin-top:10px"><button class="btn sm" data-back>← 메인으로</button></div>
+    </div>`;
+  },
+  mount() {
+    const mp = $('#monthPick2');
+    if (mp) mp.onchange = () => { if (validMonth(mp.value)) { DB.ui.ch2Month = mp.value; save(); render(); } };
+    const tm = $('#thisMonth2');
+    if (tm) tm.onclick = () => { DB.ui.ch2Month = monthKey(); save(); render(); };
+    $$('[data-mk2]').forEach(b => b.onclick = () => { DB.ui.ch2Month = b.dataset.mk2; save(); render(); });
+
+    const add = $('#addSale');
+    if (add) add.onclick = () => {
+      const r = readSaleFields('s-');
+      if (!r.date) { toast('날짜를 입력해 주세요'); return; }
+      if (!(r.card || r.cash || r.delivery || r.other)) { toast('매출 금액을 입력해 주세요'); return; }
+      DB.ch2.sales.push(Object.assign({ id: uid() }, r));
+      DB.ui.ch2Month = r.date.slice(0, 7);
+      save(); render(); toast('매출을 등록했습니다');
+    };
+    const addP = $('#addPur');
+    if (addP) addP.onclick = () => {
+      const r = readPurFields('p-');
+      if (!r.date) { toast('구매일을 입력해 주세요'); return; }
+      if (!r.name) { toast('원재료명을 입력해 주세요'); return; }
+      if (!r.amount) { toast('구매금액을 입력해 주세요'); return; }
+      DB.ch2.purchases.push(Object.assign({ id: uid() }, r));
+      DB.ui.ch2Month = r.date.slice(0, 7);
+      save(); render(); toast('구매를 등록했습니다');
+    };
+    const addE = $('#addExp');
+    if (addE) addE.onclick = () => {
+      const r = readExpFields('e-');
+      if (!r.date) { toast('날짜를 입력해 주세요'); return; }
+      if (!r.amount) { toast('금액을 입력해 주세요'); return; }
+      DB.ch2.expenses.push(Object.assign({ id: uid() }, r));
+      DB.ui.ch2Month = r.date.slice(0, 7);
+      save(); render(); toast('지출을 등록했습니다');
+    };
+
+    $$('[data-edit-sale]').forEach(b => b.onclick = () => {
+      const r = DB.ch2.sales.find(x => x.id === b.dataset.editSale);
+      if (!r) return;
+      openModal('매출 수정', saleFields(r, 'es-'),
+        `<button class="btn" data-cfm-no>취소</button><button class="btn primary" id="saveSale">저장</button>`);
+      $('[data-cfm-no]').onclick = closeModal;
+      $('#saveSale').onclick = () => {
+        const v = readSaleFields('es-');
+        if (!v.date) { toast('날짜를 입력해 주세요'); return; }
+        Object.assign(r, v); save(); closeModal(); render(); toast('수정했습니다');
+      };
+    });
+    $$('[data-del-sale]').forEach(b => b.onclick = async () => {
+      const r = DB.ch2.sales.find(x => x.id === b.dataset.delSale);
+      if (!r) return;
+      if (await confirmDialog({ title: '매출 삭제', body: `<p>${r.date} 매출 기록을 삭제할까요?</p>`, ok: '삭제', danger: true })) {
+        DB.ch2.sales = DB.ch2.sales.filter(x => x.id !== r.id); save(); render(); toast('삭제했습니다');
+      }
+    });
+    $$('[data-edit-pur]').forEach(b => b.onclick = () => {
+      const r = DB.ch2.purchases.find(x => x.id === b.dataset.editPur);
+      if (!r) return;
+      openModal('구매 수정', purFields(r, 'ep-'),
+        `<button class="btn" data-cfm-no>취소</button><button class="btn primary" id="savePur">저장</button>`);
+      $('[data-cfm-no]').onclick = closeModal;
+      $('#savePur').onclick = () => {
+        const v = readPurFields('ep-');
+        if (!v.date || !v.name) { toast('날짜와 원재료명을 입력해 주세요'); return; }
+        Object.assign(r, v); save(); closeModal(); render(); toast('수정했습니다');
+      };
+    });
+    $$('[data-del-pur]').forEach(b => b.onclick = async () => {
+      const r = DB.ch2.purchases.find(x => x.id === b.dataset.delPur);
+      if (!r) return;
+      if (await confirmDialog({ title: '구매 삭제', body: `<p>${r.date} ${esc(r.name || '')} 구매 기록을 삭제할까요?</p>`, ok: '삭제', danger: true })) {
+        DB.ch2.purchases = DB.ch2.purchases.filter(x => x.id !== r.id); save(); render(); toast('삭제했습니다');
+      }
+    });
+    $$('[data-edit-exp]').forEach(b => b.onclick = () => {
+      const r = DB.ch2.expenses.find(x => x.id === b.dataset.editExp);
+      if (!r) return;
+      openModal('운영비 수정', expFields(r, 'ee-'),
+        `<button class="btn" data-cfm-no>취소</button><button class="btn primary" id="saveExp">저장</button>`);
+      $('[data-cfm-no]').onclick = closeModal;
+      $('#saveExp').onclick = () => {
+        const v = readExpFields('ee-');
+        if (!v.date || !v.amount) { toast('날짜와 금액을 입력해 주세요'); return; }
+        Object.assign(r, v); save(); closeModal(); render(); toast('수정했습니다');
+      };
+    });
+    $$('[data-del-exp]').forEach(b => b.onclick = async () => {
+      const r = DB.ch2.expenses.find(x => x.id === b.dataset.delExp);
+      if (!r) return;
+      if (await confirmDialog({ title: '지출 삭제', body: `<p>${r.date} ${expCatLabel(r.cat)} ${money(r.amount)}원 기록을 삭제할까요?</p>`, ok: '삭제', danger: true })) {
+        DB.ch2.expenses = DB.ch2.expenses.filter(x => x.id !== r.id); save(); render(); toast('삭제했습니다');
+      }
+    });
+  },
+  update() {
+    const mk = DB.ui.ch2Month;
+    const c = ch2Calc(mk);
+    setHTML('ch2Summary', ch2SummaryHTML(c, mk));
+    setHTML('ch2Analysis', ch2AnalysisHTML(c));
+    const mu = $('#ch2MatUsed');
+    if (mu) mu.textContent = money(c.material) + '원';
+  }
+};
+
+function ch2SummaryHTML(c, mk) {
+  const cm = c.totalSales > 0 ? c.profit / c.totalSales * 100 : NaN;
+  return `<div class="kpis">
+    <div class="kpi hero wide"><div class="k">월 누적 매출</div><div class="v">${money(c.totalSales)}<span class="tiny" style="font-weight:600;color:#617069"> 원</span></div>
+      <div class="h">기록 ${c.rows.length}건 · ${c.days}일 · 일평균 ${isFinite(c.avgDaily) ? money(c.avgDaily) : '-'}원</div></div>
+    <div class="kpi hero wide"><div class="k">예상 영업이익 ${c.provisional ? '(잠정)' : ''}</div>
+      <div class="v ${c.profit < 0 ? 'neg' : 'pos'}">${money(c.profit)}<span class="tiny" style="font-weight:600;color:#617069"> 원</span></div>
+      <div class="h">영업이익률 ${isFinite(cm) ? pct(cm) : '-'}</div></div>
+    <div class="kpi"><div class="k">원재료비 (${c.provisional ? '구매금액' : '사용원가'})</div><div class="v">${money(c.material)}</div>
+      <div class="h">구매 ${money(c.purchase)}원 · ${c.pur.length}건</div></div>
+    <div class="kpi"><div class="k">판매수수료</div><div class="v">${money(c.fee)}</div>
+      <div class="h">실질 ${c.totalSales > 0 ? pct(c.fee / c.totalSales * 100) : '-'}</div></div>
+    <div class="kpi"><div class="k">누적 인건비</div><div class="v">${money(c.labor)}</div><div class="h">운영비에 함께 기록</div></div>
+    <div class="kpi"><div class="k">누적 운영비</div><div class="v">${money(c.opex)}</div><div class="h">인건비 제외</div></div>
+    <div class="kpi"><div class="k">총 비용</div><div class="v">${money(c.totalCost)}</div>
+      <div class="h">매출의 ${c.totalSales > 0 ? pct(c.totalCost / c.totalSales * 100) : '-'}</div></div>
+    <div class="kpi"><div class="k">일평균 매출</div><div class="v">${isFinite(c.avgDaily) ? money(c.avgDaily) : '-'}</div>
+      <div class="h">${c.days}일 기준</div></div>
+  </div>`;
+}
+
+function ch2AnalysisHTML(c) {
+  const wdOrder = [1, 2, 3, 4, 5, 6, 0];
+  const wdItems = wdOrder.map(i => ({ label: WD[i], value: c.wd[i], text: money(c.wd[i]) + '원' + (c.wdDays[i] ? ' · ' + c.wdDays[i] + '일' : '') }));
+  const maxWd = Math.max(1, ...wdItems.map(x => x.value));
+  const chItems = FEE_CH.map((ch, i) => ({
+    label: ch.short, value: c.ch[ch.k], color: PALETTE[i],
+    text: money(c.ch[ch.k]) + (c.totalSales > 0 ? ' · ' + (c.ch[ch.k] / c.totalSales * 100).toFixed(0) + '%' : '')
+  }));
+  const months = ch2Months(6);
+  const mSales = months.map(m => ch2CalcLite(m).totalSales);
+  const mProfit = months.map(m => ch2CalcLite(m).profit);
+  const vendors = Object.entries(c.byVendor).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const names = Object.entries(c.byName).sort((a, b) => b[1] - a[1]).slice(0, 6);
+
+  return `
+  <div class="split2">
+    <div>
+      <div class="tiny muted" style="font-weight:700;margin-bottom:8px">요일별 매출</div>
+      ${c.rows.length ? hBars(wdItems, { max: maxWd }) : '<div class="empty">매출을 등록하면 요일별로 보여 드립니다</div>'}
+    </div>
+    <div>
+      <div class="tiny muted" style="font-weight:700;margin-bottom:8px">판매채널별 매출</div>
+      ${c.rows.length ? hBars(chItems, { max: Math.max(1, ...chItems.map(x => x.value)) }) : '<div class="empty">-</div>'}
+    </div>
+  </div>
+
+  <div style="margin-top:18px">
+    <div class="tiny muted" style="font-weight:700;margin-bottom:8px">월별 매출·영업이익 추이</div>
+    ${months.length ? comboChartSVG(months.map(monthLabelShort), [
+    { name: '매출', color: '#0F5132', values: mSales },
+    { name: '영업이익', color: '#c2a24a', values: mProfit }
+  ]) : '<div class="empty">-</div>'}
+    <div class="row tiny muted" style="gap:14px;margin-top:2px">
+      <span class="row" style="gap:5px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#0F5132"></span> 매출</span>
+      <span class="row" style="gap:5px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#c2a24a"></span> 영업이익</span>
+    </div>
+  </div>
+
+  <div class="split2" style="margin-top:18px">
+    <div>
+      <div class="tiny muted" style="font-weight:700;margin-bottom:8px">전월 대비</div>
+      <div class="tbl-wrap"><table class="tbl" style="min-width:0">
+        <thead><tr><th>항목</th><th class="r">${monthLabelShort(c.prev)}</th><th class="r">${monthLabelShort(c.mk)}</th><th class="r">증감률</th></tr></thead>
+        <tbody>
+          <tr><td>매출</td><td class="r">${c.hasPrev ? money(c.prevSales) : '-'}</td><td class="r">${money(c.totalSales)}</td>
+            <td class="r" style="color:${isFinite(c.salesChange) ? (c.salesChange >= 0 ? '#0F5132' : '#b42318') : '#617069'}">${isFinite(c.salesChange) ? signPct(c.salesChange) : '비교 불가'}</td></tr>
+          <tr><td>영업이익</td><td class="r">${c.hasPrev ? money(c.prevProfit) : '-'}</td><td class="r">${money(c.profit)}</td>
+            <td class="r" style="color:${isFinite(c.profitChange) ? (c.profitChange >= 0 ? '#0F5132' : '#b42318') : '#617069'}">${isFinite(c.profitChange) ? signPct(c.profitChange) : '비교 불가'}</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tiny muted" style="margin-top:6px">${c.hasPrev ? '전월 기록과 비교한 값입니다.' : '전월 기록이 없어 증감률을 계산할 수 없습니다.'}</div>
+    </div>
+    <div>
+      <div class="tiny muted" style="font-weight:700;margin-bottom:8px">품목별 구매 합계 (상위)</div>
+      ${names.length ? hBars(names.map(([k, v]) => ({ label: k, value: v, text: money(v) + '원' }))) : '<div class="empty">구매 기록이 없습니다</div>'}
+    </div>
+  </div>
+
+  <div style="margin-top:16px">
+    <div class="tiny muted" style="font-weight:700;margin-bottom:8px">거래처별 구매 합계 (상위)</div>
+    ${vendors.length ? hBars(vendors.map(([k, v]) => ({ label: k, value: v, text: money(v) + '원' }))) : '<div class="empty">구매 기록이 없습니다</div>'}
+  </div>`;
+}
+
+function salesTable(c, mk) {
+  const rows = c.rows.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 60);
+  const sum = k => c.rows.reduce((s, r) => s + num(r[k]), 0);
+  return `<div class="tbl-wrap scroll"><table class="tbl compact">
+    <thead><tr><th>날짜</th><th class="r">카드</th><th class="r">현금</th><th class="r">배달</th><th class="r m-hide">기타</th><th class="r">합계</th><th class="m-hide">메모</th><th></th></tr></thead>
+    <tbody>
+    ${rows.length ? rows.map(r => {
+    const t = num(r.card) + num(r.cash) + num(r.delivery) + num(r.other);
+    return `<tr><td style="white-space:nowrap">${r.date.slice(5)}<span class="tiny muted m-hide"> (${weekday(r.date)})</span></td>
+      <td class="r">${money(r.card)}</td><td class="r">${money(r.cash)}</td><td class="r">${money(r.delivery)}</td><td class="r m-hide">${money(r.other)}</td>
+      <td class="r"><b>${money(t)}</b></td><td class="tiny muted m-hide">${esc(r.memo || '')}</td>
+      <td><div class="acts"><button class="iconbtn" data-edit-sale="${r.id}" title="수정">✎</button><button class="iconbtn" data-del-sale="${r.id}" title="삭제">🗑</button></div></td></tr>`;
+  }).join('') : '<tr class="empty"><td colspan="8">이 달의 매출 기록이 없습니다</td></tr>'}
+    </tbody>
+    <tfoot><tr><td>합계</td><td class="r">${money(sum('card'))}</td><td class="r">${money(sum('cash'))}</td><td class="r">${money(sum('delivery'))}</td><td class="r m-hide">${money(sum('other'))}</td><td class="r">${money(c.totalSales)}</td><td colspan="2"></td></tr></tfoot>
+  </table></div>`;
+}
+function purTable(c, mk) {
+  const rows = c.pur.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 80);
+  return `<div class="tbl-wrap scroll"><table class="tbl compact">
+    <thead><tr><th>구매일</th><th>원재료명</th><th class="m-hide">거래처</th><th class="r m-hide">수량</th><th class="r">금액</th><th></th></tr></thead>
+    <tbody>
+    ${rows.length ? rows.map(r => `<tr><td>${r.date.slice(5)}</td><td>${esc(r.name || '')}</td><td class="tiny muted m-hide">${esc(r.vendor || '')}</td>
+      <td class="r m-hide">${num(r.qty) ? fmt(r.qty) + ' ' + esc(r.unit || '') : '-'}</td><td class="r">${money(r.amount)}</td>
+      <td><div class="acts"><button class="iconbtn" data-edit-pur="${r.id}" title="수정">✎</button><button class="iconbtn" data-del-pur="${r.id}" title="삭제">🗑</button></div></td></tr>`).join('')
+      : '<tr class="empty"><td colspan="6">이 달의 구매 기록이 없습니다</td></tr>'}
+    </tbody>
+    <tfoot><tr><td colspan="4">합계</td><td class="r">${money(c.purchase)}</td><td></td></tr></tfoot>
+  </table></div>`;
+}
+function expTable(c, mk) {
+  const rows = c.exp.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 80);
+  return `<div class="tbl-wrap scroll"><table class="tbl compact">
+    <thead><tr><th>날짜</th><th>분류</th><th>지출 내용</th><th class="r">금액</th><th></th></tr></thead>
+    <tbody>
+    ${rows.length ? rows.map(r => `<tr><td>${r.date.slice(5)}</td><td><span class="chip">${esc(expCatLabel(r.cat))}</span></td>
+      <td>${esc(r.desc || '')}${r.memo ? ' <span class="tiny muted">' + esc(r.memo) + '</span>' : ''}</td><td class="r">${money(r.amount)}</td>
+      <td><div class="acts"><button class="iconbtn" data-edit-exp="${r.id}" title="수정">✎</button><button class="iconbtn" data-del-exp="${r.id}" title="삭제">🗑</button></div></td></tr>`).join('')
+      : '<tr class="empty"><td colspan="5">이 달의 운영비 기록이 없습니다</td></tr>'}
+    </tbody>
+    <tfoot><tr><td colspan="3">합계 (인건비 + 운영비)</td><td class="r">${money(c.labor + c.opex)}</td><td></td></tr></tfoot>
+  </table></div>`;
+}
+/* ============================================================
+   CHAPTER 03. 상품별 원가분석
+   ============================================================ */
+function unitCostText(mc) {
+  if (!isFinite(mc.unitCost)) return '-';
+  const b = mc.base;
+  if (b === '개') return fmt(mc.unitCost, mc.unitCost < 10 ? 2 : 0) + '원/개';
+  const u = b === 'g' ? 'g' : 'ml';
+  const big = b === 'g' ? 'kg' : 'L';
+  const per = mc.unitCost < 1 ? fmt(mc.unitCost, 4) : fmt(mc.unitCost, 2);
+  return per + '원/' + u + ' <span class="tiny muted">(' + money(mc.unitCost * 1000) + '원/' + big + ')</span>';
+}
+function qtyText(mc, m) {
+  if (!isFinite(mc.usable)) return '-';
+  return fmt(mc.usable, mc.usable % 1 ? 1 : 0) + (mc.base === 'g' ? 'g' : mc.base === 'ml' ? 'ml' : '개');
+}
+
+function matFormHTML(m, pre) {
+  m = m || {};
+  const cur = m.contentUnit || 'kg';
+  return `
+  <div class="grid g2">
+    <div class="field"><label>원재료명 *</label><input class="in" type="text" id="${pre}name" value="${esc(m.name || '')}" placeholder="예: 피클"></div>
+    <div class="field"><label>분류</label><select class="in" id="${pre}cat">
+      ${MAT_CATS.map(c => `<option value="${c}" ${m.cat === c ? 'selected' : ''}>${c}</option>`).join('')}
+    </select></div>
+    <div class="field"><label>거래처</label><input class="in" type="text" id="${pre}vendor" value="${esc(m.vendor || '')}" placeholder="예: 식자재마트"></div>
+    <div class="field"><label>포장 형태</label><select class="in" id="${pre}pkg">
+      ${PKG_TYPES.map(p => `<option value="${p}" ${m.packageType === p ? 'selected' : ''}>${p}</option>`).join('')}
+    </select></div>
+  </div>
+  <div class="hr"></div>
+  <div class="grid g3">
+    <div class="field"><label>구매수량 (포장 몇 개)</label><input class="in" type="number" step="0.01" inputmode="decimal" id="${pre}qty" value="${m.qty == null ? 1 : num(m.qty)}"></div>
+    <div class="field"><label>포장 1개당 내용량</label><input class="in" type="number" step="0.01" inputmode="decimal" id="${pre}per" value="${m.contentPerPackage == null ? '' : num(m.contentPerPackage)}" placeholder="예: 2"></div>
+    <div class="field"><label>내용량 단위</label><select class="in" id="${pre}unit">
+      ${CONTENT_UNITS.map(u => `<option value="${u}" ${cur === u ? 'selected' : ''}>${u}</option>`).join('')}
+    </select></div>
+  </div>
+  <div class="grid g2" style="margin-top:9px">
+    <div class="field"><label>총 구매금액</label><input class="in money" inputmode="numeric" id="${pre}amount" value="${num(m.amount) ? nf.format(num(m.amount)) : ''}" placeholder="예: 8,000"></div>
+    <div class="field"><label>실사용률 (%)</label><input class="in" type="number" step="1" min="1" max="100" inputmode="decimal" id="${pre}rate" value="${m.usageRate == null || m.usageRate === '' ? 100 : num(m.usageRate)}"></div>
+  </div>
+  <div class="field" style="margin-top:9px"><label>실사용 가능량 직접 입력 <span class="tiny muted">(선택 · 비우면 실사용률로 계산 · 위 내용량 단위로 입력)</span></label>
+    <input class="in" type="number" step="0.01" inputmode="decimal" id="${pre}usable" value="${m.usableOverride ? num(m.usableOverride) : ''}" placeholder="예: 1.5 (kg 기준) / 1500 (g 기준)"></div>
+  <div class="field" style="margin-top:9px"><label>메모</label><input class="in" type="text" id="${pre}memo" value="${esc(m.memo || '')}" placeholder="선택 입력"></div>
+  <div class="note" id="${pre}preview"></div>`;
+}
+function readMat(pre, base) {
+  const v = id => (($('#' + pre + id) || {}).value || '');
+  return Object.assign({}, base || {}, {
+    name: v('name').trim(), cat: v('cat'), vendor: v('vendor').trim(), packageType: v('pkg'),
+    qty: num(v('qty')), contentPerPackage: num(v('per')), contentUnit: v('unit'),
+    amount: num(v('amount')), usageRate: num(v('rate')), usableOverride: v('usable') ? num(v('usable')) : '',
+    memo: v('memo').trim(), updatedAt: todayISO()
+  });
+}
+function matPreviewHTML(m) {
+  const mc = matCalc(m);
+  if (!m.amount || !mc.usable) return '<span class="muted">내용량과 구매금액을 입력하면 단위당 원가가 계산됩니다.</span>';
+  return `총 내용량 <b>${fmt(mc.totalContent)}${mc.base === 'g' ? 'g' : mc.base === 'ml' ? 'ml' : '개'}</b>
+    · 실사용 가능량 <b>${fmt(mc.usable)}${mc.base === 'g' ? 'g' : mc.base === 'ml' ? 'ml' : '개'}</b>
+    · 단위당 원가 <b>${unitCostText(mc)}</b>`;
+}
+
+function prodFormHTML(p, pre) {
+  p = p || {};
+  const items = (p.items && p.items.length) ? p.items : [{ materialId: '', usage: '', unit: 'g' }];
+  return `
+  <div class="grid g2">
+    <div class="field"><label>상품명 *</label><input class="in" type="text" id="${pre}name" value="${esc(p.name || '')}" placeholder="예: 우리쌀 닭강정"></div>
+    <div class="field"><label>상품 분류</label><input class="in" type="text" id="${pre}cat" value="${esc(p.cat || '')}" placeholder="예: 대표 메뉴"></div>
+  </div>
+  <div class="hr"></div>
+  <div class="tiny muted" style="font-weight:800;margin-bottom:6px">판매 조건</div>
+  <div class="tbl-wrap" style="border:0"><table class="tbl" style="min-width:520px">
+    <thead><tr><th>구분</th><th class="r">판매가격</th><th class="r">수수료율(%)</th><th class="r">포장비</th><th class="r">기타 변동비</th></tr></thead>
+    <tbody>
+      <tr><td><b>홀</b></td>
+        <td class="r"><input class="in money" style="min-height:36px;padding:6px 8px" inputmode="numeric" id="${pre}hallPrice" value="${num(p.hallPrice) ? nf.format(num(p.hallPrice)) : ''}" placeholder="0"></td>
+        <td class="r"><input class="in" type="number" step="0.1" style="min-height:36px;padding:6px 8px;text-align:right" id="${pre}hallFee" value="${p.hallFee == null ? 2 : num(p.hallFee)}"></td>
+        <td class="r"><input class="in money" style="min-height:36px;padding:6px 8px" inputmode="numeric" id="${pre}hallPack" value="${num(p.hallPack) ? nf.format(num(p.hallPack)) : ''}" placeholder="0"></td>
+        <td class="r"><input class="in money" style="min-height:36px;padding:6px 8px" inputmode="numeric" id="${pre}hallOther" value="${num(p.hallOther) ? nf.format(num(p.hallOther)) : ''}" placeholder="0"></td></tr>
+      <tr><td><b>배달</b></td>
+        <td class="r"><input class="in money" style="min-height:36px;padding:6px 8px" inputmode="numeric" id="${pre}delPrice" value="${num(p.deliveryPrice) ? nf.format(num(p.deliveryPrice)) : ''}" placeholder="0"></td>
+        <td class="r"><input class="in" type="number" step="0.1" style="min-height:36px;padding:6px 8px;text-align:right" id="${pre}delFee" value="${p.deliveryFee == null ? 30 : num(p.deliveryFee)}"></td>
+        <td class="r"><input class="in money" style="min-height:36px;padding:6px 8px" inputmode="numeric" id="${pre}delPack" value="${num(p.deliveryPack) ? nf.format(num(p.deliveryPack)) : ''}" placeholder="0"></td>
+        <td class="r"><input class="in money" style="min-height:36px;padding:6px 8px" inputmode="numeric" id="${pre}delOther" value="${num(p.deliveryOther) ? nf.format(num(p.deliveryOther)) : ''}" placeholder="0"></td></tr>
+    </tbody>
+  </table></div>
+  <div class="hr"></div>
+  <div class="tiny muted" style="font-weight:800;margin-bottom:6px">레시피 — 원재료와 사용량</div>
+  <div id="${pre}recipe">${items.map((it, i) => recipeRowHTML(it, pre, i)).join('')}</div>
+  <button class="btn sm" id="${pre}addRow" style="margin-top:7px">+ 원재료 추가</button>
+  <div class="note" id="${pre}preview"></div>
+  <div class="field" style="margin-top:9px"><label>메모</label><input class="in" type="text" id="${pre}memo" value="${esc(p.memo || '')}" placeholder="선택 입력"></div>`;
+}
+function recipeRowHTML(it, pre, i) {
+  it = it || {};
+  const mats = DB.ch3.materials;
+  const sel = mats.find(m => m.id === it.materialId);
+  const units = sel ? unitOptionsFor(sel) : ['g', 'kg'];
+  return `<div class="recipe-line" data-rl="${i}">
+    <select class="in rl-nm rl-mat" data-rlidx="${i}" style="min-height:38px;padding:7px 26px 7px 8px;font-size:12.5px">
+      <option value="">— 원재료 선택 —</option>
+      ${mats.map(m => `<option value="${m.id}" ${it.materialId === m.id ? 'selected' : ''}>${esc(m.name)}${m.cat ? ' (' + esc(m.cat) + ')' : ''}</option>`).join('')}
+    </select>
+    <input class="in rl-use" type="number" step="0.01" inputmode="decimal" data-rlidx="${i}" style="min-height:38px;padding:7px 8px;text-align:right" value="${it.usage == null || it.usage === '' ? '' : num(it.usage)}" placeholder="사용량">
+    <select class="in rl-unit" data-rlidx="${i}" style="min-height:38px;padding:7px 24px 7px 6px;font-size:12.5px">
+      ${units.map(u => `<option value="${u}" ${(it.unit || units[0]) === u ? 'selected' : ''}>${u}</option>`).join('')}
+    </select>
+    <span class="rl-cost" data-cost="${i}">-</span>
+    <button class="iconbtn rl-rm" data-rmrow="${i}" title="삭제">✕</button>
+  </div>`;
+}
+
+function readProdForm(pre, base) {
+  const v = id => (($('#' + pre + id) || {}).value || '');
+  const items = [];
+  $$('#' + pre + 'recipe .recipe-line').forEach((row, i) => {
+    const mid = row.querySelector('.rl-mat').value;
+    if (!mid) return;
+    const usage = num(row.querySelector('.rl-use').value);
+    const unit = row.querySelector('.rl-unit').value;
+    items.push({ materialId: mid, usage, unit });
+  });
+  return Object.assign({}, base || {}, {
+    name: v('name').trim(), cat: v('cat').trim(),
+    hallPrice: num(v('hallPrice')), deliveryPrice: num(v('delPrice')),
+    hallFee: num(v('hallFee')), deliveryFee: num(v('delFee')),
+    hallPack: num(v('hallPack')), hallOther: num(v('hallOther')),
+    deliveryPack: num(v('delPack')), deliveryOther: num(v('delOther')),
+    memo: v('memo').trim(), items
+  });
+}
+function prodPreviewHTML(p) {
+  const c = prodCalc(p);
+  if (!p.hallPrice && !p.deliveryPrice) return '<span class="muted">판매가격과 원재료 사용량을 입력하면 공헌이익이 계산됩니다.</span>';
+  const row = (label, ch) => `<tr><td>${label}</td><td class="r">${money(ch.price)}</td><td class="r">${money(c.matCost)}</td>
+    <td class="r">${money(ch.pack + ch.other)}</td><td class="r">${money(ch.feeAmt)}</td>
+    <td class="r"><b style="color:${ch.cm < 0 ? '#b42318' : '#0F5132'}">${money(ch.cm)}</b></td>
+    <td class="r">${isFinite(ch.cmr) ? pct(ch.cmr) : '-'}</td></tr>`;
+  return `<div class="tiny muted" style="font-weight:800;margin-bottom:5px">계산 미리보기</div>
+    <div class="tbl-wrap"><table class="tbl" style="min-width:0">
+      <thead><tr><th>구분</th><th class="r">판매가</th><th class="r">재료원가</th><th class="r">포장·기타</th><th class="r">수수료</th><th class="r">공헌이익</th><th class="r">공헌이익률</th></tr></thead>
+      <tbody>${row('홀', c.ch.hall)}${row('배달', c.ch.delivery)}</tbody>
+    </table></div>
+    ${c.hasMissing ? '<div class="tiny" style="color:#b42318;margin-top:6px">단위가 맞지 않거나 삭제된 원재료가 있습니다.</div>' : ''}`;
+}
+
+function bindProdModal(pre, getObj) {
+  const root = $('#' + pre + 'recipe');
+  const recompute = () => {
+    // 단위 옵션 갱신 + 라인별 원가 + 미리보기
+    $$('#' + pre + 'recipe .recipe-line').forEach(row => {
+      const mid = row.querySelector('.rl-mat').value;
+      const sel = DB.ch3.materials.find(m => m.id === mid);
+      const unitSel = row.querySelector('.rl-unit');
+      const want = sel ? unitOptionsFor(sel) : ['g', 'kg'];
+      const curv = unitSel.value;
+      if (Array.from(unitSel.options).map(o => o.value).join(',') !== want.join(',')) {
+        unitSel.innerHTML = want.map(u => `<option value="${u}">${u}</option>`).join('');
+        unitSel.value = want.includes(curv) ? curv : want[0];
+      }
+      const usage = num(row.querySelector('.rl-use').value);
+      const costEl = row.querySelector('.rl-cost');
+      if (!sel || !usage) { costEl.textContent = '-'; return; }
+      const mc = matCalc(sel);
+      const ok = unitBase(unitSel.value) === mc.base;
+      costEl.innerHTML = ok && isFinite(mc.unitCost)
+        ? money(mc.unitCost * toBase(usage, unitSel.value)) + '원'
+        : '<span style="color:#b42318">단위 확인</span>';
+    });
+    const p = readProdForm(pre, getObj());
+    const pv = $('#' + pre + 'preview');
+    if (pv) pv.innerHTML = prodPreviewHTML(p);
+  };
+  root.addEventListener('change', e => {
+    if (e.target.classList.contains('rl-mat') || e.target.classList.contains('rl-unit')) recompute();
+  });
+  root.addEventListener('input', e => {
+    if (e.target.classList.contains('rl-use')) recompute();
+  });
+  root.addEventListener('click', e => {
+    const rm = e.target.closest('[data-rmrow]');
+    if (rm) {
+      const row = rm.closest('.recipe-line');
+      if ($$('#' + pre + 'recipe .recipe-line').length <= 1) { row.querySelector('.rl-mat').value = ''; row.querySelector('.rl-use').value = ''; }
+      else row.remove();
+      recompute();
+    }
+  });
+  $('#' + pre + 'addRow').onclick = () => {
+    const idx = $$('#' + pre + 'recipe .recipe-line').length;
+    root.insertAdjacentHTML('beforeend', recipeRowHTML({}, pre, 'n' + idx));
+    recompute();
+  };
+  ['hallPrice', 'delPrice', 'hallFee', 'delFee', 'hallPack', 'hallOther', 'delPack', 'delOther'].forEach(k => {
+    const el = $('#' + pre + k); if (el) el.addEventListener('input', debounce(recompute, 120));
+  });
+  recompute();
+}
+
+/* ---------------- VIEW ---------------- */
+VIEWS.ch3 = {
+  title: '상품별 원가분석',
+  render() {
+    const tab = DB.ui.ch3Tab === 'prod' ? 'prod' : 'mat';
+    const mats = DB.ch3.materials;
+    return `
+    ${DB.meta.example ? `<div class="banner no-print"><span class="badge a">예시 데이터</span><span class="sp">기획서 예시(우리쌀 닭강정 16,000원 · 총원가 5,080원)가 들어 있습니다.</span></div>` : ''}
+    ${printHead('상품별 원가분석', [DB.settings.bizName || '사업장명 미입력', '원재료 ' + mats.length + ' · 상품 ' + DB.ch3.products.length, '자영업 고민상담소 장사체크'])}
+    <div class="page-head no-print">
+      <button class="back" data-back>← 메인</button>
+      <div style="flex:1;min-width:180px">
+        <span class="eyebrow">CHAPTER 03</span>
+        <h2 class="page-title">상품별 원가분석</h2>
+        <div class="page-sub">원재료를 한 번만 등록하고 레시피로 불러오세요. 구매 단위(kg·L·개)와 사용 단위(g·ml)를 자동 환산합니다.</div>
+      </div>
+      <div class="head-actions"><button class="btn" data-print>🖨 인쇄 / PDF</button></div>
+    </div>
+
+    <div class="tabs no-print">
+      <button class="${tab === 'mat' ? 'on' : ''}" data-tab="mat">A. 원재료 관리대장</button>
+      <button class="${tab === 'prod' ? 'on' : ''}" data-tab="prod">B. 상품별 레시피 · 원가분석</button>
+    </div>
+
+    ${tab === 'mat' ? this.matSection() : this.prodSection()}
+
+    <div class="card no-print">
+      <div class="note" style="margin-top:0"><b>공헌이익이란?</b> 판매가격에서 재료비·포장비·수수료를 뺀 금액입니다. 임대료·직원 급여 같은 <b>고정비를 빼기 전</b> 숫자이므로 ‘순이익’이라고 부르지 않습니다. 이 금액이 클수록 고정비를 회수할 여력이 큽니다.<br>
+      · 원재료 구매가격을 고치면 이 원재료를 쓰는 <b>모든 상품의 원가가 즉시 다시 계산</b>됩니다.<br>
+      · 중량(g·kg)과 부피(ml·L)는 밀도 정보가 없으므로 서로 환산하지 않습니다.</div>
+    </div>`;
+  },
+  matSection() {
+    const mats = DB.ch3.materials;
+    return `<div class="card">
+      <div class="card-h"><span class="stepno">A</span><h3>원재료 관리대장</h3>
+        <span class="right"><button class="btn sm" data-csv="materials">CSV</button><button class="btn sm primary" id="addMat">+ 원재료 등록</button></span>
+      </div>
+      <div class="row no-print" style="margin-bottom:10px">
+        <input class="in" id="matSearch" placeholder="원재료 검색" style="max-width:220px">
+        <select class="in" id="matCat" style="max-width:150px">
+          <option value="">전체 분류</option>${MAT_CATS.map(c => `<option value="${c}">${c}</option>`).join('')}
+        </select>
+      </div>
+      <div class="tbl-wrap"><table class="tbl" id="matTable" style="min-width:720px">
+        <thead><tr><th>원재료명</th><th class="m-hide">구매규격</th><th class="r m-hide">구매금액</th><th class="r">실사용 가능량</th><th class="r">단위당 원가</th><th class="r m-hide">사용 상품</th><th></th></tr></thead>
+        <tbody>
+        ${mats.length ? mats.map(m => {
+      const mc = matCalc(m);
+      const used = productsUsing(m.id).length;
+      return `<tr data-name="${esc(m.name)}" data-cat="${esc(m.cat || '')}">
+            <td><b>${esc(m.name)}</b>${m.cat ? ` <span class="chip">${esc(m.cat)}</span>` : ''}<div class="tiny muted">${esc(m.vendor || '거래처 미입력')}${m.memo ? ' · ' + esc(m.memo) : ''}</div></td>
+            <td class="tiny m-hide">${num(m.qty) ? fmt(m.qty) : 1}${esc(m.packageType || '')} × ${fmt(m.contentPerPackage)}${esc(m.contentUnit)}${mc.rate !== 100 ? `<div class="muted">실사용률 ${pct(mc.rate, 0)}</div>` : ''}</td>
+            <td class="r m-hide">${money(mc.amount)}</td>
+            <td class="r">${qtyText(mc, m)}</td>
+            <td class="r" style="font-weight:700">${unitCostText(mc)}</td>
+            <td class="r m-hide">${used ? `<span class="badge g">${used}개</span>` : '<span class="tiny muted">-</span>'}</td>
+            <td><div class="acts"><button class="iconbtn" data-edit-mat="${m.id}" title="수정">✎</button><button class="iconbtn" data-del-mat="${m.id}" title="삭제">🗑</button></div></td>
+          </tr>`;
+    }).join('') : `<tr class="empty"><td colspan="7">등록된 원재료가 없습니다. ‘+ 원재료 등록’으로 시작하세요.</td></tr>`}
+        </tbody>
+      </table></div>
+      <div class="note">예) 피클 1캔 2kg · 8,000원 → 2,000g, 10g 사용 시 <b>40원</b>. 실사용률 75%면 1,500g 기준 <b>약 53.33원</b>.</div>
+    </div>`;
+  },
+  prodSection() {
+    const prods = DB.ch3.products;
+    const mats = DB.ch3.materials;
+    return `<div class="card">
+      <div class="card-h"><span class="stepno">B</span><h3>상품별 레시피 · 원가분석</h3>
+        <span class="right"><button class="btn sm" data-csv="products">CSV</button><button class="btn sm primary" id="addProd" ${mats.length ? '' : 'disabled'}>+ 상품 등록</button></span>
+      </div>
+      ${!mats.length ? `<div class="note warn">먼저 <b>A. 원재료 관리대장</b>에 원재료를 등록해야 상품을 만들 수 있습니다.</div>` : ''}
+      <div class="plist">
+        ${prods.length ? prods.map(p => productCardHTML(p)).join('') : `<div class="empty"><div class="big">등록된 상품이 없습니다</div>원재료를 등록한 뒤 상품을 만들어 보세요.</div>`}
+      </div>
+      ${prods.length ? `<div class="note">같은 상품이라도 <b>홀 10,600원 / 배달 6,120원</b>처럼 채널에 따라 남는 금액이 다릅니다. 배달 비중이 높다면 배달 가격이나 메뉴 구성을 따로 봐야 합니다.</div>` : ''}
+    </div>`;
+  },
+  mount() {
+    $$('[data-tab]').forEach(b => b.onclick = () => { DB.ui.ch3Tab = b.dataset.tab; save(); render(); });
+
+    const am = $('#addMat');
+    if (am) am.onclick = () => openMatModal(null);
+    $$('[data-edit-mat]').forEach(b => b.onclick = () => openMatModal(b.dataset.editMat));
+    $$('[data-del-mat]').forEach(b => b.onclick = () => delMat(b.dataset.delMat));
+
+    const ap = $('#addProd');
+    if (ap) ap.onclick = () => openProdModal(null);
+    $$('[data-edit-prod]').forEach(b => b.onclick = () => openProdModal(b.dataset.editProd));
+    $$('[data-dup-prod]').forEach(b => b.onclick = () => dupProd(b.dataset.dupProd));
+    $$('[data-del-prod]').forEach(b => b.onclick = () => delProd(b.dataset.delProd));
+    $$('[data-snap]').forEach(b => b.onclick = () => takeSnapshot(b.dataset.snap));
+    $$('[data-del-snap]').forEach(b => b.onclick = () => {
+      const p = DB.ch3.products.find(x => x.id === b.dataset.delSnap);
+      if (!p) return;
+      p.snapshots = (p.snapshots || []).filter(s => s.at !== b.dataset.at);
+      save(); render(); toast('기록을 삭제했습니다');
+    });
+
+    const ms = $('#matSearch'), mc = $('#matCat');
+    const filter = () => {
+      const q = (ms.value || '').trim(), cat = mc.value;
+      $$('#matTable tbody tr[data-name]').forEach(tr => {
+        const okQ = !q || tr.dataset.name.includes(q);
+        const okC = !cat || tr.dataset.cat === cat;
+        tr.style.display = (okQ && okC) ? '' : 'none';
+      });
+    };
+    if (ms) ms.oninput = filter;
+    if (mc) mc.onchange = filter;
+  }
+};
+
+function productCardHTML(p) {
+  const c = prodCalc(p);
+  const h = c.ch.hall, d = c.ch.delivery;
+  return `<div class="prow">
+    <div class="ph"><b>${esc(p.name)}</b>${p.cat ? `<span class="chip">${esc(p.cat)}</span>` : ''}
+      <span class="sp"></span>
+      <div class="acts no-print"><button class="iconbtn" data-edit-prod="${p.id}" title="수정">✎</button>
+      <button class="iconbtn" data-dup-prod="${p.id}" title="복제">⧉</button>
+      <button class="iconbtn" data-del-prod="${p.id}" title="삭제">🗑</button></div>
+    </div>
+    <div class="pg">
+      <div class="mini-kpi"><div class="k">홀 판매가</div><div class="v">${money(h.price)}</div><div class="tiny muted">수수료 ${h.feeRate}% · ${money(h.feeAmt)}</div></div>
+      <div class="mini-kpi"><div class="k">홀 총 변동원가</div><div class="v">${money(h.totalVar)}</div><div class="tiny muted">원가율 ${isFinite(h.costRate) ? pct(h.costRate, 2) : '-'}</div></div>
+      <div class="mini-kpi"><div class="k">홀 공헌이익</div><div class="v ${h.cm < 0 ? 'neg' : 'pos'}">${money(h.cm)}</div><div class="tiny muted">공헌이익률 ${isFinite(h.cmr) ? pct(h.cmr, 2) : '-'}</div></div>
+      <div class="mini-kpi"><div class="k">배달 판매가</div><div class="v">${money(d.price)}</div><div class="tiny muted">수수료 ${d.feeRate}% · ${money(d.feeAmt)}</div></div>
+      <div class="mini-kpi"><div class="k">배달 총 변동원가</div><div class="v">${money(d.totalVar)}</div><div class="tiny muted">원가율 ${isFinite(d.costRate) ? pct(d.costRate, 2) : '-'}</div></div>
+      <div class="mini-kpi"><div class="k">배달 공헌이익</div><div class="v ${d.cm < 0 ? 'neg' : 'pos'}">${money(d.cm)}</div><div class="tiny muted">공헌이익률 ${isFinite(d.cmr) ? pct(d.cmr, 2) : '-'}</div></div>
+    </div>
+    <details class="no-print" style="margin-top:10px">
+      <summary class="tiny muted" style="cursor:pointer;font-weight:700">원가 구성 자세히 보기</summary>
+      <div class="tbl-wrap" style="margin-top:8px"><table class="tbl" style="min-width:0">
+        <thead><tr><th>원재료</th><th class="r">사용량</th><th class="r">사용원가</th></tr></thead>
+        <tbody>${c.lines.map(l => `<tr><td>${esc(l.name)}</td><td class="r">${fmt(l.usage)}${esc(l.unit)}</td>
+          <td class="r">${isFinite(l.cost) ? money(l.cost) + '원' : '<span style="color:#b42318">단위 확인</span>'}</td></tr>`).join('')}
+          <tr><td colspan="2"><b>총 재료원가</b></td><td class="r"><b>${money(c.matCost)}원</b></td></tr>
+          <tr><td colspan="2">홀 포장비 + 기타 변동비</td><td class="r">${money(h.pack + h.other)}원</td></tr>
+          <tr><td colspan="2">배달 포장비 + 기타 변동비</td><td class="r">${money(d.pack + d.other)}원</td></tr>
+          <tr><td colspan="2"><b>홀 공헌이익</b> (판매가 − 총변동원가 − 수수료)</td><td class="r"><b>${money(h.cm)}원</b></td></tr>
+          <tr><td colspan="2"><b>배달 공헌이익</b> (판매가 − 총변동원가 − 수수료)</td><td class="r"><b>${money(d.cm)}원</b></td></tr>
+        </tbody>
+      </table></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn xs" data-snap="${p.id}">현재 원가 기록 저장</button>
+        ${(p.snapshots || []).length ? `<span class="tiny muted">저장된 기록 ${p.snapshots.length}건</span>` : ''}
+      </div>
+      ${(p.snapshots || []).length ? `<div class="tiny" style="margin-top:6px">${p.snapshots.slice().reverse().slice(0, 5).map(s =>
+    `<div class="kv"><span class="k">${s.at}</span><span class="v">재료 ${money(s.matCost)}원 · 홀 ${money(s.hall)}원 · 배달 ${money(s.delivery)}원
+      <button class="btn xs" data-del-snap="${p.id}" data-at="${s.at}" style="margin-left:6px">삭제</button></span></div>`).join('')}</div>` : ''}
+      ${p.memo ? `<div class="tiny muted" style="margin-top:6px">메모: ${esc(p.memo)}</div>` : ''}
+    </details>
+  </div>`;
+}
+
+/* ---------------- material modal ---------------- */
+function openMatModal(id) {
+  const m = id ? DB.ch3.materials.find(x => x.id === id) : null;
+  openModal(id ? '원재료 수정' : '원재료 등록', matFormHTML(m, 'mm-'),
+    `<button class="btn" data-cfm-no>취소</button><button class="btn primary" id="saveMat">저장</button>`);
+  $('[data-cfm-no]').onclick = closeModal;
+  const upd = () => { $('#mm-preview').innerHTML = matPreviewHTML(readMat('mm-')); };
+  ['mm-qty', 'mm-per', 'mm-amount', 'mm-rate', 'mm-usable', 'mm-unit'].forEach(k => {
+    const el = $('#' + k); if (el) el.addEventListener('input', upd);
+  });
+  $('#mm-unit').addEventListener('change', upd);
+  upd();
+  $('#saveMat').onclick = () => {
+    const v = readMat('mm-');
+    if (!v.name) { toast('원재료명을 입력해 주세요'); return; }
+    if (!(v.amount > 0)) { toast('총 구매금액을 입력해 주세요'); return; }
+    if (!(v.contentPerPackage > 0)) { toast('포장 1개당 내용량을 입력해 주세요'); return; }
+    if (!(v.qty > 0)) { toast('구매수량을 입력해 주세요'); return; }
+    if (v.usageRate > 100 || v.usageRate <= 0) { toast('실사용률은 1~100% 사이로 입력하세요'); return; }
+    if (id) {
+      Object.assign(m, v);
+      toast('수정했습니다 · 연결 상품 원가가 다시 계산됩니다');
+    } else {
+      DB.ch3.materials.push(Object.assign({ id: uid(), snapshots: [] }, v));
+      toast('원재료를 등록했습니다');
+    }
+    save(); closeModal(); render();
+  };
+}
+async function delMat(id) {
+  const m = DB.ch3.materials.find(x => x.id === id);
+  if (!m) return;
+  const used = productsUsing(id);
+  if (used.length) {
+    openModal('삭제할 수 없습니다', `<div class="note bad" style="margin-top:0"><b>‘${esc(m.name)}’</b>은(는) 아래 상품에서 사용 중입니다.</div>
+      <ul style="margin:10px 0 0 18px;font-size:13.5px">${used.map(p => `<li>${esc(p.name)}</li>`).join('')}</ul>
+      <p class="small muted" style="margin-top:10px">상품 레시피에서 이 원재료를 먼저 빼거나 다른 원재료로 바꾼 뒤 삭제하세요. 그래야 상품 원가가 잘못 계산되지 않습니다.</p>`,
+      `<button class="btn primary" data-close>확인</button>`);
+    return;
+  }
+  if (await confirmDialog({ title: '원재료 삭제', body: `<p><b>${esc(m.name)}</b>을(를) 삭제할까요?</p><p class="small muted">사용 중인 상품이 없어 바로 삭제할 수 있습니다.</p>`, ok: '삭제', danger: true })) {
+    DB.ch3.materials = DB.ch3.materials.filter(x => x.id !== id);
+    save(); render(); toast('삭제했습니다');
+  }
+}
+
+/* ---------------- product modal ---------------- */
+function openProdModal(id) {
+  const p = id ? DB.ch3.products.find(x => x.id === id) : null;
+  openModal(id ? '상품 수정' : '상품 등록', prodFormHTML(p, 'pp-'),
+    `<button class="btn" data-cfm-no>취소</button><button class="btn primary" id="saveProd">저장</button>`);
+  $('[data-cfm-no]').onclick = closeModal;
+  bindProdModal('pp-', () => p || { items: [] });
+  $('#saveProd').onclick = () => {
+    const v = readProdForm('pp-', p || {});
+    if (!v.name) { toast('상품명을 입력해 주세요'); return; }
+    if (!v.items.length) { toast('원재료를 한 가지 이상 선택해 주세요'); return; }
+    if (!(v.hallPrice > 0) && !(v.deliveryPrice > 0)) { toast('판매가격을 입력해 주세요'); return; }
+    if (id) { Object.assign(p, v); toast('수정했습니다'); }
+    else { DB.ch3.products.push(Object.assign({ id: uid(), snapshots: [] }, v)); toast('상품을 등록했습니다'); }
+    save(); closeModal(); render();
+  };
+}
+async function dupProd(id) {
+  const p = DB.ch3.products.find(x => x.id === id);
+  if (!p) return;
+  const copy = JSON.parse(JSON.stringify(p));
+  copy.id = uid(); copy.name = p.name + ' (복제)'; copy.snapshots = [];
+  DB.ch3.products.push(copy);
+  save(); render(); toast('상품을 복제했습니다');
+}
+async function delProd(id) {
+  const p = DB.ch3.products.find(x => x.id === id);
+  if (!p) return;
+  if (await confirmDialog({ title: '상품 삭제', body: `<p><b>${esc(p.name)}</b>과(와) 그 레시피를 삭제할까요?</p>`, ok: '삭제', danger: true })) {
+    DB.ch3.products = DB.ch3.products.filter(x => x.id !== id);
+    save(); render(); toast('삭제했습니다');
+  }
+}
+function takeSnapshot(id) {
+  const p = DB.ch3.products.find(x => x.id === id);
+  if (!p) return;
+  const c = prodCalc(p);
+  p.snapshots = p.snapshots || [];
+  p.snapshots.push({
+    at: todayISO() + ' ' + new Date().toTimeString().slice(0, 5),
+    matCost: Math.round(c.matCost), hall: Math.round(c.ch.hall.cm), delivery: Math.round(c.ch.delivery.cm),
+    hallPrice: p.hallPrice, deliveryPrice: p.deliveryPrice
+  });
+  if (p.snapshots.length > 20) p.snapshots = p.snapshots.slice(-20);
+  save(); render(); toast('현재 원가를 기록했습니다');
+}
+/* ============================================================
+   CHAPTER 04. 경영 시뮬레이션
+   ============================================================ */
+function simSlider(key, label, min, max, step, unit, fmtFn) {
+  const v = num(getPath(DB, 'ch4.sim.' + key));
+  return `<div class="slider-line">
+    <span class="nm">${label}</span>
+    <input type="range" min="${min}" max="${max}" step="${step}" value="${v}" data-sim="${key}" aria-label="${label}">
+    <span class="row" style="gap:2px"><input class="in" type="number" step="${step}" data-path="ch4.sim.${key}" data-kind="num"
+      value="${v}" style="text-align:right;padding:6px 6px;min-height:34px" aria-label="${label} 숫자"><span class="tiny muted">${unit}</span></span>
+  </div>`;
+}
+
+VIEWS.ch4 = {
+  title: '경영 시뮬레이션',
+  render() {
+    const base = ch4LoadBase();
+    const sim = DB.ch4.sim;
+    const months = Object.keys(DB.ch1.months).filter(validMonth).sort();
+    if (!DB.ch4.month) DB.ch4.month = DB.ui.ch1Month;
+    const calc = ch4Calc(sim);
+    const dec = ch4Decisions(sim, calc);
+    const prods = DB.ch3.products;
+
+    return `
+    ${DB.meta.example ? `<div class="banner no-print"><span class="badge a">예시 데이터</span><span class="sp">예시 값으로 계산 중입니다.</span></div>` : ''}
+    ${printHead('경영 시뮬레이션', [base.label, '기준 영업이익 ' + money(calc.base.profit) + '원', '자영업 고민상담소 장사체크'])}
+    <div class="page-head no-print">
+      <button class="back" data-back>← 메인</button>
+      <div style="flex:1;min-width:180px">
+        <span class="eyebrow">CHAPTER 04</span>
+        <h2 class="page-title">경영 시뮬레이션</h2>
+        <div class="page-sub">가격·판매량·인건비·광고비를 바꾸기 전에, 이익이 얼마나 달라지는지 먼저 확인하세요.</div>
+      </div>
+      <div class="head-actions"><button class="btn" data-print>🖨 인쇄 / PDF</button></div>
+    </div>
+
+    <div class="card no-print">
+      <div class="card-h"><span class="stepno">1</span><h3>기준 데이터</h3>
+        <span class="right"><span class="seg">
+          <button data-src="ch1" class="${DB.ch4.src !== 'direct' ? 'on' : ''}">월간 진단 불러오기</button>
+          <button data-src="direct" class="${DB.ch4.src === 'direct' ? 'on' : ''}">직접 입력</button>
+        </span></span>
+      </div>
+      ${DB.ch4.src !== 'direct' ? `
+        <div class="row">
+          <span class="lbl">기준 월</span>
+          <select class="in" id="simMonth" style="max-width:220px">
+            ${months.length ? months.map(m => `<option value="${m}" ${((DB.ch4.month || DB.ui.ch1Month) === m) ? 'selected' : ''}>${monthLabel(m)}${DB.ch1.months[m].bizName ? ' · ' + esc(DB.ch1.months[m].bizName) : ''}</option>`).join('')
+        : '<option value="">기록 없음</option>'}
+          </select>
+          ${!base.hasData ? `<button class="btn sm" id="toCh1">CHAPTER 01에서 입력하기 →</button>` : ''}
+        </div>
+      ` : `
+        <div class="grid g4">
+          <div class="field"><label>홀·포장 카드매출</label>${moneyInput('ch4.direct.card', DB.ch4.direct.card)}</div>
+          <div class="field"><label>홀·포장 현금매출</label>${moneyInput('ch4.direct.cash', DB.ch4.direct.cash)}</div>
+          <div class="field"><label>배달앱 매출</label>${moneyInput('ch4.direct.delivery', DB.ch4.direct.delivery)}</div>
+          <div class="field"><label>기타 매출</label>${moneyInput('ch4.direct.other', DB.ch4.direct.other)}</div>
+          <div class="field"><label>카드 수수료율(%)</label>${pctInput('ch4.direct.fees.card', DB.ch4.direct.fees.card)}</div>
+          <div class="field"><label>현금 수수료율(%)</label>${pctInput('ch4.direct.fees.cash', DB.ch4.direct.fees.cash)}</div>
+          <div class="field"><label>배달 수수료율(%)</label>${pctInput('ch4.direct.fees.delivery', DB.ch4.direct.fees.delivery)}</div>
+          <div class="field"><label>기타 수수료율(%)</label>${pctInput('ch4.direct.fees.other', DB.ch4.direct.fees.other)}</div>
+          <div class="field"><label>원재료비</label>${moneyInput('ch4.direct.material', DB.ch4.direct.material)}</div>
+          <div class="field"><label>인건비</label>${moneyInput('ch4.direct.labor', DB.ch4.direct.labor)}</div>
+          <div class="field"><label>임대료</label>${moneyInput('ch4.direct.rent', DB.ch4.direct.rent)}</div>
+          <div class="field"><label>광고비</label>${moneyInput('ch4.direct.ad', DB.ch4.direct.ad)}</div>
+          <div class="field"><label>기타 고정비</label>${moneyInput('ch4.direct.otherFixed', DB.ch4.direct.otherFixed)}</div>
+          <div class="field"><label>기타 변동비</label>${moneyInput('ch4.direct.otherVar', DB.ch4.direct.otherVar)}</div>
+        </div>
+      `}
+      <div class="hr"></div>
+      <div class="kpis" id="simBase">
+        <div class="kpi"><div class="k">기준 매출</div><div class="v">${money(calc.base.sales)}</div></div>
+        <div class="kpi"><div class="k">기준 영업이익</div><div class="v ${calc.base.profit < 0 ? 'neg' : 'pos'}">${money(calc.base.profit)}</div></div>
+        <div class="kpi"><div class="k">공헌이익률</div><div class="v">${isFinite(calc.base.cmr) ? pct(calc.base.cmr) : '-'}</div><div class="h">고정비 ${money(calc.base.fixed)}원</div></div>
+        <div class="kpi"><div class="k">기준 손익분기점</div><div class="v">${isFinite(calc.base.bep) ? money(calc.base.bep) : '-'}</div></div>
+      </div>
+      ${!base.hasData ? `<div class="note warn">기준 데이터가 비어 있습니다. CHAPTER 01에 한 달 실적을 입력하거나 위에서 <b>직접 입력</b>을 선택하세요.</div>` : ''}
+    </div>
+
+    <div class="card no-print">
+      <div class="card-h"><span class="stepno">2</span><h3>조건 바꾸기</h3><span class="right tiny muted">바꾸면 바로 계산됩니다</span></div>
+      ${simSlider('priceChange', '판매가격 변화', -30, 30, 0.5, '%')}
+      ${simSlider('qtyChange', '판매량 변화', -50, 50, 1, '%')}
+      ${simSlider('materialChange', '원재료 단가 변화', -30, 30, 0.5, '%')}
+      <div class="hr"></div>
+      <div class="grid g2">
+        <div class="field"><label>직원 추가 채용 (명)</label>${numInput('ch4.sim.hireStaff', sim.hireStaff, '', 'min="0" max="20"', '1')}</div>
+        <div class="field"><label>직원 1인 월 인건비</label>${moneyInput('ch4.sim.staffCost', sim.staffCost)}</div>
+        <div class="field"><label>아르바이트 추가 채용 (명)</label>${numInput('ch4.sim.hirePart', sim.hirePart, '', 'min="0" max="20"', '1')}</div>
+        <div class="field"><label>아르바이트 1인 월 인건비</label>${moneyInput('ch4.sim.partCost', sim.partCost)}</div>
+        <div class="field"><label>기존 인건비 증감액 (− 가능)</label>${moneyInput('ch4.sim.laborDelta', sim.laborDelta)}</div>
+        <div class="field"><label>광고비 증감액</label>${moneyInput('ch4.sim.adDelta', sim.adDelta)}</div>
+        <div class="field"><label>임대료 증감액</label>${moneyInput('ch4.sim.rentDelta', sim.rentDelta)}</div>
+        <div class="field"><label>기타 운영비 증감액</label>${moneyInput('ch4.sim.opDelta', sim.opDelta)}</div>
+      </div>
+      <div class="hr"></div>
+      <div class="tiny muted" style="font-weight:800;margin-bottom:6px">판매수수료율 변화 (%p)</div>
+      <div class="grid g4">
+        ${FEE_CH.map(ch => `<div class="field"><label>${ch.short}</label>
+          <input class="in pct" type="number" step="0.5" data-path="ch4.sim.feeDelta.${ch.k}" data-kind="num"
+            value="${num(sim.feeDelta[ch.k])}" placeholder="0"></div>`).join('')}
+      </div>
+      <div class="note">음수를 넣으면 인하입니다. 예) 배달 수수료율을 30% → 25%로 낮추려면 −5를 입력하세요. 고정비(임대료·인건비 등)는 판매량이 변해도 자동으로 늘리지 않고, 위에 입력한 증감액만 반영합니다.</div>
+    </div>
+
+    <div class="card" style="padding:16px 16px 8px">
+      <div class="card-h"><span class="stepno">✓</span><h3>변경 전 · 후 비교</h3>
+        <span class="right"><span class="badge ${calc.delta.profit >= 0 ? 'g' : 'r'}">${calc.delta.profit >= 0 ? '+' : '−'}${money(Math.abs(calc.delta.profit))}원 / 월</span></span>
+      </div>
+      <div id="ch4Result">${ch4ResultHTML(calc)}</div>
+    </div>
+
+    <div class="card" style="padding:16px 16px 8px">
+      <div class="card-h"><span class="stepno">?</span><h3>추가 의사결정 분석</h3></div>
+      <div id="ch4Decisions">${ch4DecisionsHTML(dec, sim, prods)}</div>
+    </div>
+
+    <div class="card no-print">
+      <div class="note" style="margin-top:0">· 이 시뮬레이션은 <b>관리용 추정</b>입니다. 세금, 감가상각비, 대출이자·원금 상환은 반영하지 않습니다.<br>
+      · 가격을 올리면 손님이 줄어듭니다. 실제 반응은 업종·상권마다 다르므로 <b>가격 변화와 판매량 변화를 함께</b> 움직여 보세요.<br>
+      · 원재료 단가가 오르면 원재료비만 오르고, 판매량이 늘면 원재료비·기타 변동비가 함께 늘어납니다.</div>
+      <div class="row" style="margin-top:10px"><button class="btn sm" data-back>← 메인으로</button></div>
+    </div>`;
+  },
+  mount() {
+    $$('[data-src]').forEach(b => b.onclick = () => { DB.ch4.src = b.dataset.src; save(); render(); });
+    const sm = $('#simMonth');
+    if (sm) sm.onchange = () => { if (sm.value) { DB.ch4.month = sm.value; save(); render(); } };
+    const tc = $('#toCh1');
+    if (tc) tc.onclick = () => go('ch1');
+    bindCh4Decisions();
+    $$('[data-sim]').forEach(r => {
+      r.oninput = () => {
+        setPath(DB, 'ch4.sim.' + r.dataset.sim, num(r.value));
+        saveSoon();
+        const numEl = r.parentElement.querySelector('input[type=number]');
+        if (numEl) numEl.value = r.value;
+        try { VIEWS.ch4.update(); } catch (e) { console.warn(e); }
+      };
+    });
+  },
+  update() {
+    const calc = ch4Calc(DB.ch4.sim);
+    setHTML('ch4Result', ch4ResultHTML(calc));
+    setHTML('ch4Decisions', ch4DecisionsHTML(ch4Decisions(DB.ch4.sim, calc), DB.ch4.sim, DB.ch3.products));
+    setHTML('simBase', `
+      <div class="kpi"><div class="k">기준 매출</div><div class="v">${money(calc.base.sales)}</div></div>
+      <div class="kpi"><div class="k">기준 영업이익</div><div class="v ${calc.base.profit < 0 ? 'neg' : 'pos'}">${money(calc.base.profit)}</div></div>
+      <div class="kpi"><div class="k">공헌이익률</div><div class="v">${isFinite(calc.base.cmr) ? pct(calc.base.cmr) : '-'}</div><div class="h">고정비 ${money(calc.base.fixed)}원</div></div>
+      <div class="kpi"><div class="k">기준 손익분기점</div><div class="v">${isFinite(calc.base.bep) ? money(calc.base.bep) : '-'}</div></div>`);
+    bindCh4Decisions();
+  }
+};
+
+function bindCh4Decisions() {
+  const tp = $('#targetProfit');
+  if (tp) tp.onchange = () => { DB.ch4.sim.targetProfit = num(tp.value); save(); VIEWS.ch4.update(); };
+  const tc = $('#targetCMR');
+  if (tc) tc.onchange = () => { DB.ch4.sim.targetCMR = num(tc.value); save(); VIEWS.ch4.update(); };
+  const tpd = $('#targetProd');
+  if (tpd) tpd.onchange = () => { DB.ch4.sim.targetProductId = tpd.value; save(); VIEWS.ch4.update(); };
+  const tch = $('#targetCh');
+  if (tch) tch.onchange = () => { DB.ch4.sim.targetChannel = tch.value; save(); VIEWS.ch4.update(); };
+}
+
+function ch4ResultHTML(calc) {
+  const b = calc.base, a = calc.after, d = calc.delta;
+  const row = (label, bv, av, dv, opt = {}) => `<tr>
+    <td>${label}</td>
+    <td class="r">${money(bv)}</td>
+    <td class="r">${money(av)}</td>
+    <td class="r" style="color:${dv === 0 ? '#617069' : (opt.goodWhenUp === false ? (dv > 0 ? '#b42318' : '#0F5132') : (dv > 0 ? '#0F5132' : '#b42318'))};font-weight:700">${signMoney(dv)}</td>
+  </tr>`;
+  const okBep = isFinite(a.bep);
+  return `
+  <div class="kpis" style="margin-bottom:12px">
+    <div class="kpi hero"><div class="k">변경 후 월 영업이익</div><div class="v ${a.profit < 0 ? 'neg' : 'pos'}">${money(a.profit)}<span class="tiny" style="font-weight:600;color:#617069"> 원</span></div>
+      <div class="h">변경 전 ${money(b.profit)}원</div></div>
+    <div class="kpi hero"><div class="k">월 이익 증감</div><div class="v ${d.profit >= 0 ? 'pos' : 'neg'}">${signMoney(d.profit)}<span class="tiny" style="font-weight:600;color:#617069"> 원</span></div>
+      <div class="h">연간 ${signMoney(d.year)}원</div></div>
+    <div class="kpi"><div class="k">영업이익률</div><div class="v">${isFinite(a.margin) ? pct(a.margin) : '-'}</div>
+      <div class="h">변경 전 ${isFinite(b.margin) ? pct(b.margin) : '-'} (${isFinite(d.margin) ? signPct(d.margin) : '-'}p)</div></div>
+    <div class="kpi"><div class="k">손익분기점</div><div class="v">${okBep ? money(a.bep) : '-'}</div>
+      <div class="h">${okBep ? '변경 전 ' + money(b.bep) : '공헌이익률 0 이하'}</div></div>
+  </div>
+  <div class="tbl-wrap"><table class="tbl" style="min-width:520px">
+    <thead><tr><th>항목</th><th class="r">변경 전</th><th class="r">변경 후</th><th class="r">증감</th></tr></thead>
+    <tbody>
+      ${row('월매출', b.sales, a.sales, d.sales)}
+      ${row('원재료비', b.material, a.material, d.material, { goodWhenUp: false })}
+      ${row('판매수수료', b.fee, a.fee, d.fee, { goodWhenUp: false })}
+      ${row('인건비', b.labor, a.labor, d.labor, { goodWhenUp: false })}
+      ${row('기타 비용 (임대·광고·운영비)', b.other, a.other, d.other, { goodWhenUp: false })}
+      ${row('총 비용', b.totalCost, a.totalCost, a.totalCost - b.totalCost, { goodWhenUp: false })}
+      <tr style="background:#f8faf9"><td><b>영업이익</b></td><td class="r"><b>${money(b.profit)}</b></td><td class="r"><b>${money(a.profit)}</b></td>
+        <td class="r" style="font-weight:800;color:${d.profit >= 0 ? '#0F5132' : '#b42318'}">${signMoney(d.profit)}</td></tr>
+      <tr><td>공헌이익률</td><td class="r">${isFinite(b.cmr) ? pct(b.cmr) : '-'}</td><td class="r">${isFinite(a.cmr) ? pct(a.cmr) : '-'}</td>
+        <td class="r">${(isFinite(b.cmr) && isFinite(a.cmr)) ? signPct(a.cmr - b.cmr) + 'p' : '-'}</td></tr>
+    </tbody>
+  </table></div>
+  <div class="row" style="margin:10px 0">
+    <span class="badge ${d.year >= 0 ? 'g' : 'r'}">연간 예상 이익 ${d.year >= 0 ? '증가' : '감소'} ${money(Math.abs(d.year))}원</span>
+    <span class="badge n">연간 = 월 증감 × 12</span>
+  </div>
+  ${!okBep && a.sales > 0 ? `<div class="note bad">변경 후 공헌이익률이 0 이하라 손익분기점을 계산할 수 없습니다. 이 조건에서는 팔수록 손해가 커집니다.</div>` : ''}
+  ${a.profit < 0 ? `<div class="note bad">변경 후에도 적자입니다. 매출을 더 늘리거나 비용을 줄이는 조합을 찾아보세요.</div>` : ''}`;
+}
+
+function ch4DecisionsHTML(dec, sim, prods) {
+  const noCM = `<span style="color:#b42318;font-weight:700">계산 불가</span><div class="tiny" style="color:#b42318;margin-top:2px">공헌이익률이 0 이하입니다. 변동비를 먼저 점검하세요.</div>`;
+  const need = (amt, label) => {
+    if (!dec.cmrOK) return noCM;
+    if (!amt) return `<span class="muted">금액을 입력하면 계산됩니다</span>`;
+    return `<b style="font-size:19px">+${money(dec.cmrOK ? amt / (dec.cmr / 100) : 0)}원</b><div class="tiny muted">월 추가매출 · ${label} ${money(amt)}원 기준</div>`;
+  };
+  const p = dec.priceTarget;
+  return `
+  <div class="grid g2" style="gap:10px">
+    <div class="kpi"><div class="k">직원 1명 채용 시 필요한 추가 매출</div>
+      <div style="margin-top:4px">${need(num(sim.staffCost), '월 인건비')}</div>
+      <div class="tiny muted" style="margin-top:4px">고용보험·4대보험·퇴직충당금까지 포함한 금액을 넣으세요.</div></div>
+    <div class="kpi"><div class="k">아르바이트 1명 채용 시 필요한 추가 매출</div>
+      <div style="margin-top:4px">${need(num(sim.partCost), '월 인건비')}</div></div>
+    <div class="kpi"><div class="k">광고비 증가 시 필요한 추가 매출</div>
+      <div style="margin-top:4px">${need(dec.adAmt, '광고비 증가')}</div>
+      <div class="tiny muted" style="margin-top:4px">광고비를 늘렸을 때 본전이 되려면 이만큼 더 팔아야 합니다.</div></div>
+    <div class="kpi"><div class="k">임대료 상승 시 필요한 추가 매출</div>
+      <div style="margin-top:4px">${need(dec.rentAmt, '임대료 상승')}</div></div>
+
+    <div class="kpi" style="grid-column:span 2">
+      <div class="k">목표 영업이익을 달성하려면</div>
+      <div class="row" style="gap:6px;margin-top:8px;align-items:center">
+        <input class="in money" style="max-width:180px;min-height:40px" id="targetProfit" value="${num(sim.targetProfit) ? nf.format(num(sim.targetProfit)) : ''}" placeholder="목표 영업이익">
+        <span class="tiny muted">원</span>
+      </div>
+      <div style="margin-top:8px">
+        ${!dec.cmrOK ? noCM : dec.targetSales > 0 ? `<b style="font-size:19px">${money(dec.targetSales)}원</b>
+          <div class="tiny muted">필요 월매출 · 현재 매출(${money(dec.baseSales)}) 대비 ${signMoney(dec.targetSales - dec.baseSales)}원</div>`
+      : `<span class="badge r">목표가 너무 큽니다</span>`}
+      </div>
+      <div class="tiny muted" style="margin-top:4px">필요 매출 = (고정비 + 목표 영업이익) ÷ 공헌이익률 ${dec.cmrOK ? pct(dec.cmr) : ''}</div>
+    </div>
+
+    <div class="kpi" style="grid-column:span 2">
+      <div class="k">목표 공헌이익률을 만들려면 상품 판매가격 얼마?</div>
+      ${p ? `
+      <div class="row" style="gap:8px;margin-top:6px">
+        <select class="in" id="targetProd" style="max-width:220px;min-height:38px">
+          ${prods.map(x => `<option value="${x.id}" ${p.p.id === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}
+        </select>
+        <select class="in" id="targetCh" style="max-width:120px;min-height:38px">
+          <option value="hall" ${sim.targetChannel !== 'delivery' ? 'selected' : ''}>홀</option>
+          <option value="delivery" ${sim.targetChannel === 'delivery' ? 'selected' : ''}>배달</option>
+        </select>
+        <span class="row" style="gap:3px"><span class="tiny muted">목표</span>
+          <input class="in" type="number" step="1" min="1" max="90" style="width:70px;min-height:38px;text-align:right" id="targetCMR" value="${num(sim.targetCMR)}"><span class="tiny muted">%</span></span>
+      </div>
+      <div style="margin-top:8px">${isFinite(p.price)
+        ? `<b style="font-size:19px">${money(p.price)}원</b>
+             <span class="tiny muted"> 현재 ${money(p.basePrice)}원 → ${signMoney(p.price - p.basePrice)}원</span>
+             <div class="tiny muted">변동원가(재료·포장·기타) ${money(p.v)}원 ÷ (1 − 목표 ${pct(num(sim.targetCMR), 0)} − 수수료 ${p.c.feeRate}%)</div>`
+        : `<span style="color:#b42318;font-weight:700">계산 불가</span><div class="tiny" style="color:#b42318">목표 공헌이익률과 수수료율의 합이 100% 이상입니다.</div>`}
+      </div>`
+      : `<div class="muted small" style="margin-top:6px">CHAPTER 03에 상품을 등록하면 상품 기준으로 계산해 드립니다.</div>`}
+    </div>
+
+    <div class="kpi" style="grid-column:span 2">
+      <div class="k">가격 인상 후, 이익을 유지할 수 있는 최대 판매량 감소율</div>
+      ${num(sim.priceChange) > 0 ? (isFinite(dec.maxDrop) && dec.maxDrop > 0
+        ? `<div style="margin-top:4px"><b style="font-size:19px">${pct(dec.maxDrop)}</b>
+             <span class="tiny muted">까지 줄어도 이익 유지 (판매가격 ${signPct(num(sim.priceChange), 0)} 기준)</span></div>
+             <div class="tiny muted" style="margin-top:4px">이보다 더 줄면 가격을 올리기 전보다 이익이 작아집니다.</div>`
+        : `<div style="margin-top:4px" class="muted">인상 폭이 너무 작아 여유가 없습니다.</div>`)
+      : `<div class="muted small" style="margin-top:6px">위에서 판매가격을 <b>올린(+) 상태</b>일 때 계산됩니다.</div>`}
+    </div>
+  </div>
+  ${!dec.cmrOK ? `<div class="note bad" style="margin-top:10px">기준 공헌이익률이 ${isFinite(dec.cmr) ? pct(dec.cmr) : '0%'}입니다. 이 상태에서는 ‘필요 매출’을 계산할 수 없습니다 — 매출이 늘어도 고정비를 회수하지 못합니다.</div>` : `<div class="note" style="margin-top:10px">추가 필요 매출은 모두 <b>기준 공헌이익률 ${pct(dec.cmr)}</b>을 기준으로 계산했습니다. 실제로는 매출이 늘면 인건비·운영비도 달라질 수 있습니다.</div>`}`;
+}
+/* ---------- start ---------- */
+render();
+if (!storageOK) {
+  setTimeout(() => {
+    if ($('#saveState')) { $('#saveState').textContent = '저장 차단됨'; }
+    toast('브라우저 저장이 차단되어 있습니다. 시크릿 모드인지 확인해 주세요');
+  }, 700);
+}
+</script>
+</body>
+</html>
