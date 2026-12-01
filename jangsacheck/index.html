@@ -591,6 +591,14 @@ function legendHTML(segs) {
     </div>`).join('')}</div>`;
 }
 
+/* ---------- icons ---------- */
+const IC = {
+  edit: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.6 3.4a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5.5A2.5 2.5 0 0 1 7.5 3H17"/></svg>',
+  print: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9V3.5h11V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 15h10v5.5H7z"/></svg>'
+};
+
 /* ---------- month select ---------- */
 function monthSelect(id, current, extra) {
   const now = monthKey();
@@ -1714,7 +1722,7 @@ VIEWS.ch1 = {
         <div class="page-sub">한 달 전체 매출과 비용만 넣으면 남는 돈·원가율·손익분기점이 바로 계산됩니다. 상담 현장에서 5분이면 충분합니다.</div>
       </div>
       <div class="head-actions">
-        <button class="btn" data-print>🖨 인쇄 / PDF</button>
+        <button class="btn" data-print>${IC.print} 인쇄 / PDF</button>
       </div>
     </div>
 
@@ -2090,7 +2098,7 @@ VIEWS.ch2 = {
         <div class="page-sub">매출·원재료 구매·운영비를 그때그때 기록하세요. 월말에 자동으로 집계됩니다.</div>
       </div>
       <div class="head-actions">
-        <button class="btn" data-print>🖨 인쇄 / PDF</button>
+        <button class="btn" data-print>${IC.print} 인쇄 / PDF</button>
       </div>
     </div>
 
@@ -2412,7 +2420,7 @@ function salesTable(c, mk) {
     return `<tr><td style="white-space:nowrap">${r.date.slice(5)}<span class="tiny muted m-hide"> (${weekday(r.date)})</span></td>
       <td class="r">${money(r.card)}</td><td class="r">${money(r.cash)}</td><td class="r">${money(r.delivery)}</td><td class="r m-hide">${money(r.other)}</td>
       <td class="r"><b>${money(t)}</b></td><td class="tiny muted m-hide">${esc(r.memo || '')}</td>
-      <td><div class="acts"><button class="iconbtn" data-edit-sale="${r.id}" title="수정">✎</button><button class="iconbtn" data-del-sale="${r.id}" title="삭제">🗑</button></div></td></tr>`;
+      <td><div class="acts"><button class="iconbtn" data-edit-sale="${r.id}" title="수정">${IC.edit}</button><button class="iconbtn" data-del-sale="${r.id}" title="삭제">${IC.trash}</button></div></td></tr>`;
   }).join('') : '<tr class="empty"><td colspan="8">이 달의 매출 기록이 없습니다</td></tr>'}
     </tbody>
     <tfoot><tr><td>합계</td><td class="r">${money(sum('card'))}</td><td class="r">${money(sum('cash'))}</td><td class="r">${money(sum('delivery'))}</td><td class="r m-hide">${money(sum('other'))}</td><td class="r">${money(c.totalSales)}</td><td colspan="2"></td></tr></tfoot>
@@ -2425,7 +2433,7 @@ function purTable(c, mk) {
     <tbody>
     ${rows.length ? rows.map(r => `<tr><td>${r.date.slice(5)}</td><td>${esc(r.name || '')}</td><td class="tiny muted m-hide">${esc(r.vendor || '')}</td>
       <td class="r m-hide">${num(r.qty) ? fmt(r.qty) + ' ' + esc(r.unit || '') : '-'}</td><td class="r">${money(r.amount)}</td>
-      <td><div class="acts"><button class="iconbtn" data-edit-pur="${r.id}" title="수정">✎</button><button class="iconbtn" data-del-pur="${r.id}" title="삭제">🗑</button></div></td></tr>`).join('')
+      <td><div class="acts"><button class="iconbtn" data-edit-pur="${r.id}" title="수정">${IC.edit}</button><button class="iconbtn" data-del-pur="${r.id}" title="삭제">${IC.trash}</button></div></td></tr>`).join('')
       : '<tr class="empty"><td colspan="6">이 달의 구매 기록이 없습니다</td></tr>'}
     </tbody>
     <tfoot><tr><td colspan="4">합계</td><td class="r">${money(c.purchase)}</td><td></td></tr></tfoot>
@@ -2438,7 +2446,7 @@ function expTable(c, mk) {
     <tbody>
     ${rows.length ? rows.map(r => `<tr><td>${r.date.slice(5)}</td><td><span class="chip">${esc(expCatLabel(r.cat))}</span></td>
       <td>${esc(r.desc || '')}${r.memo ? ' <span class="tiny muted">' + esc(r.memo) + '</span>' : ''}</td><td class="r">${money(r.amount)}</td>
-      <td><div class="acts"><button class="iconbtn" data-edit-exp="${r.id}" title="수정">✎</button><button class="iconbtn" data-del-exp="${r.id}" title="삭제">🗑</button></div></td></tr>`).join('')
+      <td><div class="acts"><button class="iconbtn" data-edit-exp="${r.id}" title="수정">${IC.edit}</button><button class="iconbtn" data-del-exp="${r.id}" title="삭제">${IC.trash}</button></div></td></tr>`).join('')
       : '<tr class="empty"><td colspan="5">이 달의 운영비 기록이 없습니다</td></tr>'}
     </tbody>
     <tfoot><tr><td colspan="3">합계 (인건비 + 운영비)</td><td class="r">${money(c.labor + c.opex)}</td><td></td></tr></tfoot>
@@ -2663,7 +2671,7 @@ VIEWS.ch3 = {
         <h2 class="page-title">상품별 원가분석</h2>
         <div class="page-sub">원재료를 한 번만 등록하고 레시피로 불러오세요. 구매 단위(kg·L·개)와 사용 단위(g·ml)를 자동 환산합니다.</div>
       </div>
-      <div class="head-actions"><button class="btn" data-print>🖨 인쇄 / PDF</button></div>
+      <div class="head-actions"><button class="btn" data-print>${IC.print} 인쇄 / PDF</button></div>
     </div>
 
     <div class="tabs no-print">
@@ -2704,7 +2712,7 @@ VIEWS.ch3 = {
             <td class="r">${qtyText(mc, m)}</td>
             <td class="r" style="font-weight:700">${unitCostText(mc)}</td>
             <td class="r m-hide">${used ? `<span class="badge g">${used}개</span>` : '<span class="tiny muted">-</span>'}</td>
-            <td><div class="acts"><button class="iconbtn" data-edit-mat="${m.id}" title="수정">✎</button><button class="iconbtn" data-del-mat="${m.id}" title="삭제">🗑</button></div></td>
+            <td><div class="acts"><button class="iconbtn" data-edit-mat="${m.id}" title="수정">${IC.edit}</button><button class="iconbtn" data-del-mat="${m.id}" title="삭제">${IC.trash}</button></div></td>
           </tr>`;
     }).join('') : `<tr class="empty"><td colspan="7">등록된 원재료가 없습니다. ‘+ 원재료 등록’으로 시작하세요.</td></tr>`}
         </tbody>
@@ -2767,9 +2775,9 @@ function productCardHTML(p) {
   return `<div class="prow">
     <div class="ph"><b>${esc(p.name)}</b>${p.cat ? `<span class="chip">${esc(p.cat)}</span>` : ''}
       <span class="sp"></span>
-      <div class="acts no-print"><button class="iconbtn" data-edit-prod="${p.id}" title="수정">✎</button>
-      <button class="iconbtn" data-dup-prod="${p.id}" title="복제">⧉</button>
-      <button class="iconbtn" data-del-prod="${p.id}" title="삭제">🗑</button></div>
+      <div class="acts no-print"><button class="iconbtn" data-edit-prod="${p.id}" title="수정">${IC.edit}</button>
+      <button class="iconbtn" data-dup-prod="${p.id}" title="복제">${IC.copy}</button>
+      <button class="iconbtn" data-del-prod="${p.id}" title="삭제">${IC.trash}</button></div>
     </div>
     <div class="pg">
       <div class="mini-kpi"><div class="k">홀 판매가</div><div class="v">${money(h.price)}</div><div class="tiny muted">수수료 ${h.feeRate}% · ${money(h.feeAmt)}</div></div>
@@ -2930,7 +2938,7 @@ VIEWS.ch4 = {
         <h2 class="page-title">경영 시뮬레이션</h2>
         <div class="page-sub">가격·판매량·인건비·광고비를 바꾸기 전에, 이익이 얼마나 달라지는지 먼저 확인하세요.</div>
       </div>
-      <div class="head-actions"><button class="btn" data-print>🖨 인쇄 / PDF</button></div>
+      <div class="head-actions"><button class="btn" data-print>${IC.print} 인쇄 / PDF</button></div>
     </div>
 
     <div class="card no-print">
