@@ -1255,6 +1255,10 @@ VIEWS.home = {
       </div>
     </section>
 
+    ${!hasAnyData() ? `<div class="note no-print" style="margin:-2px 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span style="flex:1"><b>처음이신가요?</b> ‘예시 데이터 불러오기’로 네 가지 기능을 먼저 둘러보고, 실제 숫자로 바꿔 보세요.</span>
+      <button class="btn sm" id="btnExample2">예시 데이터 불러오기</button></div>` : ''}
+
     <div class="cards4">
       <button class="mcard" data-go="ch1">
         <span class="no">CHAPTER 01</span>
@@ -1339,6 +1343,8 @@ VIEWS.home = {
         resetAll(true);
       }
     };
+    const ex2 = $('#btnExample2');
+    if (ex2) ex2.onclick = () => loadExample();
     $('#btnExport').onclick = exportJSON;
     $('#btnImport').onclick = () => $('#fileImport').click();
     $('#fileImport').onchange = e => { const f = e.target.files[0]; if (f) importJSON(f); e.target.value = ''; };
