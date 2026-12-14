@@ -670,7 +670,7 @@
           <span class="ico mint">🥗</span>
           <div>
             <h3>${esc(x.title)}</h3>
-            <p class="sub">${esc(x.badge)} · 11/30 (월)</p>
+            <p class="sub">${esc(x.badge)} · ${esc(d.meta.day_label)}</p>
           </div>
           <div class="right"><span class="pill mint">-${w.lost}kg</span></div>
         </div>
@@ -720,19 +720,19 @@
           </div>
           <span class="badge"><span class="pill ${it.bucket === "today" ? "peach" : it.bucket === "settle" ? "lilac" : "mint"}">${esc(it.badge)}</span></span>
         </div>`).join("") : (showSettle ? "" : `<p class="empty">이 조건에 맞는 게 없어요</p>`)}
-      ${showSettle ? `
+      ${showSettle && x.settle_card ? `
       <div class="card" style="margin-top:4px;background:linear-gradient(140deg,#FFF9F0,#FDF4E6)">
         <div class="card-head" style="align-items:flex-start">
           <span class="ico lilac">🛍️</span>
           <div>
-            <h3>구매확정 대기</h3>
-            <p class="sub">네이버페이 · 12/04 (금) 자동확정</p>
+            <h3>${esc(x.settle_card.title)}</h3>
+            <p class="sub">${esc(x.settle_card.sub)}</p>
           </div>
-          <div class="right"><span class="pill lilac">D-4</span></div>
+          <div class="right"><span class="pill lilac">${esc(x.settle_card.dday)}</span></div>
         </div>
         <div style="margin-top:10px;display:flex;align-items:baseline;justify-content:space-between">
-          <span class="amount">108,600<span style="font-size:13px;font-weight:700;color:#8E8679">원</span></span>
-          <span style="font-size:10.5px;color:#8E8679;font-weight:700;text-align:right;line-height:1.5">자동확정 전에<br>리뷰 · 포인트 체크</span>
+          <span class="amount">${esc(x.settle_card.amount)}<span style="font-size:13px;font-weight:700;color:#8E8679">원</span></span>
+          <span style="font-size:10.5px;color:#8E8679;font-weight:700;text-align:right;line-height:1.5">${x.settle_card.note}</span>
         </div>
       </div>` : ``}
     </section>`;
