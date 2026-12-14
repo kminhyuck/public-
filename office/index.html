@@ -805,7 +805,7 @@
   /* 집 */
   function panelHousing(d) {
     const x = d.housing;
-    const [a, b] = x.candidates;
+    const a = x.candidates[0], b = x.candidates[1];
     return `
     <section class="panel" data-panel="housing">
       ${x.candidates.map(c => `
@@ -831,9 +831,9 @@
         </div>
         <div class="acc-body"><div><div class="acc-inner">
           <table class="cmp">
-            <thead><tr><th></th><th>${esc(a.name)}</th><th>${esc(b.name)}</th></tr></thead>
+            <thead><tr><th></th><th>${esc(a.name)}</th>${b ? `<th>${esc(b.name)}</th>` : ``}</tr></thead>
             <tbody>
-              ${x.compare.rows.map(r => `<tr><td>${esc(r.label)}</td><td>${esc(r.a)}</td><td>${esc(r.b)}</td></tr>`).join("")}
+              ${x.compare.rows.map(r => `<tr><td>${esc(r.label)}</td><td>${esc(r.a)}</td>${b ? `<td>${esc(r.b)}</td>` : ``}</tr>`).join("")}
             </tbody>
           </table>
           <p class="note" style="margin-top:10px">${esc(x.compare.note)}</p>
