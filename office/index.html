@@ -488,11 +488,12 @@
   }
 
   async function loadBlob() {
-    if (window.__OFFICE_DATA__ && window.__OFFICE_DATA__.payload) return window.__OFFICE_DATA__;
+    // 서버에서는 항상 새 파일을 받아 옴 (캐시된 data.enc.js보다 우선)
     try {
       const res = await fetch("data.enc.json", { cache: "no-store" });
       if (res.ok) return await res.json();
     } catch (_) { /* 파일로 직접 연 경우 */ }
+    if (window.__OFFICE_DATA__ && window.__OFFICE_DATA__.payload) return window.__OFFICE_DATA__;
     return null;
   }
 
